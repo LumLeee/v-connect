@@ -122,10 +122,18 @@ class HybridRankingTests(SimpleTestCase):
                 self.assertIsNone(meta['ai']['model'])
                 json.dumps({'matches': matches, 'metadata': meta}, allow_nan=False)
 
-    def test_input_limit_and_bad_threshold_use_original_rules_without_inference(self):
+    def test_single_text_batches_still_apply_ai_to_the_whole_response(self):
         pair = fake_pair(full_rules=True)
-        for changes, reason in [({'MATCHING_AI_MAX_TEXTS': 1}, 'input_limit'),
-                                ({'MATCHING_AI_MIN_SIMILARITY': float('nan')}, 'invalid_configuration'),
+        with override_settings(MATCHING_AI_MAX_TEXTS=1):
+            with patch('apps.reports.matching.embed_texts', side_effect=lambda texts: [vector() for _ in texts]) as inference:
+                matches, meta = rank_matches([pair])
+        self.assertEqual(meta['ai']['status'], 'active')
+        self.assertEqual(matches[0]['score'], 100)
+        self.assertEqual([len(call.args[0]) for call in inference.call_args_list], [1, 1])
+
+    def test_bad_threshold_uses_original_rules_without_inference(self):
+        pair = fake_pair(full_rules=True)
+        for changes, reason in [({'MATCHING_AI_MIN_SIMILARITY': float('nan')}, 'invalid_configuration'),
                                 ({'MATCHING_AI_MIN_SIMILARITY': 1}, 'invalid_configuration')]:
             with self.subTest(changes=changes), override_settings(**changes):
                 with patch('apps.reports.matching.embed_texts') as inference:

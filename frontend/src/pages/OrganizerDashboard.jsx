@@ -1,15 +1,16 @@
+import DateTime from '../components/DateTime.jsx'
 import { Link } from 'react-router-dom'
 import { BarChart3, CalendarDays, CheckCircle2, ClipboardList, MapPin, Plus, RefreshCw, UserRound, Users } from 'lucide-react'
 import useApi from '../hooks/useApi.js'
 import RequestState from '../components/RequestState.jsx'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/organizer-dashboard.css'
 
 function ActivityCard({ activity, ongoing = false }) {
   return <article className="od-activity-card">
     <div className="od-card-label"><span>{ongoing ? 'Đang diễn ra' : 'Sắp diễn ra'}</span><span className={`od-status ${ongoing ? 'live' : ''}`}>{ongoing ? 'Đang mở' : 'Công khai'}</span></div>
     <h3><Link to={`/nha-to-chuc/hoat-dong/${activity.id}`}>{activity.title}</Link></h3>
-    <p><CalendarDays size={15} aria-hidden="true" />{activityTime(activity.starts_at)}</p>
+    <p><CalendarDays size={15} aria-hidden="true" /><DateTime value={activity.starts_at} /></p>
     <p><MapPin size={15} aria-hidden="true" />{activity.address}</p>
     <div className="od-card-footer"><div><span><Users size={15} aria-hidden="true" />{activity.approved_count} người đã duyệt</span><small>Cần tuyển {activity.capacity} người</small></div>
       <Link className="button secondary" to={`/nha-to-chuc/hoat-dong/${activity.id}/${ongoing ? 'diem-danh' : 'dang-ky'}`}>{ongoing ? 'Điểm danh' : 'Xét duyệt'}</Link>

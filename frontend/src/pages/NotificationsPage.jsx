@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import ActionRow from '../components/ActionRow.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -5,7 +6,7 @@ import { Bell, CheckCheck, Mail } from 'lucide-react'
 import useApi from '../hooks/useApi.js'
 import RequestState from '../components/RequestState.jsx'
 import { apiMutation, apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import { useAuth } from '../auth/context.js'
 import AdminNotificationsPage from './AdminNotificationsPage.jsx'
 import '../styles/notifications.css'
@@ -100,7 +101,7 @@ function MemberNotificationsPage() {
   function renderNotification(item) {
     return <ActionRow key={item.id} className={`notification-card ${item.read_at ? '' : 'is-unread'}`}>
       <div className="notification-card-title"><CardHeading>{item.title}</CardHeading><span>{item.read_at ? 'Đã đọc' : 'Chưa đọc'}</span></div>
-      <p>{item.body}</p><time dateTime={item.created_at} title={new Date(item.created_at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}>{activityTime(item.created_at)}</time>
+      <p>{item.body}</p><DateTime value={item.created_at} />
       <div className="notification-actions"><button className={volunteer ? 'button secondary' : 'text-button'} disabled={busy} onClick={() => markRead(item, true)}>Mở nội dung liên quan</button>
         {!item.read_at && <button className="text-button" disabled={busy} onClick={() => markRead(item)}>Đánh dấu đã đọc</button>}</div>
     </ActionRow>

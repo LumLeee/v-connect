@@ -1,7 +1,8 @@
+import DateTime from '../components/DateTime.jsx'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import useApi from '../hooks/useApi.js'
 import RequestState from '../components/RequestState.jsx'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/activities.css'
 import '../styles/audit.css'
 import '../styles/admin-audit.css'
@@ -9,8 +10,11 @@ import '../styles/admin-audit.css'
 const labels = { title: 'Tên hoạt động / mốc', description: 'Mô tả', address: 'Địa điểm', starts_at: 'Bắt đầu', ends_at: 'Kết thúc', capacity: 'Sức chứa', status: 'Trạng thái', required_skills: 'Kỹ năng yêu cầu', timeline: 'Chương trình hoạt động', cover: 'Tệp ảnh bìa', is_active: 'Tài khoản hoạt động', attended: 'Có mặt', method: 'Cách điểm danh', is_hidden: 'Đã ẩn', score: 'Điểm đóng góp', minutes: 'Số phút đóng góp (lịch sử cũ)', revision: 'Lần xác nhận', issued_at: 'Thời điểm tạo mã', expires_at: 'Hết hạn mã', revoked_at: 'Thu hồi mã', certificate_status: 'Trạng thái chứng nhận (lịch sử cũ)', source: 'Nguồn duyệt đăng ký', invitation_id: 'Mã lời mời' }
 const statuses = { draft: 'Nháp', published: 'Công khai', completed: 'Hoàn thành', cancelled: 'Đã hủy', pending: 'Chờ duyệt', approved: 'Được duyệt', rejected: 'Bị từ chối', manual: 'Thủ công', qr: 'Quét QR', code: 'Nhập mã', valid: 'Còn hiệu lực', revoked: 'Đã thu hồi', accepted: 'Đã chấp nhận', declined: 'Đã từ chối', withdrawn: 'Đã thu hồi' }
 
+Object.assign(labels, { label: 'Nhãn đã rà soát', original_label: 'Gợi ý ban đầu', review_id: 'Mã lượt rà soát', source: 'Nguồn ghi nhận' })
+const sentimentLabels = { positive: 'Tích cực', neutral: 'Trung tính', negative: 'Cần cải thiện', uncertain: 'Chưa rõ' }
+
 function DateValue({ value }) {
-  return value && Number.isFinite(Date.parse(value)) ? <time dateTime={value}>{activityTime(value)}</time> : <span>{value || 'Chưa có thời gian'}</span>
+  return value && Number.isFinite(Date.parse(value)) ? <DateTime value={value} /> : <span>{value || 'Chưa có thời gian'}</span>
 }
 
 function Value({ value, field, invitation = false, recorded = true }) {
@@ -26,6 +30,8 @@ function Value({ value, field, invitation = false, recorded = true }) {
   if (field.endsWith('_at') && typeof value === 'string') return <DateValue value={value} />
   if (field === 'status' && invitation && value === 'pending') return 'Chờ phản hồi'
   if (field === 'source' && value === 'invitation') return 'Chấp nhận lời mời'
+  if (field === 'source' && value === 'human') return 'Người phụ trách rà soát'
+  if (field === 'label' || field === 'original_label') return sentimentLabels[value] || String(value)
   if (field === 'status' || field === 'method' || field === 'certificate_status') return statuses[value] || String(value)
   return String(value) || 'Trống'
 }

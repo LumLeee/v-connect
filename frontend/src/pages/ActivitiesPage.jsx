@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import ActionRow from '../components/ActionRow.jsx'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -11,7 +12,7 @@ import '../styles/activities.css'
 import '../styles/volunteer-discovery.css'
 import OrganizerActivities from './OrganizerActivities.jsx'
 import ActivityFilterPanel from '../components/ActivityFilterPanel.jsx'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 
 const filterNames = ['search', 'status', 'date_from', 'date_to', 'location', 'skill']
 
@@ -127,7 +128,7 @@ function ActivitiesBrowser() {
         <ActivityVisual id={activity.id} coverUrl={activity.cover_url}><span className={`activity-status status-${activity.status}`}>{activityStatuses[activity.status]}</span></ActivityVisual>
         <div className="activity-card-content">
         <h2><Link data-row-primary to={`/hoat-dong/${activity.id}`}>{activity.title}</Link></h2>
-        <p className="activity-card-date"><CalendarDays size={16} aria-hidden="true" /><time dateTime={activity.starts_at}>{activityTime(activity.starts_at)}</time></p>
+        <p className="activity-card-date"><CalendarDays size={16} aria-hidden="true" /><DateTime value={activity.starts_at} /></p>
         <p className="activity-card-location"><MapPin size={16} aria-hidden="true" />{activity.address}</p>
         {!!activity.skill_details?.length && <div className="activity-skill-tags discovery-skills" aria-label="Kỹ năng của hoạt động">{activity.skill_details.map(skill => <span key={skill.id}>{skill.name}</span>)}</div>}
         <div className="activity-card-footer discovery-card-footer"><span className="discovery-remaining"><Users size={16} aria-hidden="true" />Còn {Math.max(0, activity.capacity - activity.approved_count)} chỗ</span><span>{activity.approved_count} người được duyệt</span></div>

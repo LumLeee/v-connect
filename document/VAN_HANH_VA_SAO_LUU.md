@@ -30,6 +30,14 @@ Website: `http://127.0.0.1:5173`. Trang `/trang-thai` kiểm tra kết nối và
 
 Muốn tự động nhắc lịch/gửi email, chạy thêm worker theo [Thông báo](THONG_BAO.md). AI cần chuẩn bị model riêng bằng `prepare_matching_model`; chi tiết cấu hình và dự phòng xem [AI ghép nối](AI_GHEP_NOI.md). Model nằm ngoài Git, không được đóng gói trong bản sao lưu database/media.
 
+Ghép nối lưu vector trong database để tái sử dụng. Muốn tính trước và cập nhật các nguồn mới hoặc đã sửa khi chưa mở trang gợi ý, chạy thêm tiến trình:
+
+```powershell
+.\.venv\Scripts\python.exe backend/manage.py precompute_matching_embeddings --loop
+```
+
+Không có worker này, API vẫn tự tính phần thiếu theo đợt rồi lưu lại. Thay đổi nội dung đánh dấu cache cần cập nhật; vector không còn khớp không được dùng tiếp. Worker mặc định kiểm tra mỗi 30 giây và xử lý tối đa 512 nguồn mỗi lượt. Cache chỉ chứa dữ liệu suy ra, có thể tính lại; nó nằm trong bản sao lưu database và không được công khai. Không cần sao lưu thư mục model cùng database, nhưng máy khôi phục cần chuẩn bị model để tính vector mới.
+
 ## Kiểm tra sau thay đổi
 
 Chạy lần lượt, không chạy backend tests và Playwright đồng thời vì cả hai dùng database kiểm thử cùng tên:

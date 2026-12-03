@@ -26,6 +26,7 @@ class SendSerializer(StrictFieldsMixin, serializers.Serializer):
 
 class ResponseSerializer(StrictFieldsMixin, serializers.Serializer):
     status = serializers.ChoiceField(choices=['accepted', 'declined'])
+    schedule_confirmation = serializers.CharField(max_length=512, required=False, default='', allow_blank=True)
 
 
 class InvitationSerializer(serializers.ModelSerializer):
@@ -155,7 +156,8 @@ class RespondInvitation(APIView):
     def post(self, request, pk):
         serializer = ResponseSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        item = invitations.respond(pk, request.user, serializer.validated_data['status'])
+        item = invitations.respond(pk, request.user, serializer.validated_data['status'],
+                                   serializer.validated_data['schedule_confirmation'])
         return Response(InvitationSerializer(item).data)
 
 

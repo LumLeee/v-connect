@@ -70,7 +70,9 @@ test('Ghép nối AI: ngữ nghĩa không biến thành kỹ năng đã xác nh�
   await expect(first.locator('.matching-semantic-note')).toContainText('88%')
   await expect(first.locator('.matching-semantic-note')).toContainText('không xác nhận kỹ năng hoặc khả năng được duyệt')
   const links = first.getByRole('link')
-  await expect(links).toHaveCount(2)
+  // ActionRow adds a native link over the row for keyboard/new-tab navigation.
+  await expect(links).toHaveCount(3)
+  await expect(first.locator('[data-action-row-target]')).toHaveAttribute('href', `/hoat-dong/${activity.id}`)
   for (const link of await links.all()) await expect(link).toHaveAttribute('href', `/hoat-dong/${activity.id}`)
   await assertFits(page)
   await screenshot(page, info, 'volunteer-matching-ai')

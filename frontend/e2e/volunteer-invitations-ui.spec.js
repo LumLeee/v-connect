@@ -102,7 +102,7 @@ test('Lời mời tình nguyện viên: lời nhắn thu gọn, không thể nh�
   await page.setViewportSize(info.project.use.viewport)
   await mkdir(process.env.E2E_ARTIFACT_DIR || '../tmp/volunteer-stage1-preview', { recursive: true })
   await page.screenshot({ path: path.join(process.env.E2E_ARTIFACT_DIR || '../tmp/volunteer-stage1-preview', `${info.project.name}-volunteer-invitations.png`), fullPage: true })
-  await first.focus(); await page.keyboard.press('Enter')
+  await first.locator(':scope > [data-action-row-target]').focus(); await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/hoat-dong\/vi-activity-0$/)
 })
 

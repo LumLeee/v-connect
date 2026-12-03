@@ -10,7 +10,7 @@ Tài liệu mô tả mã nguồn hiện tại và cách kiểm chứng, thay cho
 | Hoạt động và tham gia | Nháp/công khai/hoàn thành/hủy; ảnh bìa, timeline, bộ lọc; đăng ký/xét duyệt, lời mời, điểm danh thủ công/QR; phản hồi, điểm đóng góp và xếp hạng | [Hoạt động và tham gia](HOAT_DONG_VA_THAM_GIA.md) |
 | Báo cáo và quản trị | Tổng quan theo quyền, số liệu đối chiếu, bộ lọc/biểu đồ, Excel, in/lưu PDF, báo cáo tổng kết, nhật ký trước–sau | [Báo cáo và nhật ký](BAO_CAO_VA_NHAT_KY.md) |
 | Thông báo | Chuông, danh sách/đã đọc, liên kết nghiệp vụ, tùy chọn email, hàng đợi và nhắc lịch | [Thông báo](THONG_BAO.md) |
-| AI local | Ghép nối embedding đa ngôn ngữ kết hợp quy tắc; nhãn/chủ đề phản hồi tham khảo và bản nháp báo cáo từ số liệu thật | [AI ghép nối](AI_GHEP_NOI.md), [AI phản hồi và báo cáo](AI_PHAN_HOI_VA_BAO_CAO.md) |
+| AI local | Ghép nối có cache vector bền vững và chia nhiều đợt; nhãn/chủ đề phản hồi tham khảo và bản nháp báo cáo từ số liệu thật | [AI ghép nối](AI_GHEP_NOI.md), [AI phản hồi và báo cáo](AI_PHAN_HOI_VA_BAO_CAO.md) |
 | Giao diện | Website responsive cho khách, Tình nguyện viên, Nhà tổ chức và Admin; menu đóng/mở, lọc danh sách, trạng thái tải/lỗi/rỗng và xác nhận thao tác | [Giao diện](GIAO_DIEN.md) |
 
 Quy trình nghiệp vụ xuyên suốt là: tạo tài khoản → cập nhật hồ sơ → Nhà tổ chức tạo/công khai hoạt động → Tình nguyện viên đăng ký hoặc nhận lời mời → xét duyệt → điểm danh → hoàn thành → phản hồi/chấm điểm → đối chiếu báo cáo. Quyền, sức chứa, trạng thái và dữ liệu phải được kiểm tra ở backend tại mỗi bước.
@@ -28,7 +28,15 @@ Runner dừng khi một bước lỗi, gồm:
 1. Django system check và `makemigrations --check --dry-run`.
 2. Backend tests của tám app trên MySQL kiểm thử riêng.
 3. Tests cho công cụ đánh giá AI và các chốt an toàn database/E2E; kiểm tra bảo vệ database chạy trước backend tests.
-4. Frontend ESLint và Vite build.
+4. Frontend ESLint, các bài kiểm tra JavaScript trong `frontend/tests/` và Vite build.
+
+### Kiểm tra tự động trên GitHub
+
+Workflow [Project checks](../.github/workflows/ci.yml) chạy khi mở/cập nhật pull request, khi đẩy mã lên `main`, `master`, `dev`, hoặc chọn **Actions → Project checks → Run workflow**. Workflow dùng Python 3.12, Node.js 24 và dịch vụ MySQL 8.0 riêng, cài dependency theo hai lockfile rồi chạy cùng lệnh `python scripts/check.py` như trên máy phát triển. Lệnh PowerShell `scripts/check.ps1` cũng gọi runner này để tránh bỏ sót nhóm kiểm tra.
+
+Database ứng dụng và database kiểm thử trong CI có tên khác nhau. Dịch vụ MySQL được tạo mới cho mỗi job; database test do runner tạo và xác minh quyền sở hữu, không được tạo sẵn. Thông tin đăng nhập trong workflow chỉ dành cho dịch vụ tạm này; không cần Secret hay kết nối database đang sử dụng. Token GitHub chỉ có quyền đọc mã nguồn; các action được cố định bằng commit SHA.
+
+CI kiểm tra nghiệp vụ, migration, các chốt an toàn, công cụ đánh giá, JavaScript, lint và build. Kiểm thử trình duyệt bên dưới và suy luận bằng mô hình AI thật vẫn chạy riêng; CI không tải mô hình. Workflow bắt đầu hoạt động sau khi file được đẩy lên GitHub. Muốn bắt buộc đạt trước khi gộp mã, người quản lý repository cần đặt check **Backend, migrations and frontend** trong quy tắc bảo vệ nhánh.
 
 Kiểm tra model/migration không tự áp dụng schema; thiếu migration cần được xử lý đúng quy trình. Build đạt xác minh quá trình đóng gói, không thay thế kiểm thử tương tác. Cảnh báo bundle lớn cần được đọc riêng với lỗi build.
 

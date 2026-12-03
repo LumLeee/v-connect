@@ -1,4 +1,5 @@
-import { activityTime } from '../api/activityFormat.js'
+import DateTime from './DateTime.jsx'
+
 import { timelineError } from '../api/timelineValidation.js'
 import '../styles/timeline.css'
 
@@ -8,7 +9,7 @@ export default function ActivityTimeline({ items = [] }) {
     {!items.length ? <p className="muted">Nhà tổ chức chưa cập nhật chương trình chi tiết.</p> : <>
       <p className="muted">Thời gian theo giờ Việt Nam (UTC+7).</p>
       <ol>{items.map((item, index) => <li key={`${item.starts_at}-${index}`}>
-        <p className="timeline-time"><time dateTime={item.starts_at}>{activityTime(item.starts_at)}</time> → <time dateTime={item.ends_at}>{activityTime(item.ends_at)}</time></p>
+        <p className="timeline-time"><DateTime value={item.starts_at} /> → <DateTime value={item.ends_at} /></p>
         <h3>{item.title}</h3>{item.description && <p className="activity-description">{item.description}</p>}
       </li>)}</ol>
     </>}

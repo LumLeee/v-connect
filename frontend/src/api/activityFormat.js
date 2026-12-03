@@ -3,6 +3,14 @@ export const activityStatuses = { draft: 'Nháp', published: 'Công khai', compl
 const timeZone = 'Asia/Ho_Chi_Minh'
 const fullTime = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeStyle: 'short', timeZone })
 const calendarDay = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone })
+const exactHour = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone })
+
+export function activityTimeDetails(value, now = Date.now()) {
+  const date = new Date(value)
+  const current = new Date(now)
+  if (!value || !Number.isFinite(date.getTime()) || !Number.isFinite(current.getTime())) return null
+  return { label: activityTime(value, now), exact: fullTime.format(date), hour: exactHour.format(date), relative: calendarDay.format(date) === calendarDay.format(current) }
+}
 
 export function activityTime(value, now = Date.now()) {
   const date = new Date(value)

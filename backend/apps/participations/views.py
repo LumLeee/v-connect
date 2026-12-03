@@ -294,7 +294,8 @@ class ReviewParticipation(APIView):
     def post(self, request, pk, entry_id):
         serializer = ReviewSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        entry = services.review(pk, entry_id, request.user, serializer.validated_data['status'])
+        entry = services.review(pk, entry_id, request.user, serializer.validated_data['status'],
+                                serializer.validated_data['schedule_confirmation'])
         return Response(ApplicantSerializer(entry).data)
 
 

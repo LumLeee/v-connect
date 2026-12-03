@@ -30,7 +30,8 @@ def entry(identifier='one', content='Mọi người giúp đỡ nhiệt tình.',
     return SimpleNamespace(id=identifier, content=content, rating=rating, created_at=timezone.now(), is_hidden=False)
 
 
-@override_settings(FEEDBACK_AI_ENABLED=True, MATCHING_AI_MAX_TEXTS=256, MATCHING_AI_MAX_TEXT_CHARS=2000)
+@override_settings(FEEDBACK_AI_ENABLED=True, FEEDBACK_SENTIMENT_ENGINE='embedding',
+                   MATCHING_AI_MAX_TEXTS=256, MATCHING_AI_MAX_TEXT_CHARS=2000)
 class FeedbackAIUnitTests(SimpleTestCase):
     @patch('apps.feedback.ai.embed_texts', side_effect=EmbeddingUnavailable('disabled'))
     def test_shared_engine_switch_is_reported_as_disabled(self, _):
@@ -153,7 +154,7 @@ class FeedbackAIUnitTests(SimpleTestCase):
         self.assertEqual(sum(row['count'] for row in result['sentiments']), 1)
 
 
-@override_settings(FEEDBACK_AI_ENABLED=True, FEEDBACK_AI_MAX_ITEMS=40,
+@override_settings(FEEDBACK_AI_ENABLED=True, FEEDBACK_SENTIMENT_ENGINE='embedding', FEEDBACK_AI_MAX_ITEMS=40,
                    MATCHING_AI_MAX_TEXTS=256, MATCHING_AI_MAX_TEXT_CHARS=2000)
 class FeedbackAIAPITests(APITestCase):
     def setUp(self):

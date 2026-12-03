@@ -20,6 +20,7 @@ commands = [
     ([sys.executable, "scripts/test_feedback_ai_evaluation.py"], root),
     ([sys.executable, "scripts/test_e2e_safety.py"], root),
     ([npm, "run", "lint"], root / "frontend"),
+    ([npm, "test"], root / "frontend"),
     ([npm, "run", "build"], root / "frontend"),
 ]
 for command, cwd in commands:

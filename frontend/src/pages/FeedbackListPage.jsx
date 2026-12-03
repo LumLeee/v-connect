@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import ActionRow from '../components/ActionRow.jsx'
 import RecordDetails from '../components/RecordDetails.jsx'
 import ConfirmationDialog from '../components/ConfirmationDialog.jsx'
@@ -9,7 +10,7 @@ import OrganizerActivityHeader from '../components/OrganizerActivityHeader.jsx'
 import FeedbackAiAnalysis from '../components/FeedbackAiAnalysis.jsx'
 import AdminFeedbackPage from './AdminFeedbackPage.jsx'
 import { apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/activities.css'
 import '../styles/organizer-feedback.css'
 
@@ -78,16 +79,16 @@ function FeedbackList({ id, admin }) {
       <div className={`activity-grid${admin ? '' : ' organizer-feedback-list'}`}>{data.results.map(entry => admin ? <ActionRow className="activity-card" key={entry.id}>
         <h2>{entry.volunteer_name}</h2><p>Hoạt động: {entry.activity_title}</p>
         <p><strong>Điểm đánh giá: {entry.rating}/5</strong></p><RecordDetails title={entry.volunteer_name}><p className="activity-description">{entry.content}</p>
-        <p>{activityTime(entry.created_at)}</p>
-        {admin && entry.is_hidden && <><p>Lý do ẩn: {entry.hidden_reason}</p><p>Người xử lý: {entry.hidden_by_name}</p><p>Thời điểm: {activityTime(entry.hidden_at)}</p></>}
+        <p><DateTime value={entry.created_at} /></p>
+        {admin && entry.is_hidden && <><p>Lý do ẩn: {entry.hidden_reason}</p><p>Người xử lý: {entry.hidden_by_name}</p><p>Thời điểm: <DateTime value={entry.hidden_at} /></p></>}
         </RecordDetails>
         {admin && (entry.is_hidden ? <p>Đã ẩn phản hồi</p>
           : <button className="button secondary" disabled={busy} onClick={() => { setPending({ id: entry.id, name: entry.volunteer_name }); setReason(''); setFailure(''); setMessage('') }}>Ẩn phản hồi</button>)}
       </ActionRow> : <ActionRow className="activity-card organizer-feedback-row" key={entry.id} label={`Xem phản hồi của ${entry.volunteer_name}`}>
         <div className="organizer-feedback-author"><h2>{entry.volunteer_name}</h2><Rating value={entry.rating} /></div>
         <p className="organizer-feedback-excerpt">{entry.content}</p>
-        <time className="organizer-feedback-time" dateTime={entry.created_at}>{activityTime(entry.created_at)}</time>
-        <RecordDetails title={`Phản hồi của ${entry.volunteer_name}`}><Rating value={entry.rating} /><p className="activity-description">{entry.content}</p><p>Gửi lúc: {activityTime(entry.created_at)}</p></RecordDetails>
+        <DateTime value={entry.created_at} className="organizer-feedback-time" />
+        <RecordDetails title={`Phản hồi của ${entry.volunteer_name}`}><Rating value={entry.rating} /><p className="activity-description">{entry.content}</p><p>Gửi lúc: <DateTime value={entry.created_at} /></p></RecordDetails>
       </ActionRow>)}</div>
       {(data.previous || data.next) && <nav className="activity-pagination" aria-label="Phân trang phản hồi">
         <button className="button secondary" disabled={busy || !data.previous} onClick={() => changePage(page - 1)}>Trang trước</button>

@@ -79,7 +79,7 @@ test('Ba trang có dữ liệu, thống kê và thao tác riêng; hủy cần x�
   await expect(page.locator('.vp-checkin.vp-row')).toHaveCount(2)
   await expect(page.getByRole('link', { name: 'Check-in hoạt động', exact: true })).toHaveCount(1)
   await expect(page.locator('.vp-checkin.is-attended')).toContainText('Điểm danh:')
-  await expect(page.locator('.vp-checkin.is-attended .vp-attendance time')).toHaveText('5 phút trước')
+  await expect(page.locator('.vp-checkin.is-attended .vp-attendance time')).toHaveText('5 phút trước (16:55)')
   await expect(page.getByRole('button', { name: 'Hủy đăng ký', exact: true })).toHaveCount(0)
   const before = state.requests['/api/v1/participations/check-in/']
   state.checkin = state.checkin.map(row => ({ ...row, attendance: state.checkin[1].attendance }))
@@ -95,11 +95,11 @@ test('Ba trang có dữ liệu, thống kê và thao tác riêng; hủy cần x�
   await expect(page.getByRole('link', { name: 'Gửi phản hồi', exact: true })).toHaveCount(1)
   const cancelled = page.locator('.vp-history.vp-row').last()
   await expect(cancelled).toContainText('lượt có mặt được giữ lại')
-  await cancelled.focus()
+  await cancelled.locator(':scope > [data-action-row-target]').focus()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.press('Escape')
-  await expect(cancelled).toBeFocused()
+  await expect(cancelled.locator(':scope > [data-action-row-target]')).toBeFocused()
 })
 
 test('Điểm danh tuân thủ khung giờ; cả ba trang vừa màn hình điện thoại', async ({ page }, info) => {

@@ -93,7 +93,7 @@ test('Thông báo tình nguyện: lỗi tải/đánh dấu giữ trang, thử l�
   await expect(page.getByRole('button', { name: 'Chưa đọc', exact: true })).toHaveText('Chưa đọc0')
   await expect(page.getByRole('button', { name: 'Đánh dấu tất cả đã đọc', exact: true })).toBeDisabled()
   await page.getByRole('button', { name: 'Đã đọc', exact: true }).click()
-  await page.locator('.notification-card').first().focus()
+  await page.locator('.notification-card').first().locator(':scope > [data-action-row-target]').focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/opened=true$/)
   expect(state.reads).toBe(2)

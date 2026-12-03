@@ -189,14 +189,14 @@ test('Admin đợt 2: đọc và ẩn phản hồi đúng hoạt động, lưu l
     let row = page.locator('.ad-feedback-row').filter({ hasText: author })
     await expect(row).toContainText(completed.title)
     await expect(row).toContainText('Phòng sinh hoạt còn chật')
-    await row.focus()
+    await row.locator(':scope > [data-action-row-target]').focus()
     await page.keyboard.press('Enter')
     const detail = page.getByRole('dialog', { name: `Phản hồi của ${author}`, exact: true })
     await expect(detail).toContainText(improvement.content)
     await expect(detail.getByRole('button', { name: 'Ẩn phản hồi', exact: true })).toHaveCount(0)
     await page.keyboard.press('Escape')
     await expect(detail).toHaveCount(0)
-    await expect(row).toBeFocused()
+    await expect(row.locator(':scope > [data-action-row-target]')).toBeFocused()
 
     const panel = page.locator('.feedback-ai-panel')
     const analysisUrl = '/api/v1/admin/feedback/ai-analysis/'

@@ -117,6 +117,6 @@ test('Gợi ý tình nguyện viên: bố cục hẹp, nút chi tiết bên trá
   await page.setViewportSize(info.project.use.viewport)
   await mkdir(process.env.E2E_ARTIFACT_DIR || '../tmp/volunteer-stage2-preview', { recursive: true })
   await page.screenshot({ path: path.join(process.env.E2E_ARTIFACT_DIR || '../tmp/volunteer-stage2-preview', `${info.project.name}-volunteer-matching.png`), fullPage: true })
-  await first.focus(); await page.keyboard.press('Enter')
+  await first.locator(':scope > [data-action-row-target]').focus(); await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/hoat-dong\/vm-activity-0$/)
 })

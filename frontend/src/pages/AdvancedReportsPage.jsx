@@ -1,9 +1,10 @@
+import DateTime from '../components/DateTime.jsx'
 import { useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { BarChart3, Download, Printer } from 'lucide-react'
 import { useAuth } from '../auth/context.js'
 import { apiRequest } from '../api/client.js'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 import { metricLabels } from '../api/reportFormat.js'
 import useApi from '../hooks/useApi.js'
 import useReportOrganizers from '../hooks/useReportOrganizers.js'
@@ -80,7 +81,7 @@ function Results({ data, query, refresh }) {
     <div className="analytics-context"><p><strong>Phạm vi:</strong> {data.scope}</p>
       <p><strong>Ngày bắt đầu:</strong> {data.filters.date_from || 'Không giới hạn'} → {data.filters.date_to || 'Không giới hạn'}.</p>
       <p><strong>Trạng thái:</strong> {activityStatuses[data.filters.status] || 'Tất cả'}{data.filters.search && <> · <strong>Từ khóa:</strong> {data.filters.search}</>}</p>
-      <p><strong>Số liệu lúc:</strong> {activityTime(data.generated_at)}.</p>
+      <p><strong>Số liệu lúc:</strong> <DateTime value={data.generated_at} />.</p>
     </div>
     <p className="analytics-note no-print">Excel lấy số liệu mới theo bộ lọc đang áp dụng. Bản in dùng số liệu đang xem, gồm toàn bộ hoạt động đã lọc. Để lưu PDF, chọn “Lưu dưới dạng PDF” trong hộp thoại in.</p>
     <div className="analytics-summary">{[['Hoạt động', data.activity_count], ['Tổng đơn đăng ký', data.metrics.registered], ['Đã tham gia (hoàn thành)', data.metrics.attended_completed], ['Phản hồi hợp lệ', data.feedback.count]].map(([label, value]) => <article key={label}><h2>{label}</h2><strong>{number(value)}</strong></article>)}</div>
@@ -96,7 +97,7 @@ function Results({ data, query, refresh }) {
     <section className="analytics-details"><div className="analytics-heading"><h2>Chi tiết {number(data.activity_count)} hoạt động</h2><span className="no-print">Trang {page}/{Math.max(1, Math.ceil(data.rows.length / size))}</span></div>
       <div className="analytics-table-wrap" tabIndex="0" role="region" aria-label="Bảng số liệu hoạt động"><table><caption className="sr-only">Số liệu của từng hoạt động trong bộ lọc</caption><thead><tr><th scope="col">Hoạt động / Nhà tổ chức</th><th scope="col">Bắt đầu / Trạng thái</th><th scope="col">Đơn đăng ký</th><th scope="col">Thao tác</th></tr></thead>
         <tbody>{data.rows.map((row, index) => <tr key={row.id} className={index < (page - 1) * size || index >= page * size ? 'analytics-other-page' : ''}>
-          <td><Link to={`/bao-cao/hoat-dong/${row.id}`}>{row.title}</Link><small>{row.organizer_name}</small></td><td>{activityTime(row.starts_at)}<small>{activityStatuses[row.status]}</small></td>
+          <td><Link to={`/bao-cao/hoat-dong/${row.id}`}>{row.title}</Link><small>{row.organizer_name}</small></td><td><DateTime value={row.starts_at} /><small>{activityStatuses[row.status]}</small></td>
           <td>{number(row.metrics.registered)}</td><td><Link className="button secondary" to={`/bao-cao/hoat-dong/${row.id}`}>Xem chi tiết</Link></td>
         </tr>)}</tbody></table></div>
       {data.rows.length > size && <nav className="analytics-actions no-print" aria-label="Phân trang báo cáo"><button className="button secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>Trang trước</button><button className="button secondary" disabled={page * size >= data.rows.length} onClick={() => setPage(page + 1)}>Trang sau</button></nav>}

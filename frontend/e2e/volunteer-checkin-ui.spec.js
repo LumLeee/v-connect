@@ -85,7 +85,7 @@ test('Điểm danh: hai cách riêng, bàn phím, mã tám chữ số, thử l�
   await expect(code).toBeDisabled()
   await expect(page.locator('.vci-success')).toBeVisible()
   await expect(page.locator('.vci-success')).toContainText(state.entry.activity.title)
-  await expect(page.locator('.vci-success time')).toHaveText('5 phút trước')
+  await expect(page.locator('.vci-success time')).toHaveText('5 phút trước (14:55)')
   await expect(page.locator('.vci-success time')).toHaveAttribute('datetime', attendance.confirmed_at)
   await expect(page.locator('.vci-success time')).toHaveAttribute('aria-label', /2030/)
   await expect(page.getByRole('link', { name: 'Xem lịch sử hoạt động', exact: true })).toHaveAttribute('href', '/tinh-nguyen-vien/lich-su')

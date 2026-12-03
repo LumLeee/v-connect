@@ -20,6 +20,7 @@ from . import services
 from .ai import analyze_feedback_entries
 from .serializers import AdminFeedbackFilterSerializer
 from .views import IsAdmin
+from .review_labels import attach_review_data
 
 
 class OrganizerAnalysisSerializer(StrictFieldsMixin, serializers.Serializer):
@@ -43,7 +44,7 @@ def _state(queryset, filters):
     return count, digest.hexdigest()
 
 
-def _response(queryset, filters, activity_id=None):
+def _response(queryset, filters, activity_id=None, reviewer=None):
     # Read only text/state fields, never names, contact details or hidden reasons.
     # Hash the complete selected scope, but send a bounded sample to inference.
     try:
@@ -63,6 +64,8 @@ def _response(queryset, filters, activity_id=None):
     if _state(queryset, filters) != (count, fingerprint):
         return Response({'detail': 'Phản hồi đã thay đổi. Hãy tải lại và phân tích lại.',
                          'code': 'source_changed'}, status=409)
+    if reviewer is not None:
+        result = attach_review_data(result, entries, reviewer)
     return Response(result)
 
 
@@ -81,7 +84,7 @@ class OrganizerFeedbackAI(APIView):
         if filters['rating'] != 'all':
             queryset = queryset.filter(rating=int(filters['rating']))
         queryset = queryset.order_by('created_at', 'id') if filters['ordering'] == 'oldest' else queryset.order_by('-created_at', '-id')
-        return _response(queryset, filters, activity.pk)
+        return _response(queryset, filters, activity.pk, reviewer=request.user)
 
 
 @method_decorator(never_cache, name='dispatch')
@@ -97,4 +100,4 @@ class AdminFeedbackAI(APIView):
         if 'activity' in filters:
             filters['activity'] = str(filters['activity'])
         queryset = services.admin_feedback(filters)
-        return _response(queryset.order_by('-created_at', '-id'), filters, filters.get('activity'))
+        return _response(queryset.order_by('-created_at', '-id'), filters, filters.get('activity'), reviewer=request.user)

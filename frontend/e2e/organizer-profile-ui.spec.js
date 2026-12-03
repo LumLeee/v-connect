@@ -8,7 +8,7 @@ const avatarUrl = '/profile-ui-avatar.png'
 const profile = { ...owner, phone: '', bio: '', avatar_url: null, organizer: { organization_name: 'Cộng đồng', description: '', website: '', contact_address: '' } }
 
 async function mockProfile(page) {
-  const state = { profile: structuredClone(profile), failSave: false, avatarWrites: 0 }
+  const state = { profile: structuredClone(profile), failSave: false, avatarWrites: 0, profileGate: null }
   page.on('pageerror', error => { throw error })
   await page.route('**/profile-ui-avatar.png*', route => route.fulfill({ contentType: 'image/png', body: Buffer.from(png, 'base64') }))
   await page.route('**/api/v1/**', async route => {
@@ -22,6 +22,7 @@ async function mockProfile(page) {
       state.profile.avatar_url = request.method() === 'DELETE' ? null : avatarUrl
       data = { avatar_url: state.profile.avatar_url }
     } else if (url.pathname.endsWith('/auth/profile/')) {
+      if (request.method() === 'GET' && state.profileGate) await state.profileGate
       if (request.method() === 'PATCH') {
         if (state.failSave) return route.fulfill({ status: 400, json: { error: { details: { full_name: ['Họ tên chưa hợp lệ.'] } } } })
         state.profile = { ...state.profile, ...request.postDataJSON() }
@@ -106,4 +107,52 @@ test('Hồ sơ ứng viên giữ avatar, chỉ hiện trường có dữ liệu 
   await expect(page.locator('.profile-save-status')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Lưu hồ sơ', exact: true })).toHaveCount(0)
   await expect(page.getByRole('group', { name: 'Tải ảnh đại diện', exact: true })).toHaveCount(0)
+})
+
+test('Hồ sơ nhà tổ chức cảnh báo rời trang và tải lại; hoàn tác hoặc lưu thành công xóa cảnh báo', async ({ page }) => {
+  await mockProfile(page)
+  await page.goto('/ho-so')
+  await page.getByLabel('Tên tổ chức', { exact: true }).fill('Nội dung tổ chức chưa lưu')
+  const dialogPromise = page.waitForEvent('dialog')
+  const leaving = page.getByRole('link', { name: 'Về tài khoản', exact: true }).click()
+  const dialog = await dialogPromise
+  expect(dialog.type()).toBe('confirm')
+  expect(dialog.message()).toContain('thay đổi chưa lưu')
+  await dialog.dismiss(); await leaving
+  await expect(page).toHaveURL(/\/ho-so$/)
+  await expect(page.getByLabel('Tên tổ chức', { exact: true })).toHaveValue('Nội dung tổ chức chưa lưu')
+  const unload = page.waitForEvent('dialog')
+  page.once('dialog', reloadDialog => reloadDialog.dismiss())
+  await page.evaluate(() => window.location.reload())
+  expect((await unload).type()).toBe('beforeunload')
+  await expect(page.getByLabel('Tên tổ chức', { exact: true })).toHaveValue('Nội dung tổ chức chưa lưu')
+  await page.getByRole('button', { name: 'Hoàn tác', exact: true }).click()
+  expect(await page.evaluate(() => {
+    const event = new Event('beforeunload', { cancelable: true }); window.dispatchEvent(event); return event.defaultPrevented
+  })).toBe(false)
+  await page.getByLabel('Tên tổ chức', { exact: true }).fill('Tổ chức đã lưu')
+  await page.getByRole('button', { name: 'Lưu hồ sơ', exact: true }).click()
+  await expect(page.getByText('Đã lưu hồ sơ của bạn.', { exact: true })).toBeVisible()
+  expect(await page.evaluate(() => {
+    const event = new Event('beforeunload', { cancelable: true }); window.dispatchEvent(event); return event.defaultPrevented
+  })).toBe(false)
+})
+
+test('Hồ sơ nhà tổ chức khóa toàn bộ thông tin trong lúc làm mới để tránh ghi đè phần đang nhập', async ({ page }) => {
+  const state = await mockProfile(page)
+  await page.goto('/ho-so')
+  await expect(page.getByLabel('Tên tổ chức', { exact: true })).toBeEnabled()
+  let release
+  state.profileGate = new Promise(resolve => { release = resolve })
+  await page.getByRole('button', { name: 'Làm mới', exact: true }).click()
+  await expect(page.getByLabel('Tên tổ chức', { exact: true })).toBeDisabled()
+  await expect(page.getByLabel('Mô tả tổ chức', { exact: true })).toBeDisabled()
+  await expect(page.getByLabel('Website', { exact: true })).toBeDisabled()
+  await expect(page.getByLabel('Địa chỉ liên hệ', { exact: true })).toBeDisabled()
+  await expect(page.getByLabel('Họ và tên', { exact: true })).toBeDisabled()
+  release(); state.profileGate = null
+  await expect(page.getByLabel('Tên tổ chức', { exact: true })).toBeEnabled()
+  await expect(page.getByText('Đã làm mới hồ sơ.', { exact: true })).toBeVisible()
+  await page.getByLabel('Tên tổ chức', { exact: true }).fill('Nội dung nhập sau khi làm mới')
+  await expect(page.locator('.profile-save-status')).toHaveText('Có thay đổi chưa lưu')
 })

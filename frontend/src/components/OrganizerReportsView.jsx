@@ -1,8 +1,9 @@
+import DateTime from './DateTime.jsx'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Download, Printer } from 'lucide-react'
 import { apiRequest } from '../api/client.js'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 import { metricLabels } from '../api/reportFormat.js'
 import useApi from '../hooks/useApi.js'
 import ActionRow from './ActionRow.jsx'
@@ -70,7 +71,7 @@ function ReportResults({ data, tab, page, setPage }) {
   ])
   return <>
     <div className="analytics-summary">{[['Hoạt động', data.activity_count], ['Đơn đăng ký', data.metrics.registered], ['Đã tham gia (hoàn thành)', data.metrics.attended_completed], ['Phản hồi', data.feedback.count]].map(([label, value]) => <article key={label}><h2>{label}</h2><strong>{format(value)}</strong></article>)}</div>
-    <div className="analytics-context organizer-report-context"><p><strong>Phạm vi:</strong> {data.scope}</p><p><strong>Cập nhật:</strong> {activityTime(data.generated_at)}</p>
+    <div className="analytics-context organizer-report-context"><p><strong>Phạm vi:</strong> {data.scope}</p><p><strong>Cập nhật:</strong> <DateTime value={data.generated_at} /></p>
       <p><strong>Ngày bắt đầu:</strong> {data.filters.date_from || 'Không giới hạn'} – {data.filters.date_to || 'Không giới hạn'} · <strong>Trạng thái:</strong> {activityStatuses[data.filters.status] || 'Tất cả'}{data.filters.search && <> · <strong>Từ khóa:</strong> {data.filters.search}</>}</p>
     </div>
     {!data.activity_count && <p className="activity-empty" role="status">Chưa có dữ liệu phù hợp với bộ lọc.</p>}
@@ -85,7 +86,7 @@ function ReportResults({ data, tab, page, setPage }) {
     <section className="organizer-report-panel analytics-details" hidden={tab !== 'activities'} aria-label="Báo cáo theo hoạt động">
       <div className="analytics-heading"><h2>{format(data.activity_count)} hoạt động</h2><span className="no-print">Trang {currentPage}/{pageCount}</span></div>
       <div className="organizer-report-rows">{data.rows.map((row, index) => <ActionRow key={row.id} className={`organizer-report-row${index < (currentPage - 1) * size || index >= currentPage * size ? ' organizer-report-other-page' : ''}`}>
-        <div><span className={`activity-status status-${row.status}`}>{activityStatuses[row.status]}</span><h3><Link data-row-primary to={`/bao-cao/hoat-dong/${row.id}`}>{row.title}</Link></h3><p>{activityTime(row.starts_at)}</p></div>
+        <div><span className={`activity-status status-${row.status}`}>{activityStatuses[row.status]}</span><h3><Link data-row-primary to={`/bao-cao/hoat-dong/${row.id}`}>{row.title}</Link></h3><p><DateTime value={row.starts_at} /></p></div>
         <dl><div><dt>Đơn đăng ký</dt><dd>{format(row.metrics.registered)}</dd></div><div><dt>Đã tham gia</dt><dd>{format(row.metrics.attended_completed)}</dd></div><div><dt>Phản hồi</dt><dd>{format(row.feedback.count)}</dd></div></dl>
       </ActionRow>)}</div>
       {pageCount > 1 && <nav className="analytics-actions no-print" aria-label="Phân trang báo cáo"><button type="button" className="button secondary" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Trang trước</button><button type="button" className="button secondary" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)}>Trang sau</button></nav>}

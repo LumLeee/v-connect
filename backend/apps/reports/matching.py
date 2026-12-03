@@ -23,6 +23,8 @@ from apps.core.pagination import StandardPagination
 from apps.participations.models import Invitation, Participation
 from apps.participations.views import IsVolunteer
 from apps.recommendations.embeddings import MODEL_REVISION, EmbeddingUnavailable, embed_texts
+from apps.recommendations.content import activity_text, profile_text
+from apps.recommendations.matching_cache import Source, vectors_for_sources
 
 ZONE = ZoneInfo('Asia/Ho_Chi_Minh')
 ANCHOR = datetime(1970, 1, 5, tzinfo=ZONE)
@@ -33,7 +35,7 @@ AI_LIMITS = {'skills': 35, 'interests': 14, 'availability': 21, 'semantic': 30}
 AI_FAILURE_CODES = {
     'disabled', 'configuration', 'dependencies_missing', 'model_missing', 'model_invalid',
     'busy', 'timeout', 'invalid_input', 'batch_too_large', 'invalid_output',
-    'inference_failed', 'invalid_vectors', 'input_limit', 'invalid_configuration',
+    'inference_failed', 'invalid_vectors', 'input_limit', 'invalid_configuration', 'source_changed',
 }
 
 
@@ -52,20 +54,6 @@ def matching_metadata(status, reason=None):
             'Kết quả này chưa áp dụng AI; không phải xác suất được duyệt.'
         ),
     }
-
-
-def profile_text(profile):
-    """Only declared matching fields, never identity, contact details or free-text bio."""
-    if not profile:
-        return ''
-    skills = sorted((skill.name for skill in profile.skills.all()), key=str.casefold)
-    interests = [item.strip() for item in profile.interests if item.strip()]
-    return '; '.join([*skills, *interests])[:settings.MATCHING_AI_MAX_TEXT_CHARS]
-
-
-def activity_text(activity):
-    skills = sorted((skill.name for skill in activity.required_skills.all()), key=str.casefold)
-    return '; '.join([activity.title, *skills, activity.description])[:settings.MATCHING_AI_MAX_TEXT_CHARS]
 
 
 def _unit_vector(vector):
@@ -92,26 +80,27 @@ def rank_matches(pairs):
         return rules, matching_metadata('disabled')
     if not pairs:
         return rules, matching_metadata('not_applicable')
-    texts, indexes = [], {}
+    sources, indexes = [], {}
     positions = []
-    def remember(value):
-        if value not in indexes:
-            indexes[value] = len(texts)
-            texts.append(value)
-        return indexes[value]
+    def remember(kind, instance, text):
+        pk = getattr(instance, 'pk', None)
+        key = (kind, str(pk) if pk is not None else text)
+        if key not in indexes:
+            indexes[key] = len(sources)
+            sources.append(Source(kind, pk, text))
+        return indexes[key]
     for activity, profile in pairs:
         source = profile_text(profile)
-        positions.append((remember(source), remember(activity_text(activity))) if source else None)
-    if not texts:
+        positions.append((remember('profile', profile, source), remember('activity', activity, activity_text(activity)))
+                         if source else None)
+    if not sources:
         return rules, matching_metadata('not_applicable')
     try:
         threshold = float(settings.MATCHING_AI_MIN_SIMILARITY)
         if not math.isfinite(threshold) or not 0 <= threshold < 1:
             raise EmbeddingUnavailable('invalid_configuration')
-        if len(texts) > settings.MATCHING_AI_MAX_TEXTS:
-            raise EmbeddingUnavailable('input_limit')
-        vectors = embed_texts(texts)
-        if len(vectors) != len(texts):
+        vectors = vectors_for_sources(sources, embedder=embed_texts)
+        if len(vectors) != len(sources):
             raise EmbeddingUnavailable('invalid_vectors')
         vectors = [_unit_vector(vector) for vector in vectors]
         matches = []

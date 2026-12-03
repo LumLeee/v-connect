@@ -1,10 +1,12 @@
 import ActionRow from '../components/ActionRow.jsx'
 import ConfirmationDialog from '../components/ConfirmationDialog.jsx'
+import ScheduleConflictWarning from '../components/ScheduleConflictWarning.jsx'
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import useApi from '../hooks/useApi.js'
 import { apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+import { scheduleConflictFrom } from '../api/scheduleConflicts.js'
+import DateTime from '../components/DateTime.jsx'
 import RequestState from '../components/RequestState.jsx'
 import { ReportPagination } from '../components/ReportMetrics.jsx'
 import OrganizerInvitationsPage from './OrganizerInvitationsPage.jsx'
@@ -44,13 +46,20 @@ function InvitationList() {
     const { item, action } = confirmation
     setBusy(true); setProblem(''); setSuccess('')
     try {
-      await apiPost(`${base}${item.id}/respond/`, { status: action })
+      await apiPost(`${base}${item.id}/respond/`, {
+        status: action, ...(confirmation.conflict ? { schedule_confirmation: confirmation.conflict.token } : {}),
+      })
       setSuccess(action === 'accepted' ? 'Đã xác nhận tham gia. Đăng ký của bạn đã được tự động duyệt.' : 'Đã từ chối lời mời.')
       setConfirmation(null)
       setParams(previous => { const next = new URLSearchParams(previous); next.set('page', '1'); return next })
       retry()
       window.dispatchEvent(new Event('notifications:changed'))
-    } catch (failure) { setProblem(failure.message); retry() }
+    } catch (failure) {
+      const conflict = scheduleConflictFrom(failure)
+      if (conflict) setConfirmation(value => ({ ...value, conflict }))
+      else setProblem(failure.message)
+      retry()
+    }
     finally { setBusy(false) }
   }
 
@@ -71,9 +80,10 @@ function InvitationList() {
     {confirmation && <ConfirmationDialog title="Xác nhận xử lý lời mời" busy={busy} onClose={() => setConfirmation(null)}><div className="activity-empty" aria-label="Xác nhận xử lý lời mời">{problem && <p role="alert" className="request-error">{problem}</p>}
       <h2>{confirmation.action === 'accepted' ? 'Xác nhận tham gia hoạt động?' : 'Từ chối lời mời này?'}</h2>
       <p>{confirmation.item.activity.title}</p>
-      <p>{activityTime(confirmation.item.activity.starts_at)} – {activityTime(confirmation.item.activity.ends_at)} · {confirmation.item.activity.address}</p>
+      <p><DateTime value={confirmation.item.activity.starts_at} /> – <DateTime value={confirmation.item.activity.ends_at} /> · {confirmation.item.activity.address}</p>
       <p>{confirmation.action === 'accepted' ? 'Bạn đồng ý tham gia theo thời gian, địa điểm hiện tại ở trên. Hệ thống sẽ kiểm tra số chỗ và tự động duyệt đăng ký.' : 'Phản hồi đã xác nhận không thể đổi; Nhà tổ chức không gửi lại cùng lời mời.'}</p>
-      <div className="activity-actions"><button className="button primary" disabled={busy} onClick={submit}>Xác nhận {confirmation.action === 'accepted' ? 'tham gia' : 'từ chối'}</button><button className="button secondary" disabled={busy} onClick={() => { setConfirmation(null); setProblem('') }}>Quay lại</button></div>
+      <ScheduleConflictWarning conflict={confirmation.conflict} volunteer />
+      <div className="activity-actions"><button className="button primary" disabled={busy} onClick={submit}>{confirmation.conflict ? 'Vẫn tham gia' : `Xác nhận ${confirmation.action === 'accepted' ? 'tham gia' : 'từ chối'}`}</button><button className="button secondary" disabled={busy} onClick={() => { setConfirmation(null); setProblem('') }}>Quay lại</button></div>
     </div></ConfirmationDialog>}
     {data && <><p role="status" className="vi-result">{data.count} lời mời{search ? ` khớp với “${search}”` : ''} · {statuses[status]}</p>
       {!data.count && <p className="activity-empty">{search || status !== 'all' ? 'Không có lời mời phù hợp với bộ lọc.' : 'Chưa có lời mời.'}</p>}
@@ -84,8 +94,8 @@ function InvitationList() {
         <p>Nhà tổ chức: {item.organizer_name}</p>
         </div>
         <div className="invitation-details">
-          <p>Gửi lúc: <time dateTime={item.created_at}>{activityTime(item.created_at)}</time></p>
-          {item.responded_at && <p>{item.status === 'withdrawn' ? 'Thu hồi lúc' : 'Phản hồi lúc'}: <time dateTime={item.responded_at}>{activityTime(item.responded_at)}</time></p>}
+          <p>Gửi lúc: <DateTime value={item.created_at} /></p>
+          {item.responded_at && <p>{item.status === 'withdrawn' ? 'Thu hồi lúc' : 'Phản hồi lúc'}: <DateTime value={item.responded_at} /></p>}
           {item.message && (item.message.length > 160 ? <details className="vi-message"><summary>Đọc lời nhắn</summary><p className="activity-description">{item.message}</p></details> : <p className="activity-description">Lời nhắn: {item.message}</p>)}
           {item.unavailable_reason && <p className="vi-unavailable">{item.status === 'pending' && <strong>Không thể chấp nhận: </strong>}{item.unavailable_reason}</p>}
           {item.activity_changed && <p className="vi-unavailable">Lịch hoặc địa điểm đã thay đổi. Kiểm tra thông tin hiện tại trước khi phản hồi.</p>}

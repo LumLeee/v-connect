@@ -99,6 +99,15 @@ test('AI thật phân tích phản hồi, soạn bản nháp có căn cứ và l
     await page.locator('.feedback-ai-panel').getByRole('button', { name: 'Phân tích AI', exact: true }).click()
     const analysis = await (await analysisResponse).json()
     expectRealAI(analysis)
+    expect(analysis.sentiment_model).toMatchObject({
+      status: 'active', reason: null,
+      model: 'lxyuan/distilbert-base-multilingual-cased-sentiments-student',
+      revision: '9d9ac661fd7b0b48535a1fc99b20ae6947629e65',
+    })
+    expect(analysis.method).toBe('local_embedding_then_distilled_v1')
+    expect(analysis.policy).toMatchObject({ minimum_score: 0.5, minimum_margin: 0.25, preserve_embedding_labels: true })
+    expect(analysis.entries).toHaveLength(2)
+    for (const entry of analysis.entries) expect(entry.review_token).toBeTruthy()
     expect(analysis.scope.feedback_count).toBe(2)
     expect(analysis.scope.analyzed_count).toBe(2)
     expect(analysis.scope.truncated).toBe(false)
@@ -106,7 +115,24 @@ test('AI thật phân tích phản hồi, soạn bản nháp có căn cứ và l
     expectEvidence(analysis.summary.evidence, rows)
     await expect(page.locator('.feedback-ai-panel').getByRole('status', { name: 'Trạng thái AI' })).toContainText('AI trên backend')
     await page.locator('.feedback-ai-panel').getByText('Phản hồi làm căn cứ cho trích dẫn', { exact: true }).click()
+    await page.locator('.feedback-label-review > summary').click()
+    const labelRow = page.locator('.feedback-label-row').filter({ hasText: improvement.content })
+    await labelRow.getByLabel('Nhãn bạn rà soát').selectOption('neutral')
+    const savedResponse = page.waitForResponse(response => response.url().endsWith(`/feedback/${improvement.id}/ai-review/`) && response.request().method() === 'POST')
+    await labelRow.getByRole('button', { name: 'Ghi nhận nhãn', exact: true }).click()
+    const savedHttp = await savedResponse
+    expect(savedHttp.status()).toBe(201)
+    const savedLabel = await savedHttp.json()
+    expect(savedLabel).toMatchObject({ label: 'neutral', source: 'human', reviewer: 'self',
+      original_label: analysis.entries.find(entry => entry.feedback_id === improvement.id).sentiment.key })
+    await expect(labelRow.getByRole('status')).toContainText('Trung tính')
     await capture(page, info, 'feedback-ai-real')
+    const reviewedResponse = page.waitForResponse(response => response.url().endsWith(analysisUrl) && response.request().method() === 'POST')
+    await page.locator('.feedback-ai-panel').getByRole('button', { name: 'Phân tích lại', exact: true }).click()
+    const reviewed = await (await reviewedResponse).json()
+    expect(reviewed.entries.find(entry => entry.feedback_id === improvement.id).my_review).toMatchObject({ id: savedLabel.id, label: 'neutral' })
+    expect(reviewed.sentiments).toEqual(analysis.sentiments)
+    expect(await get(page.request, feedbackUrl)).toEqual(originalList)
 
     await page.goto(`/bao-cao/hoat-dong/${activity.id}/tong-ket`)
     const draftResponse = page.waitForResponse(response => response.url().endsWith(draftUrl) && response.request().method() === 'POST')

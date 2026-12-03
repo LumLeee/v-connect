@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Award, CalendarDays, CheckCircle2, ClipboardList, Clock3, ScanLine, Search } from 'lucide-react'
@@ -9,7 +10,7 @@ import RequestState from '../components/RequestState.jsx'
 import useApi from '../hooks/useApi.js'
 import useNow from '../hooks/useNow.js'
 import { apiPost } from '../api/client.js'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 import { participationLabels } from '../api/participationFormat.js'
 import '../styles/volunteer-participations.css'
 import '../styles/volunteer-participation-hubs.css'
@@ -35,10 +36,9 @@ const modes = {
 const registrationStatuses = { all: 'Tất cả', ...participationLabels }
 const checkinStatuses = { all: 'Tất cả', open: 'Đang mở điểm danh', upcoming: 'Chưa đến giờ', attended: 'Đã điểm danh', closed: 'Đã hết giờ' }
 const feedbackStatuses = { all: 'Tất cả', pending: 'Chưa gửi', submitted: 'Đã gửi' }
-const exactTime = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' })
 
 function TimeValue({ value, now }) {
-  return <time dateTime={value} title={exactTime.format(new Date(value))}>{activityTime(value, now)}</time>
+  return <DateTime value={value} now={now} />
 }
 
 function HubFilters({ mode, search, dateFrom, dateTo, selected, summary, onChange }) {
@@ -102,11 +102,11 @@ function ActivityInfo({ entry, children }) {
 function EntryDetails({ entry, history = false }) {
   return <RecordDetails title={entry.activity.title}>
     <p>Nhà tổ chức: {entry.activity.organizer_name}</p><p>Địa điểm: {entry.activity.address}</p>
-    <p>Bắt đầu: {activityTime(entry.activity.starts_at)}</p><p>Kết thúc: {activityTime(entry.activity.ends_at)}</p>
-    <p>Trạng thái đơn: {participationLabels[entry.status]}</p><p>Đăng ký: {activityTime(entry.registered_at)}</p>
-    {entry.reviewed_at && <p>Xét duyệt: {activityTime(entry.reviewed_at)}</p>}
+    <p>Bắt đầu: <DateTime value={entry.activity.starts_at} /></p><p>Kết thúc: <DateTime value={entry.activity.ends_at} /></p>
+    <p>Trạng thái đơn: {participationLabels[entry.status]}</p><p>Đăng ký: <DateTime value={entry.registered_at} /></p>
+    {entry.reviewed_at && <p>Xét duyệt: <DateTime value={entry.reviewed_at} /></p>}
     <AttendanceStatus entry={entry} />
-    {history && entry.contribution && <><p>Điểm đóng góp: {entry.contribution.score} điểm</p><p>Cập nhật điểm: {activityTime(entry.contribution.updated_at)}</p></>}
+    {history && entry.contribution && <><p>Điểm đóng góp: {entry.contribution.score} điểm</p><p>Cập nhật điểm: <DateTime value={entry.contribution.updated_at} /></p></>}
     {history && entry.feedback && <p>Đánh giá của bạn: {entry.feedback.rating}/5</p>}
     {entry.activity.status === 'published' && <Link className="button secondary" to={`/hoat-dong/${entry.activity.id}`}>Xem hoạt động</Link>}
   </RecordDetails>
@@ -123,8 +123,8 @@ function RegistrationRow({ entry, busy, onCancel }) {
     <ActivityInfo entry={entry}><span className={`vp-badge vp-${entry.status}`}>{participationLabels[entry.status]}</span>
       {entry.activity.status !== 'published' && <span className={`activity-status status-${entry.activity.status}`}>{activityStatuses[entry.activity.status]}</span>}
     </ActivityInfo>
-    <div className="vp-row-meta"><p><span>Gửi đơn:</span> <time dateTime={entry.registered_at}>{activityTime(entry.registered_at)}</time></p>
-      {entry.reviewed_at && ['approved', 'rejected'].includes(entry.status) && <p><span>Xét duyệt:</span> <time dateTime={entry.reviewed_at}>{activityTime(entry.reviewed_at)}</time></p>}
+    <div className="vp-row-meta"><p><span>Gửi đơn:</span> <DateTime value={entry.registered_at} /></p>
+      {entry.reviewed_at && ['approved', 'rejected'].includes(entry.status) && <p><span>Xét duyệt:</span> <DateTime value={entry.reviewed_at} /></p>}
       {entry.cancellation_reason === 'activity_cancelled' && <p>Đơn bị hủy do hoạt động bị hủy.</p>}
       {entry.cancellation_reason === 'volunteer' && <p>Bạn đã hủy đơn đăng ký này.</p>}
       {entry.status === 'pending' && !open && entry.activity.status === 'published' && <p>Đã hết hạn xét duyệt.</p>}

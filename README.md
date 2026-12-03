@@ -4,7 +4,7 @@ Website quản lý tình nguyện viên, xây mới bằng **React JavaScript + 
 
 ## Trạng thái
 
-Đã có xác thực/phân quyền, hồ sơ và avatar, hoạt động/timeline/ảnh bìa, đăng ký/xét duyệt, lời mời, điểm danh thủ công/QR, phản hồi, điểm đóng góp, xếp hạng và báo cáo/quản trị. Thông báo có nhắc trước 1 giờ và hàng đợi email; SMTP thật chưa cấu hình. [AI ghép nối](document/AI_GHEP_NOI.md) kết hợp quy tắc với embedding local và có dự phòng. [AI phản hồi/bản nháp báo cáo](document/AI_PHAN_HOI_VA_BAO_CAO.md) là công cụ hỗ trợ thử nghiệm, không phải mô hình cảm xúc chuyên dụng hoặc mô hình sinh văn bản. Xem [trạng thái và giới hạn](document/TRANG_THAI_VA_KIEM_THU.md).
+Đã có xác thực/phân quyền, hồ sơ và avatar, hoạt động/timeline/ảnh bìa, đăng ký/xét duyệt, lời mời, điểm danh thủ công/QR, phản hồi, điểm đóng góp, xếp hạng và báo cáo/quản trị. Thông báo có nhắc trước 1 giờ và hàng đợi email; SMTP thật chưa cấu hình. [AI ghép nối](document/AI_GHEP_NOI.md) kết hợp quy tắc với embedding local và có dự phòng. [AI phản hồi/bản nháp báo cáo](document/AI_PHAN_HOI_VA_BAO_CAO.md) là công cụ hỗ trợ thử nghiệm: phân tích cảm xúc kết hợp embedding với bộ phân loại riêng, cho phép người quản lý rà soát nhãn; bản nháp báo cáo trích xuất từ dữ liệu, không dùng mô hình sinh văn bản. Xem [trạng thái và giới hạn](document/TRANG_THAI_VA_KIEM_THU.md).
 
 Volunteer/Organizer dùng email đăng nhập; Admin dùng username, không bắt buộc email. Quyền truy cập được kiểm tra trên API. Không có tài khoản mẫu hoặc mật khẩu Admin mặc định. Chi tiết: [Tài khoản và hồ sơ](document/TAI_KHOAN_VA_HO_SO.md).
 
@@ -39,6 +39,14 @@ Nếu `py` chưa có trên PATH, dùng đường dẫn đến Python 3.12. Works
 
 ```powershell
 .\.venv\Scripts\python.exe backend/manage.py prepare_matching_model
+```
+
+Sau khi áp dụng migration, có thể tính trước vector ghép nối bằng `python backend/manage.py precompute_matching_embeddings` trong `.venv`. Thêm `--loop` để cập nhật liên tục các nguồn mới hoặc đã sửa. Nếu không chạy worker, trang ghép nối sẽ tự tính và lưu phần vector còn thiếu. Vector được dùng lại sau khi khởi động backend; danh sách lớn được chia thành nhiều đợt, tối đa 256 văn bản/đợt mặc định. Xem [cách vận hành cache](document/AI_GHEP_NOI.md#tính-trước-và-cập-nhật-vector).
+
+Phân tích phản hồi có thêm bộ phân loại cảm xúc chạy offline. Chuẩn bị bằng lệnh dưới; thiếu mô hình thì kết quả dùng embedding dự phòng. `FEEDBACK_SENTIMENT_ENGINE=embedding` cho phép trở lại cách cũ. Xem [kết quả thử và giới hạn](document/AI_PHAN_HOI_VA_BAO_CAO.md).
+
+```powershell
+.\.venv\Scripts\python.exe backend/manage.py prepare_sentiment_model
 ```
 
 ## 3. Chuẩn bị MySQL80
@@ -183,7 +191,9 @@ Playwright có 62 ca trên desktop 1280px và màn hình hẹp 390px, đồng th
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Kết nối MySQL |
 | `DB_TEST_NAME` | Schema kiểm thử chưa tồn tại, dạng `test_…`, tối đa 64 ký tự; mặc định `test_v_connect` |
 | `MATCHING_AI_ENABLED`, `MATCHING_AI_MODEL_DIR` | Bật AI ghép nối và thư mục model local; các giới hạn timeout/cache/đầu vào trong [hướng dẫn](document/AI_GHEP_NOI.md) |
+| `MATCHING_AI_MAX_TEXTS`, `MATCHING_AI_REQUEST_TIMEOUT` | Mặc định tối đa 256 văn bản mỗi đợt và ngân sách mềm 20 giây cho các đợt tính phần còn thiếu; không giới hạn cả danh sách ở 256 |
 | `FEEDBACK_AI_ENABLED`, `FEEDBACK_AI_MAX_ITEMS` | Bật nhãn phản hồi bằng embedding, tối đa 40 phản hồi/lần mặc định; cờ quy tắc có nguồn riêng, vẫn cần đọc thủ công |
+| `FEEDBACK_SENTIMENT_ENGINE`, `FEEDBACK_SENTIMENT_*` | Mặc định `onnx`, bộ phân loại riêng kết hợp embedding; cấu hình model/CPU/cache/timeout tại [tài liệu AI](document/AI_PHAN_HOI_VA_BAO_CAO.md) |
 | `REPORT_AI_ENABLED`, `REPORT_AI_MAX_FEEDBACK` | Bật chọn trích dẫn cho bản nháp, mặc định xét 40 phản hồi hợp lệ mới nhất; số liệu dùng mẫu cố định |
 | `VITE_API_BASE_URL` | URL công khai, mặc định `/api/v1` |
 | `VITE_BACKEND_PROXY` | Backend cho Vite development proxy |

@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EyeOff, MessageSquare, RefreshCw, Star, X } from 'lucide-react'
@@ -8,7 +9,7 @@ import FeedbackAiAnalysis from '../components/FeedbackAiAnalysis.jsx'
 import { ReportPagination } from '../components/ReportMetrics.jsx'
 import useApi from '../hooks/useApi.js'
 import { apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/activities.css'
 import '../styles/admin-feedback.css'
 
@@ -16,7 +17,7 @@ const statuses = { all: 'Tất cả', visible: 'Chưa ẩn', hidden: 'Đã ẩn'
 
 function FeedbackTime({ value }) {
   return value && Number.isFinite(Date.parse(value))
-    ? <time dateTime={value}>{activityTime(value)}</time>
+    ? <DateTime value={value} />
     : <span>Chưa có thông tin</span>
 }
 

@@ -99,9 +99,14 @@ Mỗi phần tử `timeline` gồm `{title, description, starts_at, ends_at}`:
 - Chỉ tài khoản Volunteer đăng ký cho chính mình khi hoạt động Công khai và còn chỗ. Khi bật kiểm tra thời gian, giờ bắt đầu là hạn đăng ký, tự hủy và xét duyệt; tại đúng giờ bắt đầu, các thao tác này đóng.
 - Mỗi người có tối đa một `Participation` cho mỗi hoạt động. Lần đầu là Chờ duyệt (`pending`). Tự hủy (`cancelled`, lý do `volunteer`) có thể đăng ký lại khi còn mở, dùng lại bản ghi và trở về Chờ duyệt. Đã bị từ chối (`rejected`) hoặc bị hủy cùng hoạt động không được đăng ký lại.
 - Chỉ chủ hoạt động duyệt/từ chối đơn đang Chờ duyệt; lưu người và thời điểm xét duyệt. Không duyệt tài khoản đã khóa hoặc không còn vai trò Volunteer.
+- Khi duyệt một người đã được duyệt ở hoạt động Công khai khác có khoảng thời gian giao nhau, hệ thống cảnh báo trùng lịch trước khi lưu. Nhà tổ chức có thể chọn **Quay lại** để trao đổi với ứng viên, hoặc **Vẫn duyệt** sau khi xác nhận khả năng thu xếp. Chỉ hiển thị số lịch trùng; không cung cấp tên, ID, thời gian, địa điểm hay nhà tổ chức của hoạt động khác. Hai khoảng liền nhau tại đúng giờ kết thúc/bắt đầu không tính là trùng. Đơn Chờ duyệt/Bị từ chối/Đã hủy và hoạt động Nháp/Hoàn thành/Đã hủy không tính vào cảnh báo.
 - Sức chứa tính số Được duyệt (`approved`), không tính đơn chờ. Đủ chỗ thì chặn cả đăng ký mới và duyệt thêm; tự hủy đơn đã duyệt giải phóng chỗ. Đơn chưa được duyệt khi quá hạn vẫn Chờ duyệt, không tự đổi quyết định.
 - Bản đăng ký lưu lịch và địa chỉ tại lúc đăng ký, đối chiếu với dữ liệu hiện tại để trả `activity_changed`. Đăng ký lại cập nhật bản chụp này.
 - Đăng ký, hủy, xét duyệt, đổi sức chứa và hủy hoạt động cùng khóa dòng hoạt động trong transaction; unique tại database chống trùng người/hoạt động và việc tranh chỗ cuối không vượt sức chứa.
+
+Cảnh báo dùng HTTP `409`, mã `schedule_conflict`, chi tiết gồm `conflict_count` và `confirmation_token`. Lần đầu chưa thay đổi đơn, nhật ký hoặc thông báo. Khi người dùng chủ động tiếp tục, frontend gửi lại quyết định cùng `schedule_confirmation`. Token ký có hạn 10 phút, ràng buộc người, quyết định, lịch hoạt động và tập lịch trùng hiện tại; hết hạn, sai token hoặc lịch đã đổi sẽ yêu cầu xác nhận lại. Backend vẫn kiểm tra quyền, trạng thái, sức chứa, tài khoản và hạn xét duyệt. Không dùng cờ boolean để bỏ qua kiểm tra. Nhật ký ghi số lịch trùng đã xác nhận, không lưu token.
+
+Hai luồng duyệt đơn và chấp nhận lời mời khóa hoạt động rồi cùng khóa dòng tài khoản tình nguyện viên, giúp các quyết định đồng thời ở hai hoạt động kiểm tra lịch sau quyết định đã ghi trước. Cảnh báo phản ánh lịch tại thời điểm xét duyệt; thay đổi lịch sau này vẫn sử dụng thông báo thay đổi hoạt động hiện có.
 
 Nhà tổ chức xem họ tên, email, điện thoại và hồ sơ ứng viên trong hoạt động sở hữu. Danh sách ứng viên và avatar không công khai. Chi tiết hồ sơ ứng viên dùng API có quyền này, không đổi sang phiên đăng nhập của ứng viên.
 
@@ -121,6 +126,7 @@ Chủ hoạt động gửi lời mời cho Volunteer đang hoạt động đã b
 
 - Lời mời Chờ phản hồi (`pending`) không tạo đơn và không giữ chỗ. Khi chấp nhận, backend kiểm tra lại trạng thái hoạt động, tài khoản, hạn đăng ký và sức chứa. Nếu hết chỗ, lời mời vẫn chờ để người nhận thử lại khi có chỗ.
 - Chấp nhận hợp lệ (`accepted`) tạo ngay đơn Được duyệt, hoặc cập nhật đơn Chờ duyệt/đơn tự hủy. Người duyệt là người gửi lời mời; nhật ký ghi người nhận thực sự xác nhận và nguồn `invitation`.
+- Nếu có lịch đã được duyệt trùng thời gian, người nhận thấy cảnh báo trước khi chấp nhận. Có thể **Quay lại** hoặc chọn **Vẫn tham gia** để chủ động xác nhận. Dùng cùng cơ chế token và kiểm tra lại như duyệt đơn; cảnh báo chưa tạo/cập nhật đăng ký hoặc phản hồi lời mời. Từ chối lời mời không cần xác nhận trùng lịch.
 - Không dùng lời mời để vượt đơn đã được duyệt, bị từ chối hoặc bị hủy cùng hoạt động. Chấp nhận lặp không tạo đơn/thông báo mới và không duyệt lại đơn đã tự hủy sau lần chấp nhận trước.
 - Mỗi người/hoạt động chỉ có một lời mời. Gửi lặp trả bản ghi cũ, không gửi lại thông báo. Đã chấp nhận/từ chối (`declined`)/thu hồi (`withdrawn`) không đổi phản hồi hoặc gửi lại cùng lời mời.
 - Chủ hoạt động chỉ thu hồi lời mời đang chờ. Người nhận có thể từ chối; chấp nhận bị chặn nếu hoạt động đã đóng, quá hạn, tài khoản không khả dụng hoặc hết chỗ.
@@ -256,6 +262,8 @@ Frontend đọc `time_checks_disabled` từ API, không có công tắc riêng. 
 | Khám phá/gợi ý loại hoạt động đã bắt đầu; ghép nối xét xung đột lịch đã duyệt | Không loại chỉ vì đã bắt đầu hoặc xung đột lịch đã duyệt |
 
 Chế độ thử **vẫn giữ** xác thực, vai trò/quyền sở hữu, CSRF, trạng thái, sức chứa, tài khoản hợp lệ, đơn Được duyệt, yêu cầu điểm danh, giới hạn điểm, phiên bản và lý do sửa điểm. Hoạt động/mốc chương trình vẫn cần lịch hợp lệ; kết thúc sau bắt đầu, mốc nằm trong hoạt động. Lịch rảnh vẫn kiểm tra dữ liệu.
+
+Cảnh báo trùng lịch khi **duyệt đơn/chấp nhận lời mời** luôn hoạt động cả trong chế độ thử. Đây là cảnh báo có thể chủ động xác nhận để tiếp tục, độc lập với việc ghép nối tự loại lịch trùng và các điều kiện hạn thời gian ở trên.
 
 Ngày giờ vẫn được lưu, hiển thị, lọc và vẽ biểu đồ; nhóm sắp diễn ra/đang diễn ra trên tổng quan vẫn phản ánh lịch thật. Tắt chế độ thử không tự đảo ngược trạng thái Hoàn thành, điểm danh hay điểm đã ghi. Công tắc không thay đổi hạn phiên, token mật khẩu hoặc lịch gửi/nhắc email.
 

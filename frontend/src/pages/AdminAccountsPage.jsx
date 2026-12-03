@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { LockKeyhole, RefreshCw, Search, ShieldCheck, UnlockKeyhole, X } from 'lucide-react'
@@ -9,7 +10,7 @@ import { ReportPagination } from '../components/ReportMetrics.jsx'
 import useApi from '../hooks/useApi.js'
 import { roleLabels } from '../auth/context.js'
 import { apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/activities.css'
 import '../styles/admin-accounts.css'
 
@@ -17,7 +18,7 @@ const statusLabels = { active: 'Hoạt động', locked: 'Bị khóa' }
 
 function AccountDate({ value }) {
   return value && Number.isFinite(Date.parse(value))
-    ? <time dateTime={value}>{activityTime(value)}</time>
+    ? <DateTime value={value} />
     : <span className="muted">Chưa có thông tin</span>
 }
 

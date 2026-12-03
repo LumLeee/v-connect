@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import ActionRow from '../components/ActionRow.jsx'
 import RecordDetails from '../components/RecordDetails.jsx'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -9,7 +10,7 @@ import useApi from '../hooks/useApi.js'
 import RequestState from '../components/RequestState.jsx'
 import OrganizerActivityHeader from '../components/OrganizerActivityHeader.jsx'
 import { ReportPagination } from '../components/ReportMetrics.jsx'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/activities.css'
 import '../styles/matching.css'
 import '../styles/volunteer-matching.css'
@@ -51,7 +52,7 @@ function VolunteerActivityMatch({ entry, limits }) {
     <span className="matching-score">{entry.score}/100 điểm</span>
     <div className="matching-card-info">
       <h2><Link to={`/hoat-dong/${activity.id}`}>{activity.title}</Link></h2>
-      <p className="vm-activity-meta">{activityTime(activity.starts_at)}{activity.address && <> · {activity.address}</>}</p>
+      <p className="vm-activity-meta"><DateTime value={activity.starts_at} />{activity.address && <> · {activity.address}</>}</p>
       {!!matchingSkills.length && <div className="vm-skills-group">
         <p className="vm-skills-label">Kỹ năng khớp hồ sơ</p>
         <div className="activity-skill-tags vm-matched-skills" aria-label="Kỹ năng khớp hồ sơ">{matchingSkills.map(skill => <span key={skill.id}><Check size={14} aria-hidden="true" />{skill.name}</span>)}</div>

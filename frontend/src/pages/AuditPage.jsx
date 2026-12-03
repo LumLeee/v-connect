@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ClipboardList, RefreshCw, X } from 'lucide-react'
@@ -5,12 +6,13 @@ import ActionRow from '../components/ActionRow.jsx'
 import useApi from '../hooks/useApi.js'
 import RequestState from '../components/RequestState.jsx'
 import { ReportPagination } from '../components/ReportMetrics.jsx'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/activities.css'
 import '../styles/audit.css'
 import '../styles/admin-audit.css'
 
 const actions = { account_locked: 'Khóa tài khoản', account_unlocked: 'Mở khóa tài khoản', review_approved: 'Duyệt đăng ký', review_rejected: 'Từ chối đăng ký', attendance_confirmed: 'Xác nhận có mặt', attendance_code_issued: 'Tạo mã điểm danh', attendance_code_revoked: 'Thu hồi mã điểm danh', feedback_hidden: 'Ẩn phản hồi', activity_created: 'Tạo hoạt động', activity_updated: 'Sửa hoạt động', activity_status_changed: 'Đổi trạng thái hoạt động', activity_cover_changed: 'Đổi ảnh bìa', contribution_confirmed: 'Xác nhận đóng góp', contribution_updated: 'Điều chỉnh đóng góp', invitation_sent: 'Gửi lời mời', invitation_accepted: 'Chấp nhận lời mời', invitation_declined: 'Từ chối lời mời', invitation_withdrawn: 'Thu hồi lời mời' }
+actions.feedback_sentiment_reviewed = 'Đánh giá nhãn phản hồi'
 const searchFields = [['date_from', 'Từ ngày', 'date'], ['date_to', 'Đến ngày', 'date'], ['actor_search', 'Người thực hiện', 'text'], ['subject_search', 'Tài khoản liên quan', 'text'], ['activity_search', 'Tên hoạt động', 'text']]
 const idFields = [['actor', 'Mã người thực hiện'], ['subject', 'Mã tài khoản liên quan'], ['activity', 'Mã hoạt động'], ['object_id', 'Mã đối tượng']]
 const filterLabels = Object.fromEntries([['action', 'Thao tác'], ...searchFields, ...idFields])
@@ -39,7 +41,7 @@ function AuditFilters({ values, onApply, onReset }) {
 }
 
 function AuditTime({ value }) {
-  return value && Number.isFinite(Date.parse(value)) ? <time dateTime={value}>{activityTime(value)}</time> : <span>Chưa có thời gian</span>
+  return value && Number.isFinite(Date.parse(value)) ? <DateTime value={value} /> : <span>Chưa có thời gian</span>
 }
 
 export default function AuditPage() {

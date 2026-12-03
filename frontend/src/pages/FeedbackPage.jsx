@@ -1,9 +1,10 @@
+import DateTime from '../components/DateTime.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import RequestState from '../components/RequestState.jsx'
 import useUnsavedChanges from '../hooks/useUnsavedChanges.js'
 import { apiGet, apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import { CheckCircle2, RefreshCw, Star } from 'lucide-react'
 import '../styles/activities.css'
 import '../styles/volunteer-feedback.css'
@@ -73,7 +74,7 @@ function FeedbackForm({ id }) {
     <div className="activity-heading vf-heading"><h1>Phản hồi của tôi</h1>
       <button type="button" className="button secondary" disabled={busy || loading} onClick={retry}><RefreshCw size={17} aria-hidden="true" />Làm mới</button>
     </div>
-    {data?.activity && <div className="vf-context"><h2>{data.activity.title}</h2><p>{activityTime(data.activity.starts_at)}{data.activity.address && ` · ${data.activity.address}`}</p></div>}
+    {data?.activity && <div className="vf-context"><h2>{data.activity.title}</h2><p><DateTime value={data.activity.starts_at} />{data.activity.address && ` · ${data.activity.address}`}</p></div>}
     <RequestState loading={loading} error={error} retry={retry} />
     {!feedback && failure && <div role="alert" className="request-error vf-submit-error"><p>{failure}</p><p>Nội dung đang nhập được giữ lại. Kiểm tra trạng thái rồi thử gửi lại.</p></div>}
     {feedback ? <article className="activity-editor vf-card vf-submitted" aria-label="Phản hồi đã gửi">
@@ -81,7 +82,7 @@ function FeedbackForm({ id }) {
       <div className="vf-saved-rating"><span className="vf-display-stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(value => <Star key={value} size={24} className={value <= feedback.rating ? 'selected' : ''} />)}</span>
         <strong>Điểm đánh giá: {feedback.rating}/5</strong><span>{ratingLabels[feedback.rating - 1]}</span></div>
       <h3>Nội dung phản hồi</h3><p className="activity-description vf-content">{feedback.content}</p>
-      <p className="vf-sent-at">Đã gửi: <time dateTime={feedback.created_at}>{activityTime(feedback.created_at)}</time>.</p>
+      <p className="vf-sent-at">Đã gửi: <DateTime value={feedback.created_at} />.</p>
       {feedback.is_hidden && <div className="vf-hidden"><p>Phản hồi đã bị Admin ẩn và không được tính vào điểm trung bình.</p><p>Lý do: {feedback.hidden_reason}</p></div>}
     </article> : canSubmit ? <form className="activity-editor vf-card" onSubmit={submit} noValidate aria-label="Gửi phản hồi hoạt động" aria-busy={busy}>
       <p className="vf-once-note" id="feedback-once-note">Chỉ gửi một lần. Bạn không thể sửa hoặc xóa sau khi gửi.</p>

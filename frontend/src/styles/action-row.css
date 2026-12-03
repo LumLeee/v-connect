@@ -1,5 +1,17 @@
 .action-row .row-redundant-action,
 .action-row .row-empty-actions { display: none !important; }
+.action-row { position: relative; isolation: isolate; }
+.action-row > .action-row-target {
+  position: absolute; inset: 0; z-index: 1; display: block;
+  width: 100%; height: 100%; padding: 0; margin: 0; border: 0;
+  border-radius: inherit; background: transparent; cursor: pointer;
+}
+.action-row:has(> .action-row-target:focus-visible) { outline: 3px solid #d89d37; outline-offset: 4px; }
+.action-row > .action-row-target:focus-visible { outline: 0; }
+.action-row > .action-row-target:disabled,
+.action-row > .action-row-target[aria-disabled="true"] { cursor: default; }
+/* Independent controls remain above the stretched main link/button. */
+:where(.action-row) :where(a, button, input, select, textarea, label, summary, [role="button"], [role="link"]) { position: relative; z-index: 2; }
 .om-content .om-activity-row:has(> .om-row-actions.row-empty-actions) {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }

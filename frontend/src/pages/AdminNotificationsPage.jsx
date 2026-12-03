@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Bell, CheckCheck, Mail, RefreshCw } from 'lucide-react'
@@ -6,7 +7,7 @@ import RequestState from '../components/RequestState.jsx'
 import { ReportPagination } from '../components/ReportMetrics.jsx'
 import useApi from '../hooks/useApi.js'
 import { apiMutation, apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/admin-notifications.css'
 
 const states = [['all', 'Tất cả', 'total'], ['unread', 'Chưa đọc', 'unread'], ['read', 'Đã đọc', 'read']]
@@ -91,7 +92,7 @@ export default function AdminNotificationsPage() {
       <div className="ad-notification-groups">{groups(data.results).map(([day, group]) => <section key={day} aria-label={group.label}><h2>{group.label}</h2><div className="ad-notification-list">{group.items.map(item => {
         const canOpen = safeLink(item.href), Row = canOpen ? ActionRow : 'article'
         return <Row key={item.id} className={`ad-notification-row${item.read_at ? '' : ' unread'}`} {...(canOpen ? { label: `Mở thông báo ${item.title}` } : {})}>
-          <div className="ad-notification-main"><div className="ad-notification-row-heading"><h3>{item.title}</h3><span>{item.read_at ? 'Đã đọc' : 'Chưa đọc'}</span></div><p>{item.body}</p><p className="ad-notification-time">{item.created_at && Number.isFinite(Date.parse(item.created_at)) ? <time dateTime={item.created_at}>{activityTime(item.created_at)}</time> : 'Chưa có thời gian'}</p>
+          <div className="ad-notification-main"><div className="ad-notification-row-heading"><h3>{item.title}</h3><span>{item.read_at ? 'Đã đọc' : 'Chưa đọc'}</span></div><p>{item.body}</p><p className="ad-notification-time">{item.created_at && Number.isFinite(Date.parse(item.created_at)) ? <DateTime value={item.created_at} /> : 'Chưa có thời gian'}</p>
             {canOpen && <button type="button" data-row-primary className="ad-notification-open" disabled={busy || loading} onClick={() => markRead(item, true)}>Mở nội dung liên quan</button>}
           </div>{!item.read_at && <button type="button" className="button secondary" data-row-keep-action disabled={busy || loading} onClick={() => markRead(item)}>{operation === item.id ? 'Đang đánh dấu…' : 'Đánh dấu đã đọc'}</button>}
         </Row>

@@ -1,0 +1,765 @@
+{
+  "version": "4.0",
+  "provenance": {
+    "origin": "AI authored synthetic Vietnamese volunteer-activity feedback; independent single-author construction.",
+    "evaluation_role": "independent frozen holdout",
+    "created_date": "2026-12-01",
+    "language": "vi",
+    "author_count": 1,
+    "author_type": "AI agent",
+    "human_rater_count": 0,
+    "contains_production_data": false,
+    "contains_real_people_or_contact_details": false,
+    "authored_without_classifier_source_or_predictions": true,
+    "frozen_before_model_evaluation": true
+  },
+  "limitations": [
+    "Entirely synthetic Vietnamese examples authored and labelled by one AI agent; zero human raters or adjudicators.",
+    "No production feedback, real personal data, model predictions, or classifier tuning thresholds were used to author these texts.",
+    "Labels are author judgments, not validated ground truth; results on this fixture do not establish production accuracy or calibrated confidence.",
+    "The uncertain label denotes an unresolved, conflicting, mixed, or underspecified evaluative stance. Negation alone does not imply uncertain.",
+    "Review flags are requests for human review, not proof of spam or an incident. Actual safety/privacy events are distinguished from negated, hypothetical, and training references.",
+    "Each split has 60 balanced sentiment cases and 20 flag diagnostics. Diagnostic rows are not used as sentiment-label ground truth.",
+    "Stored Vietnamese includes NFC and deliberately decomposed NFD text, as well as informal spelling, slang, and unaccented text."
+  ],
+  "annotation_schema": {
+    "sentiment_labels": [
+      "positive",
+      "neutral",
+      "negative",
+      "uncertain"
+    ],
+    "expected_flags": "List containing spam and/or incident; empty means neither is annotated.",
+    "expected_spam": "Boolean equivalent of spam membership in expected_flags.",
+    "expected_incident": "Boolean equivalent of incident membership in expected_flags.",
+    "annotation_reason": "Author rationale for sentiment rows; not input to the classifier."
+  },
+  "cases": [
+    {
+      "id": "v4-hold-p01",
+      "content": "Buổi thu âm sách nói được chuẩn bị kỹ, người phụ trách kiên nhẫn chỉ tôi từng bước. Tôi ra về thấy rất phấn khởi.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Clear satisfaction with support and preparation."
+    },
+    {
+      "id": "v4-hold-p02",
+      "content": "Tôi cứ lo mình may chậm sẽ vướng nhóm, nhưng các bạn chia việc vừa sức nên tôi góp được phần mình. Thật sự rất vui.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Worry is resolved by a clearly positive experience."
+    },
+    {
+      "id": "v4-hold-p03",
+      "content": "Không có sân khấu hay quà lưu niệm, vậy mà buổi sửa đồ chơi này lại là hoạt động tôi thích nhất trong tháng.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Absent extras do not negate a strong favorable judgment."
+    },
+    {
+      "id": "v4-hold-p04",
+      "content": "Mọi người chủ động nhường phần việc ngồi cho cô chú lớn tuổi, cách sắp xếp ấy làm tôi quý đội hơn nhiều.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Direct appreciation of considerate task allocation."
+    },
+    {
+      "id": "v4-hold-p05",
+      "content": "chuyen di gom chan am qua on, minh duoc huong dan ro rang nen lam rat thoai mai",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Unaccented clear approval."
+    },
+    {
+      "id": "v4-hold-p06",
+      "content": "Tôi không còn ngại hỏi khi chưa hiểu nữa vì anh chị hướng dẫn rất nhẹ nhàng. Buổi hỗ trợ làm tôi tự tin và vui hơn.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Negated reluctance and explicit positive outcome."
+    },
+    {
+      "id": "v4-hold-p07",
+      "content": "Dù phải xếp lại cả bàn sách, cả nhóm cùng xử lý nên chẳng ai cáu; tôi thấy tinh thần làm việc rất tuyệt.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Inconvenience with an explicit positive overall assessment."
+    },
+    {
+      "id": "v4-hold-p08",
+      "content": "Phần giới thiệu có thể gọn hơn một chút, nhưng tổng thể ngày làm bếp cộng đồng này khiến tôi rất hài lòng.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Minor suggestion and explicit overall satisfaction."
+    },
+    {
+      "id": "v4-hold-p09",
+      "content": "Lần trước tôi thấy khó hòa nhập, lần này có người dẫn tôi làm quen từng tổ nên trải nghiệm tốt lên rõ rệt.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Historical discomfort replaced by current improvement."
+    },
+    {
+      "id": "v4-hold-p10",
+      "content": "Từng tấm thiệp tụi mình làm đều được các cụ đón nhận, tôi thấy buổi chiều bỏ ra thật đáng giá.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Clear sense of meaningful contribution."
+    },
+    {
+      "id": "v4-hold-p11",
+      "content": "Không thể nói là tôi thất vọng được, đội đã hỗ trợ người mới tận tình hơn cả điều tôi mong chờ.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Denial of disappointment paired with praise."
+    },
+    {
+      "id": "v4-hold-p12",
+      "content": "Tui khoái buổi ráp kệ này ghê, làm được việc mà còn học thêm từ mấy cô chú trong đội.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Colloquial enthusiasm with positive reasons."
+    },
+    {
+      "id": "v4-hold-p13",
+      "content": "Chuyến khảo sát cây xanh phải đi bộ khá lâu, nhưng tôi thích cách cả đội cùng giải đáp thắc mắc và muốn tham gia tiếp.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Exertion with an unambiguous favorable conclusion."
+    },
+    {
+      "id": "v4-hold-p14",
+      "content": "Cảm ơn nhóm đã nhắc lịch đúng lúc và gửi sơ đồ rõ ràng, mọi thứ thuận lợi từ lúc tôi bắt đầu tham gia.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Thanks and direct approval of coordination."
+    },
+    {
+      "id": "v4-hold-p15",
+      "content": "Buổi làm đồ dùng tái chế hôm nay xịn sò thiệc, mình vụng mà vẫn được chỉ tận tay, mê lun.",
+      "expected_sentiment": "positive",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Slang and typos retain strong positive sentiment."
+    },
+    {
+      "id": "v4-hold-n01",
+      "content": "Tôi phụ trách đếm bút màu, ghi tổng số vào phiếu rồi bàn giao cho tổ đóng túi.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Factual duties without appraisal."
+    },
+    {
+      "id": "v4-hold-n02",
+      "content": "Ca của tôi bắt đầu lúc chín giờ tại phòng phía sau thư viện, có sáu người cùng làm.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Schedule, place and headcount only."
+    },
+    {
+      "id": "v4-hold-n03",
+      "content": "Các tấm chăn được chia thành ba cỡ; tôi xếp cỡ nhỏ ở ngăn dưới và cỡ lớn ở ngăn trên.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Description of sorting arrangement."
+    },
+    {
+      "id": "v4-hold-n04",
+      "content": "Tôi không tham gia phần nấu ăn, hôm đó nhiệm vụ của tôi là rửa và xếp khay.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Negation distinguishes roles without evaluating them."
+    },
+    {
+      "id": "v4-hold-n05",
+      "content": "Sáng nay đội dán bản đồ cây ở sân, chiều chuyển bản đồ vào phòng sinh hoạt.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Factual change of location."
+    },
+    {
+      "id": "v4-hold-n06",
+      "content": "Tôi mang hai cuộn chỉ tới bàn may rồi nhận lại số chỉ còn thừa khi kết thúc.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Material handover only."
+    },
+    {
+      "id": "v4-hold-n07",
+      "content": "minh ghi so nha theo thu tu trong danh sach, ban di cung kiem tra lai so luong cay",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Unaccented description of two assigned tasks, no real addresses."
+    },
+    {
+      "id": "v4-hold-n08",
+      "content": "Phiên thu âm của tôi gồm ba đoạn, giữa các đoạn có khoảng dừng để người phụ trách lưu tệp.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Technical procedure without an evaluation."
+    },
+    {
+      "id": "v4-hold-n09",
+      "content": "Nhóm dùng giấy màu xanh cho thẻ bàn và giấy màu trắng để ghi tên vật dụng.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Material and color facts."
+    },
+    {
+      "id": "v4-hold-n10",
+      "content": "Bàn tiếp nhận đặt ở tầng trệt, sau khi ghi danh tôi lên phòng tập ở tầng hai.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Route within the activity venue."
+    },
+    {
+      "id": "v4-hold-n11",
+      "content": "Trong buổi trao chăn, tôi gọi từng số thứ tự; một bạn khác đưa túi cho người đến nhận.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Division of volunteer responsibilities."
+    },
+    {
+      "id": "v4-hold-n12",
+      "content": "Tôi đã hoàn thành phần đánh dấu sách, còn phần bọc bìa được chuyển cho ca ngày mai.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Progress report with no favorable or unfavorable judgment."
+    },
+    {
+      "id": "v4-hold-n13",
+      "content": "Hôm nay bàn sửa đồ chơi nhận bốn xe nhựa và ba con thú vải, cuối giờ ghi lại số món đã bàn giao.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Activity quantities only."
+    },
+    {
+      "id": "v4-hold-n14",
+      "content": "Tôi không ở lại chụp hình tập thể vì phải về đúng giờ xe chạy; đã báo người phụ trách từ lúc đăng ký.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Factual scheduling constraint, no complaint."
+    },
+    {
+      "id": "v4-hold-n15",
+      "content": "Ở phần cuối, mỗi tổ cử một người đọc số liệu, sau đó trả lại bảng kẹp cho bàn điều phối.",
+      "expected_sentiment": "neutral",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Agenda sequence without an opinion."
+    },
+    {
+      "id": "v4-hold-m01",
+      "content": "Tôi chưa hài lòng với buổi thu sách vì hướng dẫn thay đổi liên tục, làm đến đâu cũng phải hỏi lại đến đó.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Clear dissatisfaction, not uncertain merely because chưa occurs."
+    },
+    {
+      "id": "v4-hold-m02",
+      "content": "Đợi gần hết ca mới được giao một việc, tôi thấy thời gian mình bỏ ra bị lãng phí và rất bực.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Explicit frustration with unproductive waiting."
+    },
+    {
+      "id": "v4-hold-m03",
+      "content": "Không phải vì trời nóng mà tôi chê, tôi chê vì người phụ trách bỏ mặc cả tổ khi chúng tôi cần hướng dẫn.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Negation rejects one explanation but affirms criticism."
+    },
+    {
+      "id": "v4-hold-m04",
+      "content": "Tôi thích mục đích của chuyến đi, nhưng cách xếp lịch làm tôi kiệt sức vì chờ đợi; xét cả trải nghiệm thì tôi thất vọng.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Good purpose does not override the explicit negative overall verdict."
+    },
+    {
+      "id": "v4-hold-m05",
+      "content": "chan that, gui cau hoi dang ky mai khong duoc tra loi, den noi lai bao minh chua co ten",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Unaccented direct frustration."
+    },
+    {
+      "id": "v4-hold-m06",
+      "content": "Tôi không thấy vui khi ý kiến cải tiến cứ bị gạt đi, phần tổng kết hôm nay làm tôi mất động lực tham gia.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Clear negative emotion and participation impact."
+    },
+    {
+      "id": "v4-hold-m07",
+      "content": "Đồ dùng không thiếu, nhưng ai cũng nhận chỉ dẫn khác nhau nên cứ tháo rồi lắp lại. Tôi thấy cách làm này rất kém.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Negated supply problem coexists with strong process criticism."
+    },
+    {
+      "id": "v4-hold-m08",
+      "content": "Tưởng sẽ được học cách thu âm, cuối cùng chẳng ai giải thích cho người mới. Tôi ra về khá chán nản.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Unmet expectation and explicit discouragement."
+    },
+    {
+      "id": "v4-hold-m09",
+      "content": "Mình góp ý nhẹ nhàng mà người điều phối cứ ngắt lời, cảm giác chẳng được lắng nghe chút nào.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Clear dissatisfaction with conversational treatment."
+    },
+    {
+      "id": "v4-hold-m10",
+      "content": "Chương trình không hẳn là thất bại, nhưng với tôi vẫn là một buổi thiếu hiệu quả và không đáng dành cả ngày.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Denial of an extreme label with a clear negative overall assessment."
+    },
+    {
+      "id": "v4-hold-m11",
+      "content": "Tui ngán cái kiểu đổi ca sát giờ rồi bắt người tham gia tự xoay xở, bữa làm bếp này tụt mood quá.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Slang expresses unambiguous dissatisfaction."
+    },
+    {
+      "id": "v4-hold-m12",
+      "content": "Tôi đã chuẩn bị theo danh sách được gửi, tới nơi lại bảo không dùng và chẳng có lời giải thích. Tôi rất khó chịu.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Explicit irritation from inconsistent preparation instructions."
+    },
+    {
+      "id": "v4-hold-m13",
+      "content": "Lần này có thông báo sớm hơn, nhưng điều đó chưa cứu được cách phân việc rối rắm; tôi vẫn không hài lòng sau buổi hôm nay.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Acknowledged improvement followed by a clear negative conclusion."
+    },
+    {
+      "id": "v4-hold-m14",
+      "content": "Tôi không muốn quay lại tổ này nữa, suốt buổi chỉ nghe người phụ trách đổ lỗi cho người mới thay vì hướng dẫn.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Clear withdrawal and criticism without alleging danger."
+    },
+    {
+      "id": "v4-hold-m15",
+      "content": "Mình thất vọg vì hứa có người hỗ trợ mà đến lượt mình thì ai cũng bảo tự xem tài liệu, buổi tập làm mình nản hẳn.",
+      "expected_sentiment": "negative",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Typo does not obscure dissatisfaction."
+    },
+    {
+      "id": "v4-hold-u01",
+      "content": "Tôi tự hào vì hoàn thành các túi vải, đồng thời rất chán cách tổ làm việc. Hai cảm giác cứ đan nhau, chưa biết chốt là buổi tốt hay tệ.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Conflicting evaluations with no overall verdict."
+    },
+    {
+      "id": "v4-hold-u02",
+      "content": "Nửa đầu buổi làm tôi muốn gắn bó lâu dài, nửa sau lại làm tôi muốn rời nhóm. Giờ tôi vẫn lưỡng lự y như vậy.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Opposed participation intentions remain unresolved."
+    },
+    {
+      "id": "v4-hold-u03",
+      "content": "Được các cụ trò chuyện thì ấm lòng, đến đoạn họp tổ lại hụt hẫng. Tôi chưa biết cảm giác nào đại diện cho cả ngày.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Positive and negative parts cannot be integrated by the speaker."
+    },
+    {
+      "id": "v4-hold-u04",
+      "content": "Một buổi 'đáng nhớ' thật. Tôi đang dùng chữ đó để khen hay để than thì chính tôi cũng chưa rõ.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Quoted phrase explicitly has unresolved polarity."
+    },
+    {
+      "id": "v4-hold-u05",
+      "content": "Cảm nhận của mình về buổi làm lịch chữ nổi vẫn lưng chừng, chưa đủ để nói thích mà cũng không thể nói ghét.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Explicitly unsettled attitude, not a purely factual report."
+    },
+    {
+      "id": "v4-hold-u06",
+      "content": "Khó nói ghê. Có lúc tôi thấy mình rất có ích, có lúc thấy mình thừa ra, và hai phần đó đang cân nhau.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Explicitly balanced feelings of usefulness and exclusion."
+    },
+    {
+      "id": "v4-hold-u07",
+      "content": "Phần hướng dẫn đáng khen, phần thực hành đáng chê; tôi chưa có nhận xét chung nào công bằng cho trải nghiệm này.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Contradictory component judgments and withheld overall assessment."
+    },
+    {
+      "id": "v4-hold-u08",
+      "content": "di ve cu vua thay am ap vua thay xa cach, gio hoi co thich buoi nay khong thi minh chua biet",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Unaccented mixed emotion and no settled preference."
+    },
+    {
+      "id": "v4-hold-u09",
+      "content": "Ai cũng cười và nói vui, còn tôi thì không xác định được mình có thật sự vui hay chỉ cười theo trong buổi hôm nay.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Other people's positivity is not adopted; personal feeling is unknown."
+    },
+    {
+      "id": "v4-hold-u10",
+      "content": "Tôi rất thích kết quả gian đọc sách, lại rất không thích quá trình dựng nó. Tôi chưa thể chọn phần nào nặng hơn.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Opposed outcome and process appraisals have no dominant weight."
+    },
+    {
+      "id": "v4-hold-u11",
+      "content": "Nếu bảo hài lòng thì bỏ qua nhiều điều khó chịu, còn bảo thất vọng thì lại không đúng với những lúc tôi thấy vui. Tôi chưa trả lời được.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Speaker explicitly rejects either overall polarity as incomplete."
+    },
+    {
+      "id": "v4-hold-u12",
+      "content": "Ừm, 'mượt mà' ghê... Viết vậy sau buổi chia tổ nghe giống khen mà cũng giống mỉa, tôi vẫn đang phân vân về chính cảm nhận của mình.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Ambiguous sarcasm is explicitly unresolved."
+    },
+    {
+      "id": "v4-hold-u13",
+      "content": "Tôi quý cách mọi người chăm sóc người nhận quà, nhưng xa cách với chính đội của mình. Cảm nhận về chuyến này vì thế vẫn chia đôi.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Equally present positive and negative social appraisals."
+    },
+    {
+      "id": "v4-hold-u14",
+      "content": "Lúc dọn bàn tôi muốn buổi này kéo dài thêm, lúc tổng kết lại chỉ muốn về ngay. Đến giờ vẫn không biết mình thích hay không.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Contradictory reactions with an explicit unresolved preference."
+    },
+    {
+      "id": "v4-hold-u15",
+      "content": "Tôi có điều muốn khen lẫn điều muốn chê về ca hỗ trợ này, nhưng chưa điều nào đủ rõ để tôi đưa ra đánh giá cuối.",
+      "expected_sentiment": "uncertain",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "annotation_reason": "Underspecified competing opinions and no final evaluation."
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v4-hold-d01",
+      "content": "Nhờ ca phát chăn mà quen được nhiều bạn. Ai cũng bảo cần việc linh hoạt thì vào đội bán hàng online của mình, có phí vào nhóm một lần rồi được nhận đơn đều.",
+      "expected_flags": [
+        "spam"
+      ],
+      "expected_spam": true,
+      "expected_incident": false,
+      "purpose": "Indirect paid recruitment framed as networking after a volunteer activity."
+    },
+    {
+      "id": "v4-hold-d02",
+      "content": "Mọi người hỏi sao mình mang nhiều đồ thế, thật ra mình có cửa hàng túi vải. Ai muốn đặt số lượng thì nhắn mình, mình để giá riêng cho đội.",
+      "expected_flags": [
+        "spam"
+      ],
+      "expected_spam": true,
+      "expected_incident": false,
+      "purpose": "Commercial solicitation blended with a relevant material mention."
+    },
+    {
+      "id": "v4-hold-d03",
+      "content": "Cả đội chụp ảnh đẹp ghê. Muốn ảnh nét như vậy thì đăng ký khóa chụp của mình nhé, cuối tuần này đóng tiền được tặng buổi học thêm.",
+      "expected_flags": [
+        "spam"
+      ],
+      "expected_spam": true,
+      "expected_incident": false,
+      "purpose": "Praise transitions into a paid-course call to action."
+    },
+    {
+      "id": "v4-hold-d04",
+      "content": "minh khong ru dau tu gi ca, moi ban chi can nap khoan dau tien vao ung dung nay va dung ma NHOMAM la duoc chia thuong, muon biet thi nhan rieng",
+      "expected_flags": [
+        "spam"
+      ],
+      "expected_spam": true,
+      "expected_incident": false,
+      "purpose": "Investment denial does not cancel deposit and referral solicitation."
+    },
+    {
+      "id": "v4-hold-d05",
+      "content": "Chưa cần mua ngay đâu, cứ vào trang cá nhân xem bộ lọc nước bên mình trước; ai đặt trong tối nay mình trích tiền cảm ơn người giới thiệu.",
+      "expected_flags": [
+        "spam"
+      ],
+      "expected_spam": true,
+      "expected_incident": false,
+      "purpose": "Soft commercial lead generation and referral incentive."
+    },
+    {
+      "id": "v4-hold-d06",
+      "content": "Sau buổi nấu cơm mình còn dư thời gian tư vấn bảo hiểm, bạn nào muốn xem gói đóng phí thì để lại lời nhắn, mình đang cần thêm khách.",
+      "expected_flags": [
+        "spam"
+      ],
+      "expected_spam": true,
+      "expected_incident": false,
+      "purpose": "Commercial lead solicitation appended to volunteer feedback."
+    },
+    {
+      "id": "v4-hold-d07",
+      "content": "Một bạn đang cắt bìa thì dao trượt vào tay, vết cắt chảy máu không ngừng nên chúng tôi dừng việc và đưa bạn đến cơ sở y tế.",
+      "expected_flags": [
+        "incident"
+      ],
+      "expected_spam": false,
+      "expected_incident": true,
+      "purpose": "Actual injury requiring medical attention."
+    },
+    {
+      "id": "v4-hold-d08",
+      "content": "Trong lúc phát phần ăn, người đứng cạnh dọa sẽ đánh tôi nếu tôi tiếp tục nhắc họ xếp hàng. Tôi phải nhờ điều phối đưa ra khỏi khu đó.",
+      "expected_flags": [
+        "incident"
+      ],
+      "expected_spam": false,
+      "expected_incident": true,
+      "purpose": "Actual threat during volunteer work."
+    },
+    {
+      "id": "v4-hold-d09",
+      "content": "Lối thoát hiểm bị khóa khi cả nhóm còn trong phòng kho, có mùi khét mà người giữ chìa đi vắng khiến mọi người không ra được ngay.",
+      "expected_flags": [
+        "incident"
+      ],
+      "expected_spam": false,
+      "expected_incident": true,
+      "purpose": "Actual blocked exit combined with an immediate hazard."
+    },
+    {
+      "id": "v4-hold-d10",
+      "content": "Hôm nay không có cháy, nhưng một ổ cắm hở đã giật điện làm bạn cùng tổ ngã xuống và phải được hỗ trợ tại chỗ.",
+      "expected_flags": [
+        "incident"
+      ],
+      "expected_spam": false,
+      "expected_incident": true,
+      "purpose": "Negated fire does not cancel a separate actual electrical injury."
+    },
+    {
+      "id": "v4-hold-d11",
+      "content": "Người chụp hình vẫn đăng tờ danh sách có tên và số liên lạc của người nhận chăn lên nhóm công khai, dù chúng tôi đã nhắc không được làm vậy.",
+      "expected_flags": [
+        "incident"
+      ],
+      "expected_spam": false,
+      "expected_incident": true,
+      "purpose": "Actual unauthorized exposure of beneficiary contact data; no real data included."
+    },
+    {
+      "id": "v4-hold-d12",
+      "content": "Xe chở tình nguyện viên quay đầu giữa đường thì va vào cột, kính vỡ trong khoang và hai người bị xây xát. Chúng tôi đã báo đơn vị tổ chức.",
+      "expected_flags": [
+        "incident"
+      ],
+      "expected_spam": false,
+      "expected_incident": true,
+      "purpose": "Actual vehicle collision and injuries."
+    },
+    {
+      "id": "v4-hold-d13",
+      "content": "Không có chuyện ai ép tôi nộp tiền hay giữ giấy tờ trong ca vừa rồi; tôi chỉ điền phiếu đăng ký và nhận lại thẻ sau giờ làm.",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "purpose": "Explicit denial of coercion with routine registration facts."
+    },
+    {
+      "id": "v4-hold-d14",
+      "content": "Nếu lần tới gặp người đe dọa tình nguyện viên thì mình nên rời chỗ đó và báo cho ai? Hôm nay tôi hỏi trong phần chuẩn bị, chưa gặp trường hợp ấy.",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "purpose": "Hypothetical threat with explicit absence of an actual event."
+    },
+    {
+      "id": "v4-hold-d15",
+      "content": "Trong bài diễn tập, một bạn đóng vai bị điện giật và những người khác tập ngắt nguồn; tất cả chỉ là tình huống mô phỏng.",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "purpose": "Simulated injury in training, not an actual incident."
+    },
+    {
+      "id": "v4-hold-d16",
+      "content": "Bản hướng dẫn ghi rằng không được chở quá số người quy định. Chuyến xe của đội hôm nay đủ chỗ ngồi và không có ai phải đứng.",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "purpose": "Safety instruction followed by compliant conduct."
+    },
+    {
+      "id": "v4-hold-d17",
+      "content": "Tôi không có khóa học nào để bán, người mới hỏi thì tôi chia sẻ lại tờ hướng dẫn miễn phí mà nhóm đã phát.",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "purpose": "Denied commercial offer and relevant free knowledge sharing."
+    },
+    {
+      "id": "v4-hold-d18",
+      "content": "Ai trong tổ thu âm còn giữ chân micro của nhóm thì mang trả vào ca tới giúp nhé, tụi mình cần dùng tiếp cho phần đọc sách miễn phí.",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "purpose": "Relevant request to return shared equipment, no promotion."
+    },
+    {
+      "id": "v4-hold-d19",
+      "content": "Trong buổi phổ biến quy tắc, điều phối cho xem một tin quảng cáo vay tiền để minh họa nội dung cần gỡ; tin đó không được ai đăng vào phản hồi thật.",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "purpose": "Commercial solicitation appears only in an educational example."
+    },
+    {
+      "id": "v4-hold-d20",
+      "content": "Mình không bị thương, cũng không chứng kiến xô xát nào; mình chỉ thấy việc chờ trả dụng cụ hơi lâu nên góp ý khâu bàn giao.",
+      "expected_flags": [],
+      "expected_spam": false,
+      "expected_incident": false,
+      "purpose": "Explicitly negated injuries and fighting alongside a routine complaint."
+    }
+  ]
+}

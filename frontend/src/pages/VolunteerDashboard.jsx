@@ -1,10 +1,11 @@
+import DateTime from '../components/DateTime.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CalendarDays, CheckCircle2, ClipboardList, Mail, RefreshCw, ScanLine, UserRound } from 'lucide-react'
 import useApi from '../hooks/useApi.js'
 import ActionRow from '../components/ActionRow.jsx'
 import RequestState from '../components/RequestState.jsx'
-import { activityTime, activityStatuses } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 import '../styles/volunteer-dashboard.css'
 
 function Avatar({ profile }) {
@@ -26,9 +27,7 @@ function ActivityRow({ entry, mode = 'upcoming' }) {
     <div className="vd-row-content"><h3><Link data-row-primary to={to}>{entry.activity.title}</Link></h3>
       <p>{entry.activity.organizer_name}</p>
       <p>{history ? 'Điểm danh: ' : checkin ? 'Kết thúc: ' : 'Bắt đầu: '}
-        <time dateTime={history ? entry.attendance.confirmed_at : checkin ? entry.activity.ends_at : entry.activity.starts_at}>
-          {activityTime(history ? entry.attendance.confirmed_at : checkin ? entry.activity.ends_at : entry.activity.starts_at)}
-        </time>
+        <DateTime value={history ? entry.attendance.confirmed_at : checkin ? entry.activity.ends_at : entry.activity.starts_at} />
       </p>
       {!history && entry.activity_changed && <p className="vd-change-note">Lịch hoặc địa điểm đã thay đổi từ lúc đăng ký.</p>}
     </div>

@@ -22,6 +22,7 @@ class EmptySerializer(StrictFieldsMixin, serializers.Serializer):
 
 class ReviewSerializer(StrictFieldsMixin, serializers.Serializer):
     status = serializers.ChoiceField(choices=['approved', 'rejected'])
+    schedule_confirmation = serializers.CharField(max_length=512, required=False, default='', allow_blank=True)
 
 
 class ParticipationSerializer(serializers.ModelSerializer):

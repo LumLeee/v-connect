@@ -1,4 +1,4 @@
-"""Opt-in diagnostic evaluation of the real, offline feedback embedding model.
+"""Opt-in diagnostic evaluation of the real, offline feedback classifiers.
 
 Uses only the checked-in synthetic Vietnamese fixture and no database. This
 reports observed errors and abstentions; it does not tune the classifier or
@@ -6,6 +6,7 @@ establish production accuracy. Prepare the pinned local model before running:
     .venv\\Scripts\\python.exe scripts/evaluate_feedback_ai.py --output tmp/feedback-ai-evaluation.json
 """
 import argparse
+from contextlib import nullcontext
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -65,6 +66,43 @@ def flag_metrics(rows, predicted_key='predicted_flags'):
     return report
 
 
+def dataset_role(data):
+    """Keep historical benchmarks and newly authored holdouts distinct."""
+    if data.get('evaluation_role'):
+        return data['evaluation_role']
+    provenance = data.get('provenance')
+    if isinstance(provenance, dict) and provenance.get('evaluation_role'):
+        return provenance['evaluation_role']
+    if data['version'] == '2026-11-09-v2-independent-holdout':
+        return ('Historical v2 holdout frozen before its original evaluation. '
+                'It informed later development and is not an independent test of subsequent revisions.')
+    return ('Diagnostic only. The original v1 informed addition of review rules '
+            'and is now development data.')
+
+
+def classifier_manifest(root=ROOT):
+    """Fingerprint both production routing and inference, not only a wrapper."""
+    names = ('backend/apps/feedback/ai.py', 'backend/apps/feedback/sentiment.py')
+    files = {name: hashlib.sha256((Path(root) / name).read_bytes()).hexdigest() for name in names}
+    encoded = json.dumps(files, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    return {'files': files, 'sha256': hashlib.sha256(encoded).hexdigest()}
+
+
+def argument_parser():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dataset', type=Path, default=ROOT / 'document' / 'AI_PHAN_HOI_DANH_GIA_V4.json')
+    parser.add_argument('--engine', choices=('embedding', 'onnx'),
+                        help='Override the production sentiment engine for this process only.')
+    parser.add_argument('--output', type=Path, help='Optional JSON report path.')
+    return parser
+
+
+def require_engine(report, engine):
+    """Never label an embedding fallback as a successful ONNX comparison."""
+    if engine == 'onnx' and (report.get('sentiment_model') or {}).get('status') != 'active':
+        raise RuntimeError('The requested ONNX sentiment model was not active; no quality report was written.')
+
+
 def evaluate(data, classify):
     cases, diagnostics = data['cases'], data.get('diagnostics', [])
     combined = [*cases, *diagnostics]
@@ -88,6 +126,9 @@ def evaluate(data, classify):
             raise ValueError('Classifier returned an unknown sentiment or review flag.')
         predicted_flags = sorted(predicted_flags)
         row = {'id': case['id'], 'expected_flags': case.get('expected_flags', []),
+               'sentiment': dict(sentiment), 'sentiment_source': sentiment.get('source'),
+               'model_score': sentiment.get('model_score'), 'model_margin': sentiment.get('model_margin'),
+               'model': sentiment.get('model'), 'revision': sentiment.get('revision'),
                'predicted_flags': predicted_flags,
                'predicted_ai_flags': sorted({FLAG_KEYS.get(flag.get('key'), flag.get('key'))
                                              for flag in item.get('flags', []) if flag.get('source') == 'ai'}),
@@ -105,7 +146,7 @@ def evaluate(data, classify):
         else:
             row.update(purpose=case.get('purpose', ''), predicted_sentiment=prediction)
             diagnostic_rows.append(row)
-    return {
+    report = {
         'timestamp_utc': datetime.now(timezone.utc).isoformat(),
         'dataset_version': data['version'], 'provenance': data['provenance'],
         'limitations': data['limitations'], 'ai': result['ai'],
@@ -117,20 +158,21 @@ def evaluate(data, classify):
             'ai': flag_metrics([*rows, *diagnostic_rows], 'predicted_ai_flags'),
         },
         'cases': rows, 'diagnostics': diagnostic_rows,
-        'rating_usage': 'Fixture ratings are deliberately not sent to the text classifier. Two cases contradict rating and text.',
-        'interpretation': 'Cosine similarity and margin are model signals, not calibrated probabilities. All review flags need human verification.',
+        'rating_usage': 'Fixture ratings are deliberately not sent to the text classifier; text alone determines the suggested label.',
+        'interpretation': 'Embedding cosine signals and classifier softmax scores describe different model outputs; neither is a calibrated probability of correctness. All review flags need human verification.',
         'flag_origin_interpretation': 'A rule-triggered flag stays a rule flag even when embeddings support it. AI-supported rule flags are not counted as independently AI-triggered flags.',
     }
+    for key in ('policy', 'sentiment_model'):
+        if key in result:
+            report[key] = result[key]
+    return report
 
 
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding='utf-8', errors='backslashreplace')
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--dataset', type=Path, default=ROOT / 'document' / 'AI_PHAN_HOI_DANH_GIA_V2.json')
-    parser.add_argument('--output', type=Path, help='Optional JSON report path.')
-    args = parser.parse_args(argv)
+    args = argument_parser().parse_args(argv)
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
     os.environ.setdefault('DJANGO_SECRET_KEY', 'synthetic-feedback-evaluation-no-database-key')
     os.environ.setdefault('DB_PASSWORD', 'unused-feedback-evaluation-no-database')
@@ -139,6 +181,8 @@ def main(argv=None):
     sys.path.insert(0, str(ROOT / 'backend'))
     import django
     django.setup()
+    from django.conf import settings
+    from django.test import override_settings
     from apps.feedback.ai import classify_feedback_texts
     try:
         data = json.loads(args.dataset.read_text(encoding='utf-8'))
@@ -147,12 +191,16 @@ def main(argv=None):
         identifiers = [case['id'] for case in [*data['cases'], *data.get('diagnostics', [])]]
         if len(set(identifiers)) != len(identifiers):
             raise ValueError('Fixture case IDs must be unique.')
-        report = evaluate(data, classify_feedback_texts)
+        context = override_settings(FEEDBACK_SENTIMENT_ENGINE=args.engine) if args.engine else nullcontext()
+        with context:
+            report = evaluate(data, classify_feedback_texts)
+            report['configured_engine'] = getattr(settings, 'FEEDBACK_SENTIMENT_ENGINE', 'embedding')
+            require_engine(report, report['configured_engine'])
         report['dataset_sha256'] = hashlib.sha256(args.dataset.read_bytes()).hexdigest()
-        report['dataset_role'] = ('Independent v2 holdout frozen before reading the revised review rules. '
-                                  'Do not tune on this data; changed algorithms require a new holdout.'
-                                  if data['version'] == '2026-11-09-v2-independent-holdout' else
-                                  'Diagnostic only. The original v1 informed addition of review rules and is now development data.')
+        report['dataset_role'] = dataset_role(data)
+        report['classifier_manifest'] = classifier_manifest()
+        report['classifier_manifest_sha256'] = report['classifier_manifest']['sha256']
+        report['classifier_sha256'] = report['classifier_manifest']['files']['backend/apps/feedback/ai.py']
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

@@ -1,8 +1,9 @@
+import DateTime from './DateTime.jsx'
 import { useEffect, useState } from 'react'
 import useApi from '../hooks/useApi.js'
 import { apiPost } from '../api/client.js'
 import RequestState from './RequestState.jsx'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/checkin.css'
 
 function ActiveCode({ data }) {
@@ -26,7 +27,7 @@ function ActiveCode({ data }) {
     {image && <img src={image} alt="QR check-in hoạt động" width="320" height="320" />}
     {error && <p role="alert">{error}</p>}
     <div><p>Mã nhập dự phòng</p><strong className="attendance-short-code" data-testid="attendance-code">{data.code}</strong>
-      {data.time_checks_disabled ? <p>Đang thử nghiệm: tạm bỏ giới hạn thời gian mã. Tạo lại hoặc thu hồi vẫn vô hiệu hóa mã cũ.</p> : <><p>Còn {Math.floor(remaining / 60)} phút {remaining % 60} giây.</p><p>Hết hạn: {activityTime(data.expires_at)}.</p></>}</div>
+      {data.time_checks_disabled ? <p>Đang thử nghiệm: tạm bỏ giới hạn thời gian mã. Tạo lại hoặc thu hồi vẫn vô hiệu hóa mã cũ.</p> : <><p>Còn {Math.floor(remaining / 60)} phút {remaining % 60} giây.</p><p>Hết hạn: <DateTime value={data.expires_at} />.</p></>}</div>
   </div>
 }
 

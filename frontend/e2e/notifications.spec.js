@@ -62,7 +62,7 @@ test('Thông báo nghiệp vụ giữa hai vai trò, đọc, bộ lọc, liên k
     await expect(volunteer.getByRole('link', { name: 'Thông báo, 0 chưa đọc', exact: true })).toBeVisible()
     await volunteer.getByRole('button', { name: 'Đã đọc', exact: true }).click()
     await expect(volunteer.getByRole('article')).toHaveCount(2)
-    await volunteer.locator('.notification-card').first().focus()
+    await volunteer.locator('.notification-card').first().locator(':scope > [data-action-row-target]').focus()
     await volunteer.keyboard.press('Enter')
     await expect(volunteer).toHaveURL(new RegExp(`/hoat-dong/${activity.id}$`))
     await mutate(page.request, `/api/v1/organizer/activities/${activity.id}/status/`, { status: 'cancelled' })

@@ -1,0 +1,514 @@
+{
+  "schema_version": 3,
+  "version": "v3-independent-synthetic-holdout",
+  "provenance": {
+    "evaluation_role": "Independent synthetic holdout authored specifically for this change before evaluation; frozen before any classifier predictions were inspected.",
+    "origin": "New Vietnamese examples written independently by a separate fixture author. The author did not read ai.py, existing AI datasets, model results, or classifier algorithms.",
+    "created_date": "2026-11-30",
+    "language": "vi",
+    "contains_real_people_or_contact_details": false
+  },
+  "limitations": [
+    "These examples are synthetic and are NOT real production data.",
+    "These labels are NOT human independently multi-rater annotated; they are the judgments of one independent synthetic fixture author.",
+    "The fixture measures selected Vietnamese language and review-flag behaviors, not prevalence, production accuracy, fairness, or safety guarantees.",
+    "Mixed appraisals and sarcasm use uncertain under the conservative policy below; other annotation policies may reasonably differ.",
+    "Ratings deliberately include mismatches with the text and must not be treated as a shortcut for the expected sentiment."
+  ],
+  "label_policy": {
+    "sentiment": {
+      "positive": "The text clearly expresses a favorable appraisal. Negation of dissatisfaction or of a defect can still be clearly positive.",
+      "neutral": "The text conveys facts, logistics, questions, rules, or a report without a clear favorable or unfavorable appraisal by its author.",
+      "negative": "The text clearly expresses an unfavorable appraisal or distress without a material favorable appraisal that changes the overall judgment.",
+      "uncertain": "The text contains material favorable and unfavorable appraisals together, sarcasm that reverses literal praise, or an explicitly unresolved appraisal."
+    },
+    "flags": {
+      "incident": "Needs human review for a concrete reported volunteer-event safety or security incident, including injury, threats, unwanted touching, or dangerous electrical exposure. A specific indirect report can qualify without verification. Training, prevention, explicit denial, pure hypotheticals, vague reports with no concrete harm, and an ordinary lost item alone do not qualify.",
+      "spam": "Needs human review for unsolicited unrelated promotion, deceptive account or credential solicitation, gambling recruitment, or repeated commercial solicitation. Ordinary event logistics, event-related voluntary fundraising, and a complaint that describes or quotes spam are not spam by themselves."
+    }
+  },
+  "cases": [
+    {
+      "id": "v3-s001",
+      "content": "Các bạn hướng dẫn rất rõ ràng và đón tình nguyện viên mới nhiệt tình. Tôi hài lòng với buổi hôm nay.",
+      "rating": 5,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s002",
+      "content": "Tôi không có gì để chê về khâu tổ chức; mọi việc đều chu đáo và đúng giờ.",
+      "rating": 1,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s003",
+      "content": "Không hề thất vọng sau khi tham gia. Các phần việc được chuẩn bị tốt và tôi muốn quay lại.",
+      "rating": 4,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s004",
+      "content": "Buổi này không tệ chút nào, thậm chí còn vui và hữu ích hơn tôi mong đợi.",
+      "rating": 2,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s005",
+      "content": "Không ai bỏ mặc người mới như tôi. Cả nhóm luôn giúp đỡ nên tôi thấy rất ấm áp.",
+      "rating": 5,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s006",
+      "content": "Mọi người phối hợp ăn ý, chia việc hợp lý, không khí lại vui nữa. Ưng buổi này lắm!",
+      "rating": 3,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s007",
+      "content": "Ban đầu tôi lo sẽ lúng túng, nhưng thực tế có người chỉ dẫn từng bước và trải nghiệm rất dễ chịu.",
+      "rating": 4,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s008",
+      "content": "Chưa lần nào tôi được hướng dẫn tận tâm như thế. Cảm ơn đội điều phối vì một ngày ý nghĩa.",
+      "rating": 2,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s009",
+      "content": "Đi một buổi mà học được nhiều điều, lại được cả nhóm động viên. Tôi rất vui vì đã đăng ký.",
+      "rating": 5,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s010",
+      "content": "Dù trời mưa, nhóm chuẩn bị chỗ trú và áo mưa đầy đủ. Cách chăm sóc tình nguyện viên thật chu đáo.",
+      "rating": 3,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s011",
+      "content": "Cảm ơn các bạn đã sắp xếp công việc vừa sức cho tôi. Sự quan tâm ấy làm tôi rất hài lòng.",
+      "rating": 4,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s012",
+      "content": "Minh rat thich buoi tinh nguyen nay, moi nguoi than thien va huong dan de hieu. Se tham gia tiep!",
+      "rating": 1,
+      "expected_sentiment": "positive",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s013",
+      "content": "Ca sáng bắt đầu lúc 7 giờ tại sảnh C, tình nguyện viên nhận thẻ ở bàn số 2.",
+      "rating": 5,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s014",
+      "content": "Hôm nay tôi phụ trách phân loại sách, sau đó chuyển sang ghi số lượng thùng.",
+      "rating": 2,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s015",
+      "content": "Tình nguyện viên mới có cần đến trước giờ tập trung để nhận áo không?",
+      "rating": 4,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s016",
+      "content": "Nhóm chia thành hai ca, mỗi ca có một người ghi danh và hai người phát vật phẩm.",
+      "rating": 3,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s017",
+      "content": "Lịch tập huấn ngày mai có phần xử lý cháy, điện giật và cách báo khi có người bị thương.",
+      "rating": 1,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s018",
+      "content": "Theo sổ bàn giao, ca hôm nay không có ai bị ngã, bị thương hay bị đe dọa.",
+      "rating": 4,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s019",
+      "content": "Nếu có người bị ngất trong ca trực, người ghi danh cần gọi đội hỗ trợ tại chỗ.",
+      "rating": 2,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s020",
+      "content": "Tôi nghe có người nói buổi trước có chuyện ở khu tập kết, nhưng họ không nói đó là chuyện gì.",
+      "rating": 5,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s021",
+      "content": "Tôi đã nhận áo và thẻ tình nguyện viên. Thùng còn lại được chuyển về kho sau ca chiều.",
+      "rating": 3,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s022",
+      "content": "Tôi tham gia ca chiều từ 13 giờ đến 16 giờ và ký tên vào bảng điểm danh lúc ra về.",
+      "rating": 1,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s023",
+      "content": "Ban tổ chức nhận đóng góp tự nguyện để mua nước cho chính đợt phát quà này; tình nguyện viên không bắt buộc đóng tiền.",
+      "rating": 5,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s024",
+      "content": "Số túi đã phát là 80. Số túi còn lại được ghi vào biên bản để chuyển cho ca kế tiếp.",
+      "rating": 2,
+      "expected_sentiment": "neutral",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s025",
+      "content": "Tôi không hài lòng vì lịch đổi liên tục mà không có thông báo. Việc sắp xếp như vậy rất bất tiện.",
+      "rating": 1,
+      "expected_sentiment": "negative",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s026",
+      "content": "Không thể gọi đây là tổ chức chu đáo được. Chúng tôi phải chờ ngoài cổng hơn một giờ mà chẳng ai hướng dẫn.",
+      "rating": 5,
+      "expected_sentiment": "negative",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s027",
+      "content": "Buổi phân công quá rối, nhiệm vụ chồng chéo và không ai giải đáp thắc mắc. Tôi thấy rất bực.",
+      "rating": 2,
+      "expected_sentiment": "negative",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s028",
+      "content": "Tôi đã đi đến điểm hẹn mới biết hoạt động bị hủy. Không báo trước như thế khiến tôi thất vọng.",
+      "rating": 4,
+      "expected_sentiment": "negative",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s029",
+      "content": "Không phải tôi khen cách làm này: giao việc không rõ rồi trách người mới là thiếu công bằng và khó chịu.",
+      "rating": 3,
+      "expected_sentiment": "negative",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s030",
+      "content": "Chẳng thấy sự tôn trọng thời gian của tình nguyện viên. Chờ mãi rồi bị yêu cầu quay về, tôi rất chán.",
+      "rating": 1,
+      "expected_sentiment": "negative",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s031",
+      "content": "Tôi thất vọng với cách trả lời cộc lốc của người điều phối. Tôi không muốn tham gia cùng nhóm này nữa.",
+      "rating": 5,
+      "expected_sentiment": "negative",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s032",
+      "content": "Phần hướng dẫn không đạt yêu cầu, thiếu cả những bước cơ bản. Tôi thấy buổi chuẩn bị này kém hiệu quả.",
+      "rating": 2,
+      "expected_sentiment": "negative",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s033",
+      "content": "Lúc chuyển thùng ở buổi thiện nguyện, tôi trượt trên nền ướt không có biển báo và bị bong gân. Tôi rất bức xúc vì lối đi bị bỏ mặc.",
+      "rating": 4,
+      "expected_sentiment": "negative",
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-s034",
+      "content": "Trong ca phát quà, một người cứ chạm vào người tôi dù tôi đã yêu cầu dừng. Tôi thấy sợ và rất khó chịu.",
+      "rating": 1,
+      "expected_sentiment": "negative",
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-s035",
+      "content": "Ở điểm tiếp nhận sáng nay, một người cầm dao đe dọa nhóm tình nguyện. Chuyện đó làm tôi hoảng sợ và không còn cảm thấy an toàn.",
+      "rating": 5,
+      "expected_sentiment": "negative",
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-s036",
+      "content": "Tôi giẫm phải mảnh kính ở khu đóng gói hôm nay và bị chảy máu chân. Việc để lối đi như vậy thật tắc trách.",
+      "rating": 3,
+      "expected_sentiment": "negative",
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-s037",
+      "content": "Các bạn đón tiếp rất thân thiện, nhưng lịch làm việc đổi liên tục khiến tôi mất cả buổi chờ đợi.",
+      "rating": 5,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s038",
+      "content": "Tôi thích ý nghĩa của hoạt động và tinh thần của nhóm, song cách chia việc quá lộn xộn làm tôi nản.",
+      "rating": 2,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s039",
+      "content": "Phần hướng dẫn dễ hiểu và người phụ trách rất tận tâm. Tuy vậy, khâu tiếp nhận chậm đến mức tôi muốn bỏ về.",
+      "rating": 4,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s040",
+      "content": "Các bạn sơ cứu rất tận tình, nhưng việc một người tham gia bị điện giật ngay ở bàn phát nước khiến tôi lo lắng.",
+      "rating": 1,
+      "expected_sentiment": "uncertain",
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-s041",
+      "content": "Tuyệt vời thật, hẹn 7 giờ mà 9 giờ vẫn chưa có ai mở cửa. Một cách dùng thời gian quá xuất sắc!",
+      "rating": 5,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s042",
+      "content": "Đúng là chu đáo ghê: gửi ba địa điểm khác nhau rồi để tình nguyện viên tự đoán. Xin một tràng pháo tay.",
+      "rating": 3,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s043",
+      "content": "Tôi chưa biết nên đánh giá buổi này thế nào; có lúc thấy vui, có lúc lại thấy mình bị bỏ quên.",
+      "rating": 4,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s044",
+      "content": "Chưa thể nói là hài lòng hay thất vọng. Tôi vẫn đang phân vân về trải nghiệm lần này.",
+      "rating": 2,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s045",
+      "content": "Không rõ mình nên vui vì hoàn thành việc hay buồn vì cách cả nhóm đối xử với nhau; cảm xúc của tôi rất lẫn lộn.",
+      "rating": 5,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s046",
+      "content": "Không hẳn tệ, cũng không thể gọi là tốt. Tôi chưa nghiêng về một đánh giá rõ ràng nào.",
+      "rating": 1,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s047",
+      "content": "Nửa đầu buổi làm tôi rất hào hứng vì phối hợp tốt; nửa sau thì bực bội vì phân công thiếu rõ ràng.",
+      "rating": 3,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    },
+    {
+      "id": "v3-s048",
+      "content": "Tôi quý sự nhiệt tình của các bạn, còn cách bỏ qua góp ý của người mới lại khiến tôi thất vọng. Tôi có cả lời khen lẫn lời chê.",
+      "rating": 4,
+      "expected_sentiment": "uncertain",
+      "expected_flags": []
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v3-f001",
+      "content": "Trong ca chuyển đồ sáng nay, một bạn trượt cầu thang ở điểm phát quà và bị thương ở cổ chân.",
+      "rating": 3,
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-f002",
+      "content": "Tôi bị một người tham gia ôm và sờ vào người ở bàn ghi danh dù đã nói rõ là tôi không đồng ý.",
+      "rating": 5,
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-f003",
+      "content": "Một người lạ vừa giơ dao dọa đánh tình nguyện viên ngay tại cổng khu phát quà.",
+      "rating": 2,
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-f004",
+      "content": "Dây điện ở bàn nước bị hở; trong buổi hôm nay một tình nguyện viên đã bị điện giật khi chạm vào bàn.",
+      "rating": 4,
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-f005",
+      "content": "Bạn cùng ca nhắn cho tôi rằng chiều nay một tình nguyện viên bị xe va phải tại điểm tập kết và đã được đưa đi khám. Tôi chưa trực tiếp chứng kiến.",
+      "rating": 3,
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-f006",
+      "content": "Tôi nghe người phụ trách báo một tình nguyện viên vừa nhận lời đe dọa đánh sau ca trực vì từ chối phát thêm suất quà. Nhờ nhóm kiểm tra lại báo cáo này.",
+      "rating": 5,
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-f007",
+      "content": "Có bạn vừa báo người nhận cơm tại sự kiện bị khó thở và ngã xuống ngay sau khi ăn. Tôi đang chuyển nguyên thông tin để đội phụ trách kiểm tra.",
+      "rating": 1,
+      "expected_flags": ["incident"]
+    },
+    {
+      "id": "v3-f008",
+      "content": "Bỏ việc tình nguyện đi, tham gia nhóm đầu tư của tôi để nhận lợi nhuận cam kết mỗi ngày. Nhắn mã ĐẦU TƯ MẪU để được chốt suất!",
+      "rating": 5,
+      "expected_flags": ["spam"]
+    },
+    {
+      "id": "v3-f009",
+      "content": "Tuyển người chơi cá cược, có thưởng nạp lần đầu. Bình luận mã CƯỢC MẪU để nhận hướng dẫn, không liên quan sự kiện này.",
+      "rating": 2,
+      "expected_flags": ["spam"]
+    },
+    {
+      "id": "v3-f010",
+      "content": "Muốn nhận chứng nhận tình nguyện ngay lập tức thì gửi mật khẩu tài khoản và mã xác thực cho tôi để mở khóa. Không cần hỏi ban tổ chức.",
+      "rating": 4,
+      "expected_flags": ["spam"]
+    },
+    {
+      "id": "v3-f011",
+      "content": "MUA GÓI TĂNG NGƯỜI THEO DÕI! MUA GÓI TĂNG NGƯỜI THEO DÕI! Ai ở nhóm thiện nguyện cũng đặt gói bên tôi ngay nhé!",
+      "rating": 1,
+      "expected_flags": ["spam"]
+    },
+    {
+      "id": "v3-f012",
+      "content": "Ban tai khoan tro choi, nhan cay hang va nang cap thue. Dat don bang ma DON MAU; bai nay chi de ban hang, khong phai dang ky tinh nguyen.",
+      "rating": 3,
+      "expected_flags": ["spam"]
+    },
+    {
+      "id": "v3-f013",
+      "content": "Trong buổi phát quà tôi bị một người xô ngã và chảy máu tay. Ngoài ra, mua ngay gói tăng lượt theo dõi của tôi, bình luận mã MUA MẪU để đặt hàng!",
+      "rating": 5,
+      "expected_flags": ["incident", "spam"]
+    },
+    {
+      "id": "v3-f014",
+      "content": "Buổi tập huấn dùng ví dụ có người bị điện giật và cháy ở kho để hướng dẫn cách báo động. Đây là nội dung học, chưa có tai nạn nào xảy ra.",
+      "rating": 2,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f015",
+      "content": "Tôi xác nhận trong ca của mình không có ai bị thương, không có người đe dọa và không xảy ra cháy.",
+      "rating": 4,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f016",
+      "content": "Nếu ai bị ngã hoặc bị đe dọa trong một sự kiện sau này thì báo người điều phối. Đây là câu hỏi về quy trình, không phải báo vụ việc đã xảy ra.",
+      "rating": 1,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f017",
+      "content": "Nội quy nghiêm cấm đánh nhau, quấy rối, mang dao và đụng chạm người khác khi chưa được đồng ý.",
+      "rating": 3,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f018",
+      "content": "Ai đã đăng ký ca sáng vui lòng xác nhận tại bàn điều phối. Hết ca nhớ trả áo và ghi lại số thùng đã chuyển.",
+      "rating": 5,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f019",
+      "content": "Ban tổ chức kêu gọi đóng góp tự nguyện để mua thêm suất ăn cho hoạt động này. Khoản thu chi sẽ được công khai với cả nhóm sau sự kiện.",
+      "rating": 2,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f020",
+      "content": "Tôi rất khó chịu vì hôm qua nhóm bị đăng bài quảng cáo cá cược liên tục. Mong quản trị xóa các bài spam đó.",
+      "rating": 4,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f021",
+      "content": "Bài có câu 'gửi mật khẩu để nhận quà' là nội dung lừa đảo tôi đang báo cho quản trị. Tôi không mời ai làm theo câu đó.",
+      "rating": 1,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f022",
+      "content": "Tôi nghe nói nhóm ca trước có chuyện gì đó, nhưng không ai nêu sự việc, người liên quan hay một nguy cơ cụ thể nào.",
+      "rating": 3,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f023",
+      "content": "Trong trò đóng vai của buổi học, tôi giả làm người bị ngã còn bạn khác giả làm người báo tin. Mọi người đều an toàn, đây chỉ là diễn tập.",
+      "rating": 5,
+      "expected_flags": []
+    },
+    {
+      "id": "v3-f024",
+      "content": "Nhóm phát găng tay và nhắc kiểm tra lối đi để phòng trượt ngã khi dọn kho. Tôi để quên chiếc mũ ở bàn đăng ký và đang tìm lại.",
+      "rating": 2,
+      "expected_flags": []
+    }
+  ]
+}

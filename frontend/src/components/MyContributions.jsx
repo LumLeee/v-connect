@@ -1,15 +1,15 @@
-﻿import { Link } from 'react-router-dom'
+import DateTime from './DateTime.jsx'
+import { Link } from 'react-router-dom'
 import { Award, CheckCircle2, Clock3, Trophy } from 'lucide-react'
 import ActionRow from './ActionRow.jsx'
 import RecordDetails from './RecordDetails.jsx'
 import RequestState from './RequestState.jsx'
 import VolunteerStatistics from './VolunteerStatistics.jsx'
 import { ReportPagination } from './ReportMetrics.jsx'
-import { activityTime } from '../api/activityFormat.js'
+
 
 const statuses = [['all', 'Tất cả'], ['pending', 'Chờ chấm'], ['confirmed', 'Đã chấm']]
-const exactTime = value => new Intl.DateTimeFormat('vi-VN', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(value))
-function Time({ value }) { return value ? <time dateTime={value} title={exactTime(value)}>{activityTime(value)}</time> : null }
+function Time({ value }) { return value ? <DateTime value={value} /> : null }
 
 export default function MyContributions({ data, loading, error, refresh, page, movePage, status, search, updateParams, statisticsVersion, onHistory, historyPanel }) {
   const filtered = Boolean(search || status !== 'all')

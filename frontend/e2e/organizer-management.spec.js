@@ -88,7 +88,7 @@ test('Các trang quản lý dùng chung điều hướng, dữ liệu và bố c
   } finally { await context.close() }
 })
 
-test('Danh sách quản lý xử lý lỗi và các mục nghiệp vụ dẫn đúng hoạt động', async ({ page }) => {
+test('Danh sách quản lý xử lý lỗi và các mục nghiệp vụ dẫn đúng hoạt động', async ({ page }, info) => {
   await register(page.request, 'organizer', 'Nhóm kiểm tra điều hướng')
   await page.route('**/api/v1/organizer/activities/?*', route => route.abort())
   await page.goto('/nha-to-chuc/diem-danh')
@@ -99,6 +99,7 @@ test('Danh sách quản lý xử lý lỗi và các mục nghiệp vụ dẫn đ
   if (await page.locator('.workspace-menu-toggle').getAttribute('aria-expanded') === 'false') await page.locator('.workspace-menu-toggle').click()
   await page.getByRole('navigation', { name: 'Điều hướng Nhà tổ chức' }).getByRole('link', { name: 'Đơn đăng ký', exact: true }).click()
   await expect(page).toHaveURL(/\/nha-to-chuc\/dang-ky$/)
+  if (info.project.name === 'narrow') await expect(page.locator('.workspace-menu-toggle')).toHaveAttribute('aria-expanded', 'false')
   await expect(page.getByRole('link', { name: 'Tạo hoạt động', exact: true })).toHaveCount(0)
   if (await page.locator('.workspace-menu-toggle').getAttribute('aria-expanded') === 'false') await page.locator('.workspace-menu-toggle').click()
   await page.getByRole('navigation', { name: 'Điều hướng Nhà tổ chức' }).getByRole('link', { name: 'Quản lý hoạt động', exact: true }).click()

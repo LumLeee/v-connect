@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import ActionRow from '../components/ActionRow.jsx'
 import ConfirmationDialog from '../components/ConfirmationDialog.jsx'
 import { useState } from 'react'
@@ -8,7 +9,7 @@ import RequestState from '../components/RequestState.jsx'
 import AttendanceCodePanel from '../components/AttendanceCodePanel.jsx'
 import OrganizerActivityHeader from '../components/OrganizerActivityHeader.jsx'
 import { apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import { ReportPagination } from '../components/ReportMetrics.jsx'
 import '../styles/activities.css'
 import '../styles/organizer-operations.css'
@@ -78,7 +79,7 @@ function AttendanceList({ id }) {
       <div className="activity-grid operation-list">{list.data.results.map(entry => <ActionRow className="activity-card operation-row" key={entry.id}>
         <div><h2><Link data-row-primary to={`/ho-so?hoat-dong=${id}&ung-vien=${entry.id}`}>{entry.volunteer_name}</Link></h2></div>
         <div><span className={`operation-status${entry.attendance ? ' is-confirmed' : ''}`}>{entry.attendance ? 'Đã có mặt' : 'Chưa ghi nhận'}</span>
-          {entry.attendance && <p>Điểm danh lúc: {activityTime(entry.attendance.confirmed_at)}</p>}
+          {entry.attendance && <p>Điểm danh lúc: <DateTime value={entry.attendance.confirmed_at} /></p>}
         </div>
         <div className="operation-row-actions">
           {!entry.attendance && entry.status === 'approved' && <button className="button primary" disabled={busy || !open} onClick={() => { setPending({ id: entry.id, name: entry.volunteer_name }); setFailure(''); setMessage('') }}>Ghi nhận có mặt</button>}

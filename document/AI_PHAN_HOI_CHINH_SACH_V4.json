@@ -1,0 +1,26 @@
+{
+  "frozen_at_utc": "2026-12-01T08:59:14.302979+00:00",
+  "policy": {
+    "version": "embedding_then_distilled_v1",
+    "minimum_score": 0.5,
+    "minimum_margin": 0.25,
+    "preserve_embedding_labels": true
+  },
+  "files": {
+    "backend/apps/feedback/ai.py": "cb5e393f4f0635f6285a18c364a22a9da9b6d56361eca756e14be114aea51077",
+    "backend/apps/feedback/sentiment.py": "9850c2c2b7052210ed255f44935426f649d5155c8f212a05b4b5bdef4e2ad7ef",
+    "document/AI_PHAN_HOI_PHAT_TRIEN_V4.json": "abb0e01253eb6af08696d771da75529705f97b082d287a56cbed3facf1b84b82",
+    "document/AI_PHAN_HOI_DANH_GIA_V4.json": "04f46aac11b8d91c87bd2b47732d50b7346b3b1311a7e60f26612190285bac16"
+  },
+  "selection": "Policy selected on development split only; holdout predictions not yet opened.",
+  "reports": {
+    "AI_PHAN_HOI_PHAT_TRIEN_V4_KET_QUA.json": "a5fd6590137da396cd3eff8f3c17604598039f04b7badc380efee3844e05ef62",
+    "AI_PHAN_HOI_DANH_GIA_V4_NEN.json": "a58602e7ddaf8afea2f2dd08ef557be45f9c0cb56a2eaaa504f67cfd85c0db01",
+    "AI_PHAN_HOI_DANH_GIA_V4_KET_QUA.json": "c5013a370c8eadbe9bf27431f64321e0cf4b6d92018485c6014c034872ddd539"
+  },
+  "adoption": {
+    "default_engine": "onnx",
+    "reason": "Frozen holdout macro-F1 and coverage improved. Advisory only, human correction retained; abstentions and errors explicitly reported.",
+    "post_holdout_tuning": false
+  }
+}

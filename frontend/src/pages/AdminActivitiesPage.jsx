@@ -1,17 +1,18 @@
+import DateTime from '../components/DateTime.jsx'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CalendarDays, ChevronRight, RefreshCw, Search, X } from 'lucide-react'
 import useApi from '../hooks/useApi.js'
 import RequestState from '../components/RequestState.jsx'
 import { ReportPagination } from '../components/ReportMetrics.jsx'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 import '../styles/activities.css'
 import '../styles/admin-activities.css'
 
 const number = value => value != null && Number.isFinite(Number(value)) ? new Intl.NumberFormat('vi-VN').format(Number(value)) : 'Chưa có thông tin'
 
 function ActivityDate({ value }) {
-  return value && Number.isFinite(Date.parse(value)) ? <time dateTime={value}>{activityTime(value)}</time> : <span>Chưa có thời gian</span>
+  return value && Number.isFinite(Date.parse(value)) ? <DateTime value={value} /> : <span>Chưa có thời gian</span>
 }
 
 function Filters({ search, status, loading, onApply, onReset }) {

@@ -86,7 +86,7 @@ test('Admin đợt 1: số liệu thật, lọc tài khoản, bàn phím và kh�
     const selected = await (await page.request.get(`/api/v1/admin/accounts/?search=${encodeURIComponent(email)}&role=volunteer`)).json()
     expect(selected.count).toBe(1)
     await expect(row.locator('time')).toHaveAttribute('datetime', selected.results[0].date_joined)
-    await row.focus()
+    await row.locator(':scope > [data-action-row-target]').focus()
     await page.keyboard.press('Enter')
     const details = page.getByRole('dialog')
     await expect(details).toBeVisible()
@@ -94,7 +94,7 @@ test('Admin đợt 1: số liệu thật, lọc tài khoản, bàn phím và kh�
     await expect(details).toContainText(fullName)
     await page.keyboard.press('Escape')
     await expect(details).toHaveCount(0)
-    await expect(row).toBeFocused()
+    await expect(row.locator(':scope > [data-action-row-target]')).toBeFocused()
 
     await row.getByRole('button', { name: 'Khóa', exact: true }).click()
     const lock = page.getByRole('dialog', { name: 'Khóa tài khoản', exact: true })

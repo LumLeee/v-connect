@@ -71,7 +71,7 @@ test('Thông báo nhà tổ chức: nhóm theo ngày Việt Nam, thu gọn email
   await expect(page.getByRole('status')).toContainText('Đã đánh dấu thông báo là đã đọc.')
   await page.getByLabel('Hiển thị', { exact: true }).selectOption('read')
   await expect(page.locator('.notification-card')).toHaveCount(2)
-  await page.locator('.notification-card').first().focus()
+  await page.locator('.notification-card').first().locator(':scope > [data-action-row-target]').focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/from=notification$/)
   await page.getByLabel('Hiển thị', { exact: true }).selectOption('unread')

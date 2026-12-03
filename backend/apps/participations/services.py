@@ -4,10 +4,12 @@ from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
 from apps.activities.models import Activity
+from apps.accounts.models import User
 from apps.activities.time_policy import registration_open, attendance_open
 from apps.reports.models import AuditEvent
 from apps.notifications.services import notify
 from .models import Attendance, Participation
+from .schedule_conflicts import acknowledge_schedule_conflicts
 
 
 def require_open(activity):
@@ -65,23 +67,29 @@ def cancel(activity_id, volunteer):
 
 
 @transaction.atomic
-def review(activity_id, entry_id, organizer, target):
+def review(activity_id, entry_id, organizer, target, schedule_confirmation=''):
     activity = get_object_or_404(Activity.objects.select_for_update(), pk=activity_id, organizer=organizer)
     require_open(activity)
     entry = get_object_or_404(Participation.objects.select_related('volunteer'), pk=entry_id, activity=activity)
     if target not in ['approved', 'rejected'] or entry.status != 'pending':
         raise ValidationError('Chỉ xét duyệt đơn đang chờ duyệt.')
     if target == 'approved':
+        # Serialize commitments across different activities for this volunteer.
+        entry.volunteer = User.objects.select_for_update().get(pk=entry.volunteer_id)
         if not entry.volunteer.is_active or entry.volunteer.role != 'volunteer':
             raise ValidationError('Tài khoản tình nguyện viên không còn khả dụng.')
         require_space(activity)
+        conflict_count = acknowledge_schedule_conflicts(
+            activity, entry.volunteer, f'review:{entry.pk}', schedule_confirmation)
     entry.status = target
     entry.reviewed_by = organizer
     entry.reviewed_at = timezone.now()
     entry.save(update_fields=['status', 'reviewed_by', 'reviewed_at', 'updated_at'])
     AuditEvent.objects.create(actor=organizer, subject=entry.volunteer, activity=activity, object_id=entry.pk,
                               action='review_approved' if target == 'approved' else 'review_rejected',
-                              before={'status': 'pending'}, after={'status': target})
+                              before={'status': 'pending'}, after={'status': target, **(
+                                  {'schedule_conflict_acknowledged': True, 'schedule_conflict_count': conflict_count}
+                                  if target == 'approved' and conflict_count else {})})
     notify(entry.volunteer, 'review_' + target, 'Kết quả xét duyệt đăng ký',
            f'Đơn đăng ký “{activity.title}” đã được duyệt.' if target == 'approved'
            else f'Đơn đăng ký “{activity.title}” đã bị từ chối.', activity)

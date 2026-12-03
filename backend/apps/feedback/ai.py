@@ -1,13 +1,9 @@
-"""Advisory analysis using local multilingual embeddings, never moderation.
-
-The encoder is not a trained sentiment classifier. Similarity to fixed example
-sentences is useful for grouping feedback; weak, mixed and negated text abstains.
-Only feedback text reaches the shared offline model, never account information.
-"""
+"""Offline advisory sentiment and topic analysis, never automatic moderation."""
 import hashlib
 import json
 import math
 import re
+import unicodedata
 from collections import Counter
 
 from django.conf import settings
@@ -17,6 +13,14 @@ from apps.recommendations.embeddings import (
     EMBEDDING_DIMENSIONS, MODEL_NAME, MODEL_REVISION, EmbeddingUnavailable,
     embed_texts, normalized_vectors,
 )
+from . import sentiment as sentiment_model
+
+# Selected on V4 development data, before evaluating its frozen holdout.
+SENTIMENT_POLICY = {
+    'version': 'embedding_then_distilled_v1',
+    'minimum_score': .5, 'minimum_margin': .25,
+    'preserve_embedding_labels': True,
+}
 
 SENTIMENT_LABELS = {
     'positive': 'Tích cực', 'neutral': 'Trung tính',
@@ -90,30 +94,171 @@ LIMITATIONS = [
 ]
 _NEGATION = re.compile(r'\b(không|chưa|chẳng|chả|khỏi|đâu có|không hề)\b', re.I)
 _MIXED = re.compile(r'\b(nhưng|tuy nhiên|mặc dù|dù vậy|tuy vậy)\b', re.I)
-_INCIDENT = re.compile(r'\b(bị thương|tai nạn|quấy rối|đe dọa|mất an toàn|lừa đảo)\b', re.I)
+_INCIDENT = re.compile(
+    r'\b(?:bị thương|tai nạn|quấy rối|đe dọa|mất an toàn|lừa đảo|'
+    r'chảy máu|rỉ máu|đứt tay|đứt chân|rách da|rách tay|rách chân|'
+    r'gãy (?:tay|chân|xương)|trật khớp|bong gân|bỏng|ngất|bất tỉnh|'
+    r'khó thở|đau ngực|điện giật|giật điện|sàm sỡ|sờ (?:vào )?người|xô ngã|dọa (?:đánh|giết)|'
+    r'suýt (?:ngã|té|bị thương)|'
+    r'(?:kính|dao|mảnh sành)\s+(?:cứa|cắt|đâm)|'
+    r'bị(?:\s+\w+){0,4}\s+(?:cứa|cắt|đâm|rơi|đè|kẹp|kẹt)'
+    r'(?:\s+\w+){0,3}\s+(?:tay|chân|đầu|người)|'
+    r'bị (?:đánh|đâm|hành hung|cưỡng ép|ép chuyển tiền|ép nộp tiền)|'
+    r'(?:trượt chân|té|ngã)\s+(?:ngã|đập|xuống|vào))\b', re.I)
 _COMMERCIAL = re.compile(r'\b(mua|bán|vay tiền|cho vay|khuyến mãi|giảm giá|nhận thưởng|trúng thưởng|kiếm tiền|đầu tư)\b', re.I)
 _COMMERCIAL_ACTION = re.compile(r'https?://|www\.|\b(liên hệ|nhắn tin|gọi ngay|đăng ký ngay|chốt đơn|mua ngay|inbox|zalo|lãi suất|hoa hồng)\b|\d+\s*%|\b\d{9,11}\b', re.I)
-_ACTUAL_INCIDENT = re.compile(r'\b(tôi|mình|em|chúng tôi|có người|một người|một bạn|có bạn)\s+(đã\s+)?(bị|gặp)|\b(đã xảy ra|xảy ra lúc|xảy ra khi|xảy ra trong)\b', re.I)
-_TRAINING = re.compile(r'\b(hướng dẫn|tập huấn|diễn tập|giả định|phòng tránh|tình huống|đề phòng|nếu)\b', re.I)
+# These cues deliberately ask for human review. They are neither a diagnosis
+# nor a classifier trained on feedback. Scope matters: an unrelated "không" or
+# a safety lesson must not erase a separate report of an actual injury.
+_PERSON = re.compile(
+    r'\b(?:tôi|mình|em|chúng tôi|chúng em|bạn tôi|bạn ấy|anh ấy|chị ấy|'
+    r'(?:một|có)\s+(?:người|bạn|anh|chị|em)|tình nguyện viên|'
+    r'người tham gia|người hướng dẫn|người phụ trách|điều phối viên|'
+    r'thành viên|đồng đội|tay tôi|chân tôi|bạn\s+\w+)\b', re.I)
+_OCCURRENCE = re.compile(
+    r'\b(?:đã xảy ra|vừa xảy ra|xảy ra lúc|xảy ra khi|xảy ra trong|'
+    r'đã có|vừa có|thực sự|thật sự|hôm qua|sáng nay|chiều nay|tối qua)\b', re.I)
+_NEGATED_PREFIX = re.compile(
+    r'\b(?:không|chưa|chẳng|chả)(?:\s+(?:hề|từng|có|ai|người|bạn|nào|'
+    r'bị|gặp|thấy|ghi nhận|trường hợp|sự cố|bất kỳ|một|là|em|tôi|mình|'
+    r'hay|hoặc|và|ngã|quấy rối|đe dọa|bị thương))*\s*$', re.I)
+_NEGATED_SUFFIX = re.compile(
+    r'^\s*(?:đã\s+)?(?:không|chưa)(?:\s+(?:hề|từng))?\s+'
+    r'(?:xảy ra|có thật|được ghi nhận)|^\s+(?:là\s+)?(?:không đúng|tin giả)', re.I)
+_HYPOTHETICAL = re.compile(
+    r'\b(?:nếu|giả sử|giả định|giả dụ|trong trường hợp|lỡ|có thể|có nguy cơ|'
+    r'sẽ|suýt|sắp)\b', re.I)
+_INSTRUCTION = re.compile(
+    r'\b(?:tập huấn|diễn tập|phòng tránh|đề phòng|minh họa|ví dụ|'
+    r'tình huống giả định|bài học|bài giảng|tài liệu|khuyến cáo|'
+    r'cách xử lý|nhận biết|dấu hiệu|hướng dẫn|mô phỏng|đóng vai|'
+    r'học (?:cách|về|sơ cứu)|thực hành sơ cứu|tìm hiểu|'
+    r'(?:đọc|nghe|nói|thảo luận) về)\b', re.I)
+_ADVICE = re.compile(
+    r'\b(?:đừng|chớ|không nên|không được|hãy tránh|cần tránh|cẩn thận|'
+    r'cảnh báo|phòng tránh|nhận biết|minh họa|ví dụ|bài học|bài giảng)\b', re.I)
+_CONTRAST = re.compile(r'\b(?:nhưng|tuy nhiên|dù vậy|tuy vậy|sau đó)\b', re.I)
+_CLAUSE_BOUNDARY = re.compile(
+    r',|\b(?:và|còn|đồng thời)\s+(?=(?:tôi|mình|em|chúng tôi|một|có|'
+    r'bạn|anh|chị|tình nguyện viên|người tham gia)\b)', re.I)
+REVIEW_RULES_VERSION = 'vietnamese_review_v3'
+
+
+def _uncertain_sentiment_language(text):
+    # These affirmative constructions and the noun "không gian" do not negate
+    # an assessment. Removing them only permits the model's usual thresholds;
+    # it never supplies or reverses a sentiment label.
+    text = unicodedata.normalize('NFC', text)
+    text = re.sub(r'\bkhông\s+(?:gian|chỉ|những|ngừng)\b', '', text, flags=re.I)
+    return bool(_NEGATION.search(text) or _MIXED.search(text))
+
+
+def _clauses(text):
+    """Yield short predicates and their immediate sentence context.
+
+    Keep the context for examples/conditionals that introduce a later clause,
+    but discard it at a contrast or a new sentence. Unicode normalization also
+    supports Vietnamese text pasted with decomposed accents.
+    """
+    text = unicodedata.normalize('NFC', text)
+    for sentence in re.split(r'[.!?;\n]+', text):
+        for segment in _CONTRAST.split(sentence):
+            prefix = ''
+            for clause in _CLAUSE_BOUNDARY.split(segment):
+                if clause.strip():
+                    yield clause, prefix
+                    prefix += clause + ' '
+
+
+def _negated(before, after=''):
+    # "Không may tôi bị thương" reports an injury, unlike "không ai bị thương".
+    before = re.sub(r'\bkhông may\b', '', before, flags=re.I)
+    return bool(_NEGATED_PREFIX.search(before) or _NEGATED_SUFFIX.search(after))
+
+
+def _reported_incident(clause, prior):
+    for incident in _INCIDENT.finditer(clause):
+        before, after = clause[:incident.start()], clause[incident.end():]
+        if _negated(before, after):
+            continue
+        if re.search(r'^[\s”"\']*(?:chỉ\s+)?là\s+(?:một\s+)?(?:câu|ví dụ|tình huống|nội dung minh họa)\b', after, re.I):
+            continue
+        # A hypothetical antecedent can govern a following comma-separated
+        # clause. A subsequent independent sentence/contrast is checked afresh.
+        if _HYPOTHETICAL.search(before) or _HYPOTHETICAL.search(prior):
+            continue
+        # A person's title or an event's setting does not make the incident a
+        # lesson: "Người hướng dẫn đe dọa tôi" is still a report to review.
+        context = re.sub(r'\bngười\s+hướng dẫn\b|\b(?:trong|sau)\s+(?:buổi\s+)?tập huấn\b',
+                         '', prior + before, flags=re.I)
+        instruction = _INSTRUCTION.search(context)
+        # "Trong buổi tập huấn tôi đã bị ..." can report a real event; quoted
+        # examples and simulations still abstain even if they contain "đã".
+        example = re.search(r'\b(?:diễn tập|minh họa|ví dụ|giả định|bài học|bài giảng|tài liệu|mô phỏng|đóng vai)\b', context, re.I)
+        happened = re.search(r'\b(?:đã|vừa|thực sự|thật sự)\s+(?:bị|gặp|xảy ra)\b', clause, re.I)
+        if instruction and (example or not happened):
+            continue
+        if _PERSON.search(before) or _PERSON.search(after[:65]) or _OCCURRENCE.search(clause):
+            return True
+        # A report need not use "tôi": "Có tai nạn xảy ra khi thu gom rác".
+        if re.search(r'\b(?:có|gặp)\s*$', before, re.I) or re.search(r'^\s+(?:xảy ra|khiến|làm)\b', after, re.I):
+            return True
+    return False
+
+
+def _fold(text):
+    return ''.join(c for c in unicodedata.normalize('NFD', text.lower().replace('đ', 'd'))
+                   if not unicodedata.combining(c))
+
+
+def _commercial_solicitation(clause, prior):
+    # Couple offers and invitations within one sentence/contrast segment. This
+    # includes indirect promotions and unaccented Vietnamese, not just URLs.
+    context = prior + clause
+    folded = _fold(context)
+    offer = re.search(r'\b(?:gia (?:si|noi bo)|giam (?:gia|hoc phi)|chot don|'
+                      r'vay (?:nhanh|tien)|giai ngan|hoa hong|nhan thuong|kiem tien|'
+                      r'lam giau|ma (?:doi qua|giam gia)|nhap ma)\b', folded)
+    invitation = re.search(r'\b(?:nhan (?:tin|rieng)|tim minh|ghe nhom|xem gian hang|'
+                           r'de lai.{0,35}(?:cham|so|tin)|gui bang gia|tao tai khoan|'
+                           r'nhap ma|dang ky ho)\b', folded)
+    commercial = _COMMERCIAL.search(context) or offer
+    action = _COMMERCIAL_ACTION.search(context) or invitation
+    if not commercial or not action:
+        return False
+    if (_ADVICE.search(context) or _INSTRUCTION.search(context)
+            or re.search(r'\b(?:neu|gia su|gia dinh|vi du|canh bao|khong nen)\b', folded)):
+        return False
+    return not (_negated(context[:commercial.start()]) or _negated(context[:action.start()])
+                or re.search(r'\b(?:khong|chua)\s+(?:he\s+)?(?:mua|ban|vay|nhap ma|tao tai khoan)\b', folded))
+
+
+def _reported_hazard(clause, prior):
+    context = prior + clause
+    hazard = re.search(r'\b(?:dây điện tóe lửa|bốc cháy|bén (?:lửa|vào)|'
+                       r'cửa (?:xe|sau) chưa đóng)\b', clause, re.I)
+    if hazard and not (_negated(clause[:hazard.start()]) or _HYPOTHETICAL.search(context)
+                       or _INSTRUCTION.search(context)):
+        return True
+    # An actual disclosure against consent is a review cue, not an inference
+    # that the author broke a law. Quoted teaching examples still abstain.
+    return bool(re.search(r'\b(?:đăng|chia sẻ|công khai)\b.{0,140}\b(?:ảnh|địa chỉ|số điện thoại)\b', context, re.I)
+                and re.search(r'\b(?:từ chối|không đồng ý|chưa cho phép)\b', context, re.I)
+                and not (_INSTRUCTION.search(context) or _HYPOTHETICAL.search(context)))
 
 
 def review_rule_flags(text):
     """Transparent review cues, independent of the model and never a verdict."""
-    flags = []
-    if _COMMERCIAL.search(text) and _COMMERCIAL_ACTION.search(text):
-        flags.append({'key': 'spam_review', 'label': FLAG_PROTOTYPES['spam_review'][0], 'source': 'rules'})
-    for clause in re.split(r'[.!?;\n]|\bnhưng\b|\btuy nhiên\b', text, flags=re.I):
-        for incident in _INCIDENT.finditer(clause):
-            before = clause[max(0, incident.start() - 45):incident.start()]
-            after = clause[incident.end():incident.end() + 25]
-            if _NEGATION.search(before) or re.search(r'\b(không|chưa)\s+(xảy ra|có thật)\b', after, re.I):
-                continue
-            actual = _ACTUAL_INCIDENT.search(clause)
-            if not actual or (_TRAINING.search(clause) and not re.search(r'\b(tôi|mình|em|có người|một bạn)\s+(đã\s+)?bị\b', clause, re.I)):
-                continue
-            flags.append({'key': 'safety_review', 'label': FLAG_PROTOTYPES['safety_review'][0], 'source': 'rules'})
-            return flags
-    return flags
+    if not isinstance(text, str):
+        return []
+    clauses = list(_clauses(text))
+    found = {
+        'spam_review': any(_commercial_solicitation(clause, prior) for clause, prior in clauses),
+        'safety_review': any(_reported_incident(clause, prior) or _reported_hazard(clause, prior)
+                             for clause, prior in clauses),
+    }
+    return [{'key': key, 'label': FLAG_PROTOTYPES[key][0], 'source': 'rules'}
+            for key in ('spam_review', 'safety_review') if found[key]]
 
 
 def _metadata(status, reason=None):
@@ -167,7 +312,7 @@ def _pool(vectors):
     return [value / norm for value in values]
 
 
-def classify_feedback_texts(texts):
+def _classify_embedding_texts(texts):
     """Return advisory labels for text only, with a single truthful batch status."""
     if not isinstance(texts, (list, tuple)):
         return {'ai': _metadata('fallback', 'invalid_input'), 'items': [], 'truncated': False}
@@ -211,8 +356,9 @@ def classify_feedback_texts(texts):
             best, margin = similarities[top], similarities[top] - similarities[second]
             # A semantic encoder does not reliably understand logical negation or
             # mixed praise/criticism. Explicit abstention is safer than a label.
-            uncertain = best < .38 or margin < .04 or bool(_NEGATION.search(text) or _MIXED.search(text))
-            sentiment = {'key': 'uncertain' if uncertain else top,
+            uncertain = best < .38 or margin < .04 or _uncertain_sentiment_language(text)
+            sentiment = {'key': 'uncertain' if uncertain else top, 'source': 'embedding',
+                         'model': MODEL_NAME, 'revision': MODEL_REVISION,
                          'similarity': round(best * 100, 1), 'margin': round(margin * 100, 1)}
             topic_scores = {key: max(_dot(pooled, lookup[example]) for example in examples)
                             for key, (_, examples) in TOPIC_PROTOTYPES.items()}
@@ -239,6 +385,56 @@ def classify_feedback_texts(texts):
     return fallback
 
 
+def classify_feedback_texts(texts):
+    """Keep established embedding labels; resolve abstentions conservatively.
+
+    Failure of the dedicated classifier retains the embedding result. Failure
+    of embeddings retains the existing manual fallback and deterministic cues.
+    Neither a score nor the aggregate status implies a human-verified label.
+    """
+    result = _classify_embedding_texts(texts)
+    result['method'] = ('local_embedding_prototypes_v1' if result['ai']['status'] == 'active'
+                        else 'manual_review_v1')
+    if getattr(settings, 'FEEDBACK_SENTIMENT_ENGINE', 'embedding') != 'onnx':
+        return result
+    metadata = sentiment_model.engine_status()
+    result['sentiment_model'] = metadata
+    if result['ai']['status'] != 'active':
+        return result
+    try:
+        # Run the same bounded snapshot, including preserved labels, so the
+        # evaluation and per-row provenance describe the actual deployed path.
+        predictions = sentiment_model.classify_texts(texts)
+        sentiment_model.validated_rows(predictions, len(result['items']))
+        for row, prediction in zip(result['items'], predictions):
+            label = row['sentiment']
+            scores = prediction['scores']
+            ordered = sorted(scores, key=lambda key: (-scores[key], key))
+            top, second = ordered[:2]
+            score, margin = scores[top], scores[top] - scores[second]
+            if prediction['truncated']:
+                # Do not force an opinion when only the start of a long review
+                # was seen. Expose incomplete coverage to the caller.
+                result['truncated'] = True
+                continue
+            if (label['key'] == 'uncertain' and score >= SENTIMENT_POLICY['minimum_score']
+                    and margin >= SENTIMENT_POLICY['minimum_margin']):
+                row['sentiment'] = {'key': top, 'similarity': None, 'margin': None,
+                                    'source': 'sentiment_classifier',
+                                    'model': sentiment_model.MODEL_NAME,
+                                    'revision': sentiment_model.MODEL_REVISION,
+                                    'model_score': round(score, 6), 'model_margin': round(margin, 6)}
+        result['sentiment_model'] = {**metadata, 'status': 'active', 'reason': None}
+        result['policy'] = dict(SENTIMENT_POLICY)
+        result['method'] = 'local_embedding_then_distilled_v1'
+    except sentiment_model.SentimentUnavailable as exc:
+        result['sentiment_model'] = {**metadata, 'status': 'fallback',
+                                     'reason': exc.reason if exc.reason in SAFE_REASONS else 'inference_failed'}
+    except Exception:
+        result['sentiment_model'] = {**metadata, 'status': 'fallback', 'reason': 'inference_failed'}
+    return result
+
+
 def feedback_source_fingerprint(entries, filters=None):
     rows = sorted((str(entry.pk if hasattr(entry, 'pk') else entry.id), entry.content,
                    entry.rating, str(entry.created_at), bool(getattr(entry, 'is_hidden', False)))
@@ -262,9 +458,12 @@ def analyze_feedback_entries(entries, activity_id=None, filters=None, total_coun
     classified = classify_feedback_texts([entry.content for entry in selected])
     active = classified['ai']['status'] == 'active'
     sentiments = Counter(row['sentiment']['key'] for row in classified['items'])
-    topics, reviews = {}, []
+    topics, reviews, analyzed_entries = {}, [], []
     for entry, row in zip(selected, classified['items']):
         identifier = str(entry.pk if hasattr(entry, 'pk') else entry.id)
+        analyzed_entries.append({'feedback_id': identifier, 'content': entry.content[:2000],
+                                 'sentiment': {**row['sentiment'], 'label': SENTIMENT_LABELS[row['sentiment']['key']]},
+                                 'flags': row['flags']})
         for topic in row['topics']:
             group = topics.setdefault(topic['key'], {**topic, 'count': 0, 'feedback_ids': []})
             group['count'] += 1
@@ -292,12 +491,19 @@ def analyze_feedback_entries(entries, activity_id=None, filters=None, total_coun
                 break
     truncated = total > len(selected) or classified['truncated']
     limits = list(LIMITATIONS)
+    if classified.get('sentiment_model', {}).get('status') == 'active':
+        limits[0] = 'Nhãn kết hợp so sánh với câu mẫu và bộ phân loại cảm xúc riêng chạy tại máy chủ; điểm mô hình không phải xác suất đúng.'
+        limits.append('Bộ phân loại đa ngôn ngữ chưa được huấn luyện riêng trên phản hồi tiếng Việt của hệ thống. Người quản lý có thể xác nhận hoặc sửa nhãn; nhãn sửa không tự huấn luyện lại AI.')
+    elif classified.get('sentiment_model'):
+        limits.append('Bộ phân loại cảm xúc riêng chưa khả dụng; đang dùng cách so sánh với câu mẫu.')
     if truncated:
         limits.append('Phạm vi lớn hoặc nội dung dài: chỉ phân tích phần mẫu được giới hạn; kết quả không đại diện toàn bộ phản hồi.')
     if not active and selected:
         limits.append('Mô hình chưa tạo được phân tích; các phản hồi được để ở trạng thái Chưa rõ để xem thủ công.')
     return {
-        'method': 'local_embedding_prototypes_v1' if active else 'manual_review_v1',
+        'method': classified['method'],
+        'sentiment_model': classified.get('sentiment_model'), 'policy': classified.get('policy'),
+        'review_rules_version': REVIEW_RULES_VERSION,
         'ai': classified['ai'], 'generated_at': timezone.now().isoformat(),
         'source_fingerprint': fingerprint or feedback_source_fingerprint(entries, filters),
         'scope': {'activity_id': str(activity_id) if activity_id else None,
@@ -310,5 +516,6 @@ def analyze_feedback_entries(entries, activity_id=None, filters=None, total_coun
                        for key, label in SENTIMENT_LABELS.items()],
         'topics': sorted(topics.values(), key=lambda topic: (-topic['count'], topic['key'])),
         'review_items': reviews,
+        'entries': analyzed_entries,
         'limitations': limits,
     }

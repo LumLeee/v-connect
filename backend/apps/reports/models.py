@@ -11,6 +11,7 @@ class AuditEvent(models.Model):
         ('account_locked', 'Khóa tài khoản'), ('account_unlocked', 'Mở khóa tài khoản'),
         ('review_approved', 'Duyệt đăng ký'), ('review_rejected', 'Từ chối đăng ký'),
         ('attendance_confirmed', 'Xác nhận có mặt'), ('feedback_hidden', 'Ẩn phản hồi'),
+        ('feedback_sentiment_reviewed', 'Đánh giá nhãn phản hồi'),
         ('attendance_code_issued', 'Tạo mã điểm danh'), ('attendance_code_revoked', 'Thu hồi mã điểm danh'),
         ('activity_created', 'Tạo hoạt động'), ('activity_updated', 'Sửa hoạt động'),
         ('activity_status_changed', 'Đổi trạng thái hoạt động'), ('activity_cover_changed', 'Đổi ảnh bìa'),

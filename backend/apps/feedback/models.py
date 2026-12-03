@@ -26,3 +26,33 @@ class Feedback(models.Model):
                 | (models.Q(is_hidden=True, hidden_by__isnull=False, hidden_at__isnull=False) & ~models.Q(hidden_reason=''))
             ), name='feedback_hidden_audit_required'),
         ]
+
+
+class FeedbackSentimentReview(models.Model):
+    """Append-only human annotations; never overwrite feedback or model output."""
+
+    class Label(models.TextChoices):
+        POSITIVE = 'positive', 'Tích cực'
+        NEUTRAL = 'neutral', 'Trung tính'
+        NEGATIVE = 'negative', 'Cần cải thiện'
+        UNCERTAIN = 'uncertain', 'Chưa rõ'
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    feedback = models.ForeignKey(Feedback, on_delete=models.PROTECT, related_name='sentiment_reviews')
+    reviewer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='feedback_sentiment_reviews')
+    request_id = models.UUIDField()
+    label = models.CharField(max_length=12, choices=Label.choices)
+    original_label = models.CharField(max_length=12, choices=Label.choices)
+    original_metadata = models.JSONField()
+    source_hash = models.CharField(max_length=64)
+    token_hash = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+        constraints = [
+            models.UniqueConstraint(fields=['reviewer', 'request_id'], name='feedback_review_request_unique'),
+            models.CheckConstraint(condition=models.Q(label__in=['positive', 'neutral', 'negative', 'uncertain']), name='feedback_review_label_valid'),
+            models.CheckConstraint(condition=models.Q(original_label__in=['positive', 'neutral', 'negative', 'uncertain']), name='feedback_review_original_valid'),
+        ]
+        indexes = [models.Index(fields=['feedback', 'reviewer', 'created_at'], name='feedback_review_latest_idx')]

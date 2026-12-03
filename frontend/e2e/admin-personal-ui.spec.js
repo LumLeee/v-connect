@@ -92,7 +92,7 @@ test('Thông báo admin: mở dòng bằng bàn phím, đánh dấu riêng và c
   await expect(page.locator('.ad-notification-count')).toHaveText('1 thông báo chưa đọc.')
   expect(state.readPosts).toEqual(['/api/v1/notifications/notice-1/read/'])
   row = page.locator('.ad-notification-row')
-  await row.focus(); await page.keyboard.press('Enter')
+  await row.locator(':scope > [data-action-row-target]').focus(); await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/quan-tri$/)
   expect(state.readPosts).toHaveLength(2)
   await page.goto('/thong-bao')

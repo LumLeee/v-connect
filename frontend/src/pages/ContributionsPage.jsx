@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import ActionRow from '../components/ActionRow.jsx'
 import RecordDetails from '../components/RecordDetails.jsx'
 import ConfirmationDialog from '../components/ConfirmationDialog.jsx'
@@ -5,7 +6,7 @@ import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import useApi from '../hooks/useApi.js'
 import { apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import RequestState from '../components/RequestState.jsx'
 import OrganizerActivityHeader from '../components/OrganizerActivityHeader.jsx'
 import MyContributions from '../components/MyContributions.jsx'
@@ -22,7 +23,7 @@ function History({ entry, close }) {
   const { data, loading, error, retry } = useApi(`/contributions/${entry.id}/history/?page=${page}&page_size=10`)
   return <section className="activity-confirm" aria-label="Lịch sử điều chỉnh đóng góp"><h2>Lịch sử đóng góp · {entry.volunteer_name}</h2><p>{entry.activity.title}</p>
     <button className="button secondary" onClick={close}>Đóng lịch sử</button><RequestState loading={loading} error={error} retry={retry} />
-    {data && <>{!data.count && <p>Chưa có lần xác nhận nào.</p>}{data.results.map(change => <article key={change.revision} className="activity-card"><h3>Lần {change.revision} · {change.previous_score === null ? 'Xác nhận lần đầu' : 'Điều chỉnh'}</h3><p>{change.previous_score === null ? 'Chưa xác nhận' : points(change.previous_score)} → {points(change.score)}</p><p>{change.actor_name} · {activityTime(change.created_at)}</p><p>Lý do: {change.reason || 'Xác nhận lần đầu'}</p></article>)}<ReportPagination data={data} page={page} onPage={setPage} /></>}
+    {data && <>{!data.count && <p>Chưa có lần xác nhận nào.</p>}{data.results.map(change => <article key={change.revision} className="activity-card"><h3>Lần {change.revision} · {change.previous_score === null ? 'Xác nhận lần đầu' : 'Điều chỉnh'}</h3><p>{change.previous_score === null ? 'Chưa xác nhận' : points(change.previous_score)} → {points(change.score)}</p><p>{change.actor_name} · <DateTime value={change.created_at} /></p><p>Lý do: {change.reason || 'Xác nhận lần đầu'}</p></article>)}<ReportPagination data={data} page={page} onPage={setPage} /></>}
   </section>
 }
 
@@ -91,9 +92,9 @@ function Contributions({ managed = false }) {
       <p className="operation-result-count" role="status">{data.count} người{search ? ` khớp với “${search}”` : ''} · {statuses.find(([value]) => value === status)[1]}</p>
       {!data.count && <p className="activity-empty">{search || status !== 'all' ? 'Không có người tham gia phù hợp với bộ lọc.' : 'Chưa có lượt tham gia đủ điều kiện xác nhận đóng góp.'}</p>}
       <div className="activity-grid operation-list">{data.results.map(entry => <ActionRow className="activity-card operation-row contribution-operation-row" key={entry.id}>
-        <div><h2>{entry.volunteer_name}</h2><RecordDetails title={entry.volunteer_name}><p>Hoạt động: {entry.activity.title}</p><p>Nhà tổ chức: {entry.activity.organizer_name}</p><p>Bắt đầu: {activityTime(entry.activity.starts_at)}</p>{entry.contribution ? <><p>Điểm đóng góp: {points(entry.contribution.score)}</p><p>Người xác nhận: {entry.contribution.confirmed_by_name} · {activityTime(entry.contribution.updated_at)}</p></> : <p>Chưa chấm điểm đóng góp.</p>}</RecordDetails></div>
+        <div><h2>{entry.volunteer_name}</h2><RecordDetails title={entry.volunteer_name}><p>Hoạt động: {entry.activity.title}</p><p>Nhà tổ chức: {entry.activity.organizer_name}</p><p>Bắt đầu: <DateTime value={entry.activity.starts_at} /></p>{entry.contribution ? <><p>Điểm đóng góp: {points(entry.contribution.score)}</p><p>Người xác nhận: {entry.contribution.confirmed_by_name} · <DateTime value={entry.contribution.updated_at} /></p></> : <p>Chưa chấm điểm đóng góp.</p>}</RecordDetails></div>
         <div className="operation-score"><span>Điểm</span><strong>{entry.contribution ? points(entry.contribution.score) : 'Chưa chấm'}</strong></div>
-        <div><span className={`operation-status${entry.contribution ? ' is-confirmed' : ''}`}>{entry.contribution ? 'Đã chấm' : 'Chưa chấm'}</span>{entry.contribution && <p>Cập nhật: {activityTime(entry.contribution.updated_at)}</p>}</div>
+        <div><span className={`operation-status${entry.contribution ? ' is-confirmed' : ''}`}>{entry.contribution ? 'Đã chấm' : 'Chưa chấm'}</span>{entry.contribution && <p>Cập nhật: <DateTime value={entry.contribution.updated_at} /></p>}</div>
         <div className="operation-row-actions"><button className="button primary" disabled={busy} onClick={() => { setPending(entry); setScore(entry.contribution ? String(entry.contribution.score) : ''); setReason(''); setFailure(''); setMessage(''); setHistory(null) }}>{entry.contribution ? 'Điều chỉnh đóng góp' : 'Xác nhận đóng góp'}</button>
           {entry.contribution && <button className="button secondary" disabled={busy} onClick={() => { setHistory(entry); setPending(null) }}>Xem lịch sử điều chỉnh</button>}
         </div>

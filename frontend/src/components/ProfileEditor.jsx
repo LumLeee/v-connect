@@ -43,7 +43,7 @@ export default function ProfileEditor({ initial, readOnly = false }) {
   const isOrganizer = initial.role === 'organizer'
   const isVolunteer = initial.role === 'volunteer' && !readOnly
   const isAdmin = initial.role === 'admin' && !readOnly
-  const guardedEditor = isVolunteer || isAdmin
+  const guardedEditor = !readOnly && (isOrganizer || isVolunteer || isAdmin)
   const compactAvatar = (isOrganizer || isVolunteer || isAdmin) && !readOnly
   const dirty = JSON.stringify(form) !== savedForm || (isVolunteer && JSON.stringify(volunteer) !== savedVolunteer)
   const clearNavigationGuard = useUnsavedChanges(guardedEditor && dirty)
@@ -158,7 +158,7 @@ export default function ProfileEditor({ initial, readOnly = false }) {
         {(!readOnly || form.phone?.trim()) && <Field name="phone" label="Số điện thoại" value={form.phone} onChange={value => update('phone', value)} error={errors.phone} maxLength={25} type="tel" autoComplete="tel" />}
         {(!readOnly || form.bio?.trim()) && <Field name="bio" label="Giới thiệu bản thân" value={form.bio} onChange={value => update('bio', value)} error={errors.bio} maxLength={2000} multiline rows={4} />}
       </fieldset>
-      {isOrganizer && <fieldset disabled={readOnly || saving} className="organization-fields">
+      {isOrganizer && <fieldset disabled={readOnly || saving || refreshing} className="organization-fields">
         <legend>Hồ sơ Nhà tổ chức</legend>
         <p className="profile-hint">Thông tin về tổ chức mà bạn đại diện. Bạn có thể bổ sung dần.</p>
         <Field name="organization_name" label="Tên tổ chức" value={form.organizer.organization_name} onChange={value => updateOrganization('organization_name', value)} error={errors.organizer?.organization_name} maxLength={200} autoComplete="organization" />

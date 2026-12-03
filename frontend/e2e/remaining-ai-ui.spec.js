@@ -13,7 +13,7 @@ const generatedAt = '2026-11-01T09:00:00Z'
 const active = { status: 'active', reason: null, model: 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2' }
 
 async function fixtures(page, role = 'organizer') {
-  const state = { analysisPosts: [], draftPosts: [], hidePosts: [], feedbackGets: [], ai: active, feedbackFailure: false, draftFailure: 0, fingerprint: 'snapshot-one', malformed: false }
+  const state = { analysisPosts: [], draftPosts: [], hidePosts: [], feedbackGets: [], ai: active, feedbackFailure: false, draftFailure: 0, fingerprint: 'snapshot-one', draftFingerprint: 'draft-source', userId: `remaining-ai-${role}`, malformed: false, draftGate: null }
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => {
       if (window.__denyClipboard) throw new Error('Clipboard not available')
@@ -24,7 +24,7 @@ async function fixtures(page, role = 'organizer') {
   await page.route('**/api/v1/**', async route => {
     const request = route.request(), url = new URL(request.url())
     let data
-    if (url.pathname.endsWith('/auth/me/')) data = { user: { id: `remaining-ai-${role}`, full_name: 'Người kiểm tra', email: 'ui@example.invalid', role } }
+    if (url.pathname.endsWith('/auth/me/')) data = { user: { id: state.userId, full_name: 'Người kiểm tra', email: 'ui@example.invalid', role } }
     else if (url.pathname.endsWith('/auth/profile/')) data = { profile: { avatar_url: null } }
     else if (url.pathname.endsWith('/auth/csrf/')) data = { csrfToken: 'remaining-ai-csrf' }
     else if (url.pathname.endsWith('/notifications/unread-count/')) data = { count: 0, latest_id: null }
@@ -46,8 +46,9 @@ async function fixtures(page, role = 'organizer') {
     } else if (url.pathname.endsWith('/summary-document/')) data = { activity, metrics: state.fingerprint === 'snapshot-one' ? metrics : { ...metrics, registered: 13 }, contributions: { score: 48, confirmed: 6, pending: 2 }, prepared_by: 'Người lập báo cáo', generated_at: generatedAt, source_fingerprint: state.fingerprint }
     else if (url.pathname.endsWith('/ai-draft/')) {
       state.draftPosts.push(request.postDataJSON())
+      if (state.draftGate) await state.draftGate
       if (state.draftFailure) return route.fulfill({ status: state.draftFailure, json: {} })
-      data = { ai: state.ai, generated_at: generatedAt, source_fingerprint: 'draft-source', source: { summary_fingerprint: state.fingerprint, activity_id: id, feedback_count: 2, analyzed_count: state.ai.status === 'active' ? 2 : 0, truncated: false },
+      data = { ai: state.ai, generated_at: generatedAt, source_fingerprint: state.draftFingerprint, source: { summary_fingerprint: state.fingerprint, activity_id: id, feedback_count: 2, analyzed_count: state.ai.status === 'active' ? 2 : 0, truncated: false },
         draft: { title: `Báo cáo tổng kết: ${activity.title}`, sections: [{ key: 'participation', title: 'Đăng ký và tham gia', text: `Hoạt động ghi nhận ${state.fingerprint === 'snapshot-one' ? 12 : 13} đơn đăng ký, 8 người đã tham gia.`, source_refs: [] }, { key: 'feedback', title: 'Phản hồi của người tham gia', text: feedback.content, source_refs: [feedback.id] }] },
         evidence: state.ai.status === 'active' ? [{ feedback_id: feedback.id, quote: feedback.content, rating: 3 }] : [], limitations: ['AI chỉ chọn trích dẫn; số liệu dùng mẫu có căn cứ, không phải mô hình sinh văn bản.'] }
     } else if (url.pathname.endsWith(`/activities/${id}/`)) data = activity
@@ -207,4 +208,172 @@ test('Bản nháp AI: tranh chấp nguồn, dự phòng, sao chép thủ công v
   await expect(page.locator('.summary-sheet')).toBeVisible()
   await expect(page.locator('.summary-sheet')).not.toContainText('Nội dung nháp đang chỉnh sửa cần kiểm tra.')
   await expect(page.locator('.summary-sheet')).toContainText('12')
+})
+
+test('Bản nháp AI: khôi phục sau tải lại, kiểm tra nguồn trước khi hiển thị và không lưu căn cứ', async ({ page }) => {
+  const state = await fixtures(page)
+  page.on('dialog', dialog => dialog.accept())
+  await page.goto(summaryPath)
+  const panel = page.locator('.report-ai-panel')
+  await panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true }).click()
+  await panel.getByLabel('Tiêu đề bản nháp', { exact: true }).fill('Nội dung riêng đã sửa')
+  const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem('v-connect:report-draft:v1:remaining-ai-organizer:remaining-ai-activity')))
+  expect(stored.draft.title).toBe('Nội dung riêng đã sửa')
+  expect(stored).not.toHaveProperty('evidence')
+  expect(stored).not.toHaveProperty('ai')
+  expect(stored.draft.sections[1]).not.toHaveProperty('source_refs')
+  let release
+  state.draftGate = new Promise(resolve => { release = resolve })
+  await page.reload()
+  await expect(panel.getByText('Đang kiểm tra dữ liệu nguồn để khôi phục bản nháp…', { exact: true })).toBeVisible()
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toHaveCount(0)
+  await expect(panel.getByRole('button', { name: 'Sao chép bản nháp', exact: true })).toHaveCount(0)
+  release(); state.draftGate = null
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toHaveValue('Nội dung riêng đã sửa')
+  await expect(panel).toContainText('Đã khôi phục bản nháp của bạn')
+  await expect(panel.getByRole('button', { name: 'Sao chép bản nháp', exact: true })).toBeEnabled()
+  await expect(panel.locator('.report-ai-evidence')).toHaveCount(0)
+  expect(state.draftPosts).toHaveLength(2)
+  await panel.getByRole('button', { name: 'Sao chép bản nháp', exact: true }).click()
+  expect(await page.evaluate(() => window.__copiedDraft)).toContain('Nội dung riêng đã sửa')
+  const guard = await page.evaluate(() => {
+    const event = new Event('beforeunload', { cancelable: true }); window.dispatchEvent(event); return event.defaultPrevented
+  })
+  expect(guard).toBe(true)
+})
+
+test('Bản nháp AI: tách tài khoản, nguồn phản hồi đổi giữ bản sửa và khóa sao chép, có thể xóa', async ({ page }) => {
+  const state = await fixtures(page)
+  page.on('dialog', dialog => dialog.accept())
+  await page.goto(summaryPath)
+  const panel = page.locator('.report-ai-panel')
+  await panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true }).click()
+  await panel.getByLabel('Tiêu đề bản nháp', { exact: true }).fill('Bản nháp của người thứ nhất')
+  state.userId = 'second-organizer'
+  await page.reload()
+  await expect(panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true })).toBeEnabled()
+  await expect(panel).not.toContainText('Bản nháp của người thứ nhất')
+  expect(state.draftPosts).toHaveLength(1)
+  state.userId = 'remaining-ai-organizer'
+  await page.goto(summaryPath.replace(id, 'another-activity'))
+  await expect(panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true })).toBeEnabled()
+  await expect(panel.locator('.report-ai-editor')).toHaveCount(0)
+  expect(state.draftPosts).toHaveLength(1)
+  state.draftFingerprint = 'same-totals-new-feedback'
+  await page.goto(summaryPath)
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toHaveValue('Bản nháp của người thứ nhất')
+  await expect(panel.getByRole('alert')).toContainText('Số liệu đang xem đã thay đổi')
+  await expect(panel.getByRole('button', { name: 'Sao chép bản nháp', exact: true })).toBeDisabled()
+  await panel.getByRole('button', { name: 'Xóa bản nháp', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Xác nhận xóa bản nháp', exact: true }).click()
+  await expect(panel.locator('.report-ai-editor')).toHaveCount(0)
+  expect(await page.evaluate(() => sessionStorage.getItem('v-connect:report-draft:v1:remaining-ai-organizer:remaining-ai-activity'))).toBeNull()
+  await page.reload()
+  await expect(panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true })).toBeEnabled()
+  expect(state.draftPosts).toHaveLength(2)
+})
+
+test('Bản nháp AI: mất quyền xóa bản lưu mà không hiển thị nội dung; bộ nhớ lỗi không làm mất bản đang sửa', async ({ page }) => {
+  const state = await fixtures(page)
+  page.on('dialog', dialog => dialog.accept())
+  await page.goto(summaryPath)
+  const panel = page.locator('.report-ai-panel')
+  await panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true }).click()
+  await panel.getByLabel('Tiêu đề bản nháp', { exact: true }).fill('Nội dung không được lộ khi mất quyền')
+  state.draftFailure = 403
+  await page.reload()
+  await expect(panel.getByRole('alert')).toContainText('Bạn không còn quyền xem báo cáo này')
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toHaveCount(0)
+  expect(await page.evaluate(() => sessionStorage.getItem('v-connect:report-draft:v1:remaining-ai-organizer:remaining-ai-activity'))).toBeNull()
+  state.draftFailure = 0
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('Blocked storage') } })
+  await panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true }).click()
+  await panel.getByLabel('Tiêu đề bản nháp', { exact: true }).fill('Bản vẫn đang sửa được')
+  await expect(panel).toContainText('Trình duyệt chưa lưu được bản nháp trong tab này')
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toHaveValue('Bản vẫn đang sửa được')
+  await panel.getByRole('button', { name: 'Sao chép bản nháp', exact: true }).click()
+  expect(await page.evaluate(() => window.__copiedDraft)).toContain('Bản vẫn đang sửa được')
+})
+
+test('Bản nháp AI: bỏ qua dữ liệu cục bộ hỏng hoặc không đúng tài khoản', async ({ page }) => {
+  const state = await fixtures(page)
+  await page.goto(summaryPath)
+  await page.evaluate(() => sessionStorage.setItem('v-connect:report-draft:v1:remaining-ai-organizer:remaining-ai-activity', '{broken-json'))
+  await page.reload()
+  const panel = page.locator('.report-ai-panel')
+  await expect(panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true })).toBeEnabled()
+  expect(state.draftPosts).toHaveLength(0)
+  expect(await page.evaluate(() => sessionStorage.getItem('v-connect:report-draft:v1:remaining-ai-organizer:remaining-ai-activity'))).toBeNull()
+  await panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true }).click()
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('v-connect:report-draft:v1:remaining-ai-organizer:remaining-ai-activity'))).not.toBeNull()
+  await page.evaluate(() => {
+    const key = 'v-connect:report-draft:v1:remaining-ai-organizer:remaining-ai-activity'
+    const record = JSON.parse(sessionStorage.getItem(key)); record.userId = 'other-user'; sessionStorage.setItem(key, JSON.stringify(record))
+  })
+  await page.reload()
+  await expect(panel.locator('.report-ai-editor')).toHaveCount(0)
+  expect(state.draftPosts).toHaveLength(1)
+})
+
+test('Bản nháp AI: sửa bản khôi phục chưa đổi vẫn được cảnh báo khi nhấn liên kết', async ({ page }) => {
+  await fixtures(page)
+  await page.goto(summaryPath)
+  const panel = page.locator('.report-ai-panel')
+  await panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true }).click()
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('v-connect:report-draft:v1:remaining-ai-organizer:remaining-ai-activity'))).not.toBeNull()
+  await page.reload()
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toBeVisible()
+  await panel.getByLabel('Tiêu đề bản nháp', { exact: true }).fill('Chỉnh bản đã khôi phục')
+  const dialogPromise = page.waitForEvent('dialog')
+  const leaving = page.getByRole('link', { name: 'Tài khoản của tôi', exact: true }).click()
+  const dialog = await dialogPromise
+  expect(dialog.type()).toBe('confirm')
+  expect(dialog.message()).toContain('thay đổi chưa lưu')
+  await dialog.dismiss(); await leaving
+  await expect(page).toHaveURL(new RegExp(`${summaryPath}$`))
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toHaveValue('Chỉnh bản đã khôi phục')
+})
+
+test('Bản nháp AI: lỗi kiểm tra nguồn che bản lưu, thử lại giữ nguyên phần đã sửa', async ({ page }) => {
+  const state = await fixtures(page)
+  page.on('dialog', dialog => dialog.accept())
+  await page.goto(summaryPath)
+  const panel = page.locator('.report-ai-panel')
+  await panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true }).click()
+  await panel.getByLabel('Tiêu đề bản nháp', { exact: true }).fill('Bản sửa chờ kiểm tra')
+  state.draftFailure = 503
+  await page.reload()
+  await expect(panel.getByRole('alert')).toContainText('Chưa kiểm tra được dữ liệu nguồn')
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toHaveCount(0)
+  await expect(panel.getByRole('button', { name: 'Sao chép bản nháp', exact: true })).toHaveCount(0)
+  state.draftFailure = 0
+  await panel.getByRole('button', { name: 'Kiểm tra lại bản nháp', exact: true }).click()
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toHaveValue('Bản sửa chờ kiểm tra')
+  await expect(panel.getByRole('button', { name: 'Sao chép bản nháp', exact: true })).toBeEnabled()
+})
+
+test('Bản nháp AI: không kiểm tra lại bản lưu cũ trong khi đang tạo bản nháp mới', async ({ page }) => {
+  const state = await fixtures(page)
+  await page.goto(summaryPath)
+  const panel = page.locator('.report-ai-panel')
+  await panel.getByRole('button', { name: 'Soạn bản nháp AI', exact: true }).click()
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toBeVisible()
+  state.draftFailure = 503
+  await page.reload()
+  const retry = panel.getByRole('button', { name: 'Kiểm tra lại bản nháp', exact: true })
+  await expect(retry).toBeEnabled()
+  state.draftFailure = 0; state.draftFingerprint = 'new-generation-source'
+  let release
+  state.draftGate = new Promise(resolve => { release = resolve })
+  await panel.getByRole('button', { name: 'Tạo lại bản nháp', exact: true }).click()
+  await expect(panel.getByRole('button', { name: 'Đang soạn…', exact: true })).toBeDisabled()
+  await expect(retry).toBeDisabled()
+  await expect.poll(() => state.draftPosts.length).toBe(3)
+  release(); state.draftGate = null
+  await expect(panel.getByLabel('Tiêu đề bản nháp', { exact: true })).toBeVisible()
+  await expect(retry).toHaveCount(0)
+  await expect(panel.getByRole('button', { name: 'Sao chép bản nháp', exact: true })).toBeEnabled()
+  expect(state.draftPosts).toHaveLength(3)
 })

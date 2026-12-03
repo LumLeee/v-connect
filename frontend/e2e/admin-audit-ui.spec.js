@@ -82,7 +82,7 @@ test('Nhật ký admin: bàn phím mở chi tiết, so sánh dữ liệu có ki�
   await expect(page.locator('.ad-audit-row').first()).toContainText(state.entries[0].reason.trim())
   await capture(page, info, 'admin-audit-list')
   const row = page.locator('.ad-audit-row').first()
-  await row.focus(); await row.press('Enter')
+  await row.locator(':scope > [data-action-row-target]').focus(); await row.locator(':scope > [data-action-row-target]').press('Enter')
   await expect(page.getByRole('heading', { name: 'Chi tiết thao tác', exact: true })).toBeVisible()
   await expect(page.locator('.audit-meta')).toContainText(actor)
   await expect(page.locator('.ad-audit-detail-reason')).toContainText(state.entries[0].reason.trim())

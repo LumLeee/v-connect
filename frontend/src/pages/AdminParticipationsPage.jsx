@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ClipboardList, RefreshCw, X } from 'lucide-react'
@@ -8,11 +9,11 @@ import ActionRow from '../components/ActionRow.jsx'
 import { ReportPagination } from '../components/ReportMetrics.jsx'
 import { metricLabels } from '../api/reportFormat.js'
 import { participationLabels } from '../api/participationFormat.js'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 import '../styles/admin-participations.css'
 
 const format = value => new Intl.NumberFormat('vi-VN').format(value)
-function DateValue({ value }) { return value && Number.isFinite(Date.parse(value)) ? <time dateTime={value}>{activityTime(value)}</time> : <span>Chưa có thời gian</span> }
+function DateValue({ value }) { return value && Number.isFinite(Date.parse(value)) ? <DateTime value={value} /> : <span>Chưa có thời gian</span> }
 function MetricFilter({ metric, loading, apply, reset }) {
   const [selected, setSelected] = useState(metric)
   return <form className="ad-participation-filters" aria-label="Bộ lọc đăng ký" onSubmit={event => { event.preventDefault(); if (!loading) apply(selected) }}><label>Loại số liệu<select aria-label="Loại số liệu" name="metric" value={selected} onChange={event => setSelected(event.target.value)} disabled={loading}>{Object.entries(metricLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label><div><button className="button primary" disabled={loading}>Áp dụng</button><button type="button" className="button secondary" disabled={loading} onClick={reset}>Xóa bộ lọc</button></div></form>

@@ -1,10 +1,11 @@
+import DateTime from '../components/DateTime.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Award, Trophy, UserRound } from 'lucide-react'
 import { useAuth } from '../auth/context.js'
 import useApi from '../hooks/useApi.js'
 import RequestState from '../components/RequestState.jsx'
-import { activityTime } from '../api/activityFormat.js'
+
 import '../styles/leaderboard.css'
 import '../styles/admin-leaderboard.css'
 
@@ -40,7 +41,7 @@ export default function LeaderboardPage() {
         {!data.results.length ? <p className="lb-empty">Chưa có tình nguyện viên có điểm đóng góp để xếp hạng. Điểm sẽ xuất hiện sau khi Nhà tổ chức chấm cho hoạt động đủ điều kiện.</p> : <ol className="lb-list">{data.results.map((entry, index) => <li key={index} className={`lb-row${entry.is_me ? ' lb-me' : ''}`}>
           <span className={`lb-rank${entry.rank <= 3 ? ' lb-podium' : ''}`} aria-label={`Hạng ${entry.rank}`}>#{entry.rank}</span><Avatar key={entry.avatar_url} url={entry.avatar_url} /><div className="lb-name"><strong>{entry.full_name}{entry.is_me && <span className="lb-you">Bạn</span>}</strong>{!organizer && !volunteer && !admin && <Level level={entry.level} />}</div><span className="lb-score"><strong>{entry.total_score}</strong><span>điểm</span></span>{(organizer || volunteer || admin) && <Level level={entry.level} />}
         </li>)}</ol>}
-        <p className="lb-updated">Cập nhật lúc {admin && (!data.updated_at || !Number.isFinite(Date.parse(data.updated_at))) ? 'chưa có thông tin' : <time dateTime={data.updated_at} title={new Date(data.updated_at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}>{activityTime(data.updated_at)}</time>}{!volunteer && '. Điểm/cấp bậc được tính lại khi tải trang hoặc bấm Làm mới.'}</p>
+        <p className="lb-updated">Cập nhật lúc {admin && (!data.updated_at || !Number.isFinite(Date.parse(data.updated_at))) ? 'chưa có thông tin' : <DateTime value={data.updated_at} />}{!volunteer && '. Điểm/cấp bậc được tính lại khi tải trang hoặc bấm Làm mới.'}</p>
       </section>{volunteer ? <details className="lb-levels lb-volunteer-rules"><summary>Cách tính điểm và cấp bậc</summary><LevelGuide levels={data.levels} /></details> : admin ? <details className="lb-levels lb-admin-rules"><summary>Quy tắc xếp hạng và cấp bậc</summary><p>Người bằng điểm có cùng thứ hạng. Danh sách hiển thị tối đa 20 tình nguyện viên.</p><LevelGuide levels={data.levels} /></details> : !organizer && <aside className="lb-levels" aria-labelledby="lb-levels-title"><h2 id="lb-levels-title">Các cấp bậc đóng góp</h2><LevelGuide levels={data.levels} /></aside>}</div>
     </>}
   </section>

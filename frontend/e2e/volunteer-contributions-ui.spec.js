@@ -72,7 +72,7 @@ test('Đóng góp: đếm trước phân trang, lọc URL và điểm 0 đã ch�
   await expect(page.locator('.mc-status')).toHaveText('Đã chấm điểm')
   await expect(page.locator('.mc-total > strong')).toHaveText('0điểm')
   await expect(page.getByLabel('Đóng góp trong kết quả tìm kiếm')).toBeVisible()
-  await page.locator('.mc-row').focus(); await page.keyboard.press('Enter')
+  await page.locator('.mc-row').locator(':scope > [data-action-row-target]').focus(); await page.keyboard.press('Enter')
   const details = page.getByRole('dialog', { name: 'Bếp cộng đồng 14', exact: true })
   await expect(details).toContainText('Điểm đóng góp: 0 điểm')
   await expect(details.getByRole('link', { name: 'Xem hoạt động', exact: true })).toHaveCount(0)

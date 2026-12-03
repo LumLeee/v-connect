@@ -1,6 +1,7 @@
 import ActionRow from '../components/ActionRow.jsx'
 import RecordDetails from '../components/RecordDetails.jsx'
 import ConfirmationDialog from '../components/ConfirmationDialog.jsx'
+import ScheduleConflictWarning from '../components/ScheduleConflictWarning.jsx'
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { RefreshCw, Search } from 'lucide-react'
@@ -9,8 +10,10 @@ import RequestState from '../components/RequestState.jsx'
 import AttendanceStatus from '../components/AttendanceStatus.jsx'
 import OrganizerActivityHeader from '../components/OrganizerActivityHeader.jsx'
 import { apiPost } from '../api/client.js'
+import { scheduleConflictFrom } from '../api/scheduleConflicts.js'
 import { participationLabels } from '../api/participationFormat.js'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
+import DateTime from '../components/DateTime.jsx'
 import '../styles/activities.css'
 
 const applicantStatuses = [['pending', 'Chờ duyệt'], ['approved', 'Đã duyệt'],
@@ -67,12 +70,19 @@ export default function ParticipationsPage({ managed = false, history = false })
   async function review() {
     setBusy(true); setFailure(''); setMessage('')
     try {
-      await apiPost(`/organizer/activities/${id}/applicants/${pending.id}/review/`, { status: pending.status })
+      await apiPost(`/organizer/activities/${id}/applicants/${pending.id}/review/`, {
+        status: pending.status, ...(pending.conflict ? { schedule_confirmation: pending.conflict.token } : {}),
+      })
       setMessage('Đã cập nhật kết quả xét duyệt.'); setPending(null)
       const next = new URLSearchParams(params)
       next.set('page', '1'); next.set('status', status); setParams(next)
       retry(); setHeaderVersion(value => value + 1)
-    } catch (problem) { setFailure(problem.message); retry(); setHeaderVersion(value => value + 1) }
+    } catch (problem) {
+      const conflict = scheduleConflictFrom(problem)
+      if (conflict) setPending(value => ({ ...value, conflict }))
+      else setFailure(problem.message)
+      retry(); setHeaderVersion(value => value + 1)
+    }
     finally { setBusy(false) }
   }
   return <section className={`page-width section interior activity-page${managed ? ' om-applicant-page' : ''}`}>
@@ -99,7 +109,8 @@ export default function ParticipationsPage({ managed = false, history = false })
     {message && <p role="status">{message}</p>}
     {failure && <p className="request-error" role="alert">{failure}</p>}
     {pending && <ConfirmationDialog title="Xác nhận xét duyệt" busy={busy} onClose={() => setPending(null)}><div className="activity-confirm" aria-label="Xác nhận xét duyệt">{failure && <p role="alert" className="request-error">{failure}</p>}<p>{pending.status === 'approved' ? 'Duyệt' : 'Từ chối'} đơn của {pending.name}? Kết quả này không thể sửa lại tại đây.</p>
-      <button className="button primary" disabled={busy} onClick={review}>Xác nhận xét duyệt</button>{' '}
+      <ScheduleConflictWarning conflict={pending.conflict} />
+      <button className="button primary" disabled={busy} onClick={review}>{pending.conflict ? 'Vẫn duyệt' : 'Xác nhận xét duyệt'}</button>{' '}
       <button className="button secondary" disabled={busy} onClick={() => setPending(null)}>Quay lại</button></div></ConfirmationDialog>}
     {data && <>
 
@@ -107,8 +118,8 @@ export default function ParticipationsPage({ managed = false, history = false })
       <div className={`activity-grid${managed ? ' om-people-list' : ''}`}>{data.results.map(entry => managed ? <ActionRow className="activity-card om-person-row om-applicant-row" key={entry.id}>
         <div><h2><Link data-row-primary to={`/ho-so?hoat-dong=${id}&ung-vien=${entry.id}`}>{entry.volunteer_name}</Link></h2>{entry.volunteer_email && <p>{entry.volunteer_email}</p>}</div>
         <div><span className={`om-applicant-status is-${entry.status}`}>{applicantStatuses.find(([value]) => value === entry.status)?.[1] || participationLabels[entry.status]}</span>
-          <p>Đăng ký lúc: {activityTime(entry.registered_at)}</p>
-          {entry.reviewed_at && ['approved', 'rejected'].includes(entry.status) && <p>Xét duyệt lúc: {activityTime(entry.reviewed_at)}</p>}
+          <p>Đăng ký lúc: <DateTime value={entry.registered_at} /></p>
+          {entry.reviewed_at && ['approved', 'rejected'].includes(entry.status) && <p>Xét duyệt lúc: <DateTime value={entry.reviewed_at} /></p>}
           {entry.status === 'approved' && entry.attendance && <p>Đã xác nhận có mặt</p>}
           {entry.status === 'pending' && entry.activity.approved_count >= entry.activity.capacity && <p>Đã đủ số người được duyệt.</p>}
           {entry.activity_changed && <p>Lịch hoặc địa điểm đã thay đổi từ lúc đăng ký.</p>}
@@ -123,8 +134,8 @@ export default function ParticipationsPage({ managed = false, history = false })
         <p>Trạng thái đơn: <strong>{participationLabels[entry.status]}</strong></p>
         <p>Hoạt động: {activityStatuses[entry.activity.status]}</p>
         <AttendanceStatus entry={entry} />
-        <p>{activityTime(entry.activity.starts_at)}</p><p>{entry.activity.address}</p>
-        {managed && <><RecordDetails title={entry.volunteer_name}><p>Email: {entry.volunteer_email}</p><p>Điện thoại: {entry.volunteer_phone || "Chưa cung cấp"}</p><p>Hoạt động: {entry.activity.title}</p><p>Thời gian: {activityTime(entry.activity.starts_at)}</p><p>Địa điểm: {entry.activity.address}</p><AttendanceStatus entry={entry} /></RecordDetails>
+        <p><DateTime value={entry.activity.starts_at} /></p><p>{entry.activity.address}</p>
+        {managed && <><RecordDetails title={entry.volunteer_name}><p>Email: {entry.volunteer_email}</p><p>Điện thoại: {entry.volunteer_phone || "Chưa cung cấp"}</p><p>Hoạt động: {entry.activity.title}</p><p>Thời gian: <DateTime value={entry.activity.starts_at} /></p><p>Địa điểm: {entry.activity.address}</p><AttendanceStatus entry={entry} /></RecordDetails>
           <p>Đã duyệt: {entry.activity.approved_count}/{entry.activity.capacity}</p></>}
         {entry.activity_changed && <p className="activity-empty">Lịch hoặc địa điểm đã thay đổi từ lúc đăng ký. Thông tin trên là mới nhất.</p>}
         {entry.cancellation_reason === 'activity_cancelled' && <p>Đơn bị hủy do hoạt động bị hủy.</p>}

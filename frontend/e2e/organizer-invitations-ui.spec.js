@@ -56,7 +56,7 @@ test('Lời mời nhà tổ chức: dòng ngang, tìm/lọc và thu hồi mục 
   }
   await page.setViewportSize(info.project.use.viewport)
   const first = page.locator('.managed-invitation-row').first()
-  await first.focus(); await page.keyboard.press('Enter')
+  await first.locator(':scope > [data-action-row-target]').focus(); await page.keyboard.press('Enter')
   const details = page.getByRole('dialog', { name: 'Lời mời gửi tới An 1', exact: true })
   await expect(details).toContainText(longMessage.trim())
   await details.getByRole('button', { name: 'Đóng', exact: true }).click()

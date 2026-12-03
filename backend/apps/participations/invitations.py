@@ -9,6 +9,7 @@ from apps.notifications.services import notify
 from apps.reports.models import AuditEvent
 from .models import Invitation, Participation
 from .services import require_open, require_space
+from .schedule_conflicts import acknowledge_schedule_conflicts
 
 
 def require_eligible_entry(activity, volunteer):
@@ -50,7 +51,7 @@ def send(activity_id, organizer, volunteer_id, message=''):
 
 
 @transaction.atomic
-def respond(invitation_id, volunteer, target):
+def respond(invitation_id, volunteer, target, schedule_confirmation=''):
     if target not in ['accepted', 'declined']:
         raise ValidationError('Phản hồi lời mời không hợp lệ.')
     reference = get_object_or_404(Invitation, pk=invitation_id, volunteer=volunteer)
@@ -61,11 +62,14 @@ def respond(invitation_id, volunteer, target):
     if invitation.status != 'pending':
         raise ValidationError('Lời mời đã được xử lý; không thể đổi phản hồi.')
     if target == 'accepted':
+        volunteer = User.objects.select_for_update().get(pk=volunteer.pk)
         require_open(activity)
         if not activity.published_at or not activity.organizer.is_active or not volunteer.is_active:
             raise ValidationError('Hoạt động hoặc tài khoản không còn khả dụng.')
         entry = require_eligible_entry(activity, volunteer)
         require_space(activity)
+        conflict_count = acknowledge_schedule_conflicts(
+            activity, volunteer, f'invitation:{invitation.pk}', schedule_confirmation)
         previous = entry.status if entry else None
         if entry is None:
             entry = Participation(activity=activity, volunteer=volunteer)
@@ -81,7 +85,9 @@ def respond(invitation_id, volunteer, target):
         entry.save()
         AuditEvent.objects.create(actor=volunteer, subject=volunteer, activity=activity, object_id=entry.pk,
             action='review_approved', before={'status': previous},
-            after={'status': 'approved', 'source': 'invitation', 'invitation_id': str(invitation.pk)})
+            after={'status': 'approved', 'source': 'invitation', 'invitation_id': str(invitation.pk), **(
+                {'schedule_conflict_acknowledged': True, 'schedule_conflict_count': conflict_count}
+                if conflict_count else {})})
         notify(volunteer, 'review_approved', 'Đăng ký đã được tự động duyệt',
             f'Bạn đã xác nhận lời mời tham gia “{activity.title}”. Đăng ký của bạn đã được duyệt.', activity,
             href='/tinh-nguyen-vien/dang-ky')

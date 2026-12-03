@@ -1,16 +1,17 @@
+import DateTime from '../components/DateTime.jsx'
 import { Link, useParams } from 'react-router-dom'
 import { BarChart3, CalendarDays, CheckCircle2, ClipboardList, RefreshCw } from 'lucide-react'
 import useApi from '../hooks/useApi.js'
 import useNow from '../hooks/useNow.js'
 import RequestState from '../components/RequestState.jsx'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 import { metricLabels } from '../api/reportFormat.js'
 import '../styles/activities.css'
 import '../styles/admin-activity-result.css'
 
 const number = value => value != null && Number.isFinite(Number(value)) ? new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(Number(value)) : 'Chưa có dữ liệu'
 const metricPath = (id, metric) => `/bao-cao/dang-ky?${new URLSearchParams({ metric, activity: id })}`
-function DateValue({ value }) { return value && Number.isFinite(Date.parse(value)) ? <time dateTime={value}>{activityTime(value)}</time> : 'Chưa có thông tin' }
+function DateValue({ value }) { return value && Number.isFinite(Date.parse(value)) ? <DateTime value={value} /> : 'Chưa có thông tin' }
 function MetricGroup({ id, title, metrics, keys }) { return <section className="ad-result-panel"><h2>{title}</h2><dl>{keys.map(key => <div key={key}><dt><Link to={metricPath(id, key)}>{metricLabels[key]}</Link></dt><dd>{number(metrics[key])}</dd></div>)}</dl></section> }
 
 export default function AdminActivityResultPage() {

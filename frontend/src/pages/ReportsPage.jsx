@@ -1,3 +1,4 @@
+import DateTime from '../components/DateTime.jsx'
 import ActionRow from '../components/ActionRow.jsx'
 import RecordDetails from '../components/RecordDetails.jsx'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -14,7 +15,7 @@ import AdminActivityResultPage from './AdminActivityResultPage.jsx'
 import AdminReportsPage from './AdminReportsPage.jsx'
 import AdminParticipationsPage from './AdminParticipationsPage.jsx'
 import { metricLabels } from '../api/reportFormat.js'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 import { participationLabels } from '../api/participationFormat.js'
 import '../styles/activities.css'
 
@@ -54,7 +55,7 @@ function LegacyReportsPage({ mode }) {
       <ReportMetrics metrics={data.metrics} />
     </>}
     {data && mode === 'result' && <>
-      <h2>{data.activity.title}</h2><p>{activityStatuses[data.activity.status]} · {activityTime(data.activity.starts_at)}</p>
+      <h2>{data.activity.title}</h2><p>{activityStatuses[data.activity.status]} · <DateTime value={data.activity.starts_at} /></p>
       {data.activity.status !== 'completed' && <p className="activity-empty">Đây là số liệu hiện tại. Hoạt động chưa hoàn thành hoặc đã bị hủy.</p>}
       <ReportMetrics metrics={data.metrics} activity={id} />
       {user.role !== 'volunteer' && <div className="activity-actions">{data.activity.status === 'completed' && <Link className="button primary" to={`/bao-cao/hoat-dong/${id}/tong-ket`}>Mẫu báo cáo tổng kết</Link>}</div>}

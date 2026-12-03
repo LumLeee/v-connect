@@ -1,8 +1,9 @@
+import DateTime from '../components/DateTime.jsx'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import { apiPost } from '../api/client.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import useApi from '../hooks/useApi.js'
 import ActionRow from '../components/ActionRow.jsx'
 import RecordDetails from '../components/RecordDetails.jsx'
@@ -76,14 +77,14 @@ export default function OrganizerInvitationsPage({ id }) {
       <div className="activity-grid managed-invitation-list">{list.data.results.map(item => <ActionRow key={item.id} className="activity-card managed-invitation-row" label={`Xem lời mời gửi tới ${item.volunteer_name}`}>
         <div className="managed-invitation-recipient"><h2>{item.volunteer_name}</h2><span className={`managed-invitation-status is-${item.status}`}>{statuses[item.status]}</span></div>
         <div className="managed-invitation-content">{item.message ? <p className="managed-invitation-message">{item.message}</p> : <p className="muted">Không có lời nhắn</p>}
-          <p>Gửi lúc: <time dateTime={item.created_at}>{activityTime(item.created_at)}</time></p>
-          {item.responded_at && <p>{item.status === 'withdrawn' ? 'Thu hồi lúc' : 'Phản hồi lúc'}: <time dateTime={item.responded_at}>{activityTime(item.responded_at)}</time></p>}
+          <p>Gửi lúc: <DateTime value={item.created_at} /></p>
+          {item.responded_at && <p>{item.status === 'withdrawn' ? 'Thu hồi lúc' : 'Phản hồi lúc'}: <DateTime value={item.responded_at} /></p>}
           {item.unavailable_reason && <p className="managed-invitation-note">{item.unavailable_reason}</p>}
           {item.activity_changed && <p className="managed-invitation-note">Lịch hoặc địa điểm đã thay đổi sau khi gửi lời mời.</p>}
         </div>
         <div className="managed-invitation-actions">{item.status === 'pending' && <button type="button" className="button secondary" data-row-keep-action disabled={busy} onClick={() => { setPending(item); setFailure(''); setMessage('') }}>Thu hồi lời mời</button>}</div>
-        <RecordDetails title={`Lời mời gửi tới ${item.volunteer_name}`}><p>Trạng thái: {statuses[item.status]}</p>{item.message && <p className="activity-description">Lời nhắn: {item.message}</p>}<p>Gửi lúc: {activityTime(item.created_at)}</p>
-          {item.responded_at && <p>{item.status === 'withdrawn' ? 'Thu hồi lúc' : 'Phản hồi lúc'}: {activityTime(item.responded_at)}</p>}{item.unavailable_reason && <p>{item.unavailable_reason}</p>}{item.activity_changed && <p>Lịch hoặc địa điểm đã thay đổi sau khi gửi lời mời.</p>}
+        <RecordDetails title={`Lời mời gửi tới ${item.volunteer_name}`}><p>Trạng thái: {statuses[item.status]}</p>{item.message && <p className="activity-description">Lời nhắn: {item.message}</p>}<p>Gửi lúc: <DateTime value={item.created_at} /></p>
+          {item.responded_at && <p>{item.status === 'withdrawn' ? 'Thu hồi lúc' : 'Phản hồi lúc'}: <DateTime value={item.responded_at} /></p>}{item.unavailable_reason && <p>{item.unavailable_reason}</p>}{item.activity_changed && <p>Lịch hoặc địa điểm đã thay đổi sau khi gửi lời mời.</p>}
         </RecordDetails>
       </ActionRow>)}</div>
       <ReportPagination data={list.data} page={page} busy={busy} onPage={value => updateQuery({ page: value })} />

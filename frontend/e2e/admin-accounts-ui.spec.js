@@ -80,7 +80,7 @@ test('Tài khoản admin: bàn phím mở chi tiết, admin được bảo vệ 
   state.entries[0].email = 'tai.khoan.tinh.nguyen.vien.dia.chi.dai@example.invalid'
   await page.goto(base)
   const row = page.locator('.ad-account-row').first()
-  await row.focus(); await row.press('Enter')
+  await row.locator(':scope > [data-action-row-target]').focus(); await row.locator(':scope > [data-action-row-target]').press('Enter')
   const details = page.getByRole('dialog', { name: state.entries[0].full_name, exact: true })
   await expect(details).toContainText(state.entries[0].email)
   await expect(details).toContainText('Ngày tham gia')

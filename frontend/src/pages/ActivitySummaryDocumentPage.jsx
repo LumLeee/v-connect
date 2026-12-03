@@ -3,7 +3,7 @@ import { useAuth } from '../auth/context.js'
 import useApi from '../hooks/useApi.js'
 import RequestState from '../components/RequestState.jsx'
 import ReportAiDraft from '../components/ReportAiDraft.jsx'
-import { activityTime } from '../api/activityFormat.js'
+import DateTime from '../components/DateTime.jsx'
 import { points } from '../api/documentFormat.js'
 import '../styles/documents.css'
 import '../styles/admin-summary.css'
@@ -14,10 +14,10 @@ const reportTime = new Intl.DateTimeFormat('vi-VN', {
 
 function SummaryTime({ value }) {
   if (!value || Number.isNaN(new Date(value).getTime())) return <span>Chưa có thông tin</span>
-  return <time dateTime={value}>
-    <span className="summary-screen-time">{activityTime(value)}</span>
+  return <span>
+    <DateTime className="summary-screen-time" value={value} />
     <span className="summary-print-time">{reportTime.format(new Date(value))}</span>
-  </time>
+  </span>
 }
 
 export default function ActivitySummaryDocumentPage() {

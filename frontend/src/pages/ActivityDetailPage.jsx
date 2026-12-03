@@ -1,10 +1,11 @@
+import DateTime from '../components/DateTime.jsx'
 import ConfirmationDialog from '../components/ConfirmationDialog.jsx'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import useApi from '../hooks/useApi.js'
 import RequestState from '../components/RequestState.jsx'
 import { apiPost } from '../api/client.js'
-import { activityStatuses, activityTime } from '../api/activityFormat.js'
+import { activityStatuses } from '../api/activityFormat.js'
 import ParticipationPanel from '../components/ParticipationPanel.jsx'
 import ActivityVisual from '../components/ActivityVisual.jsx'
 import { CalendarDays, MapPin, Users, UserRound } from 'lucide-react'
@@ -32,7 +33,7 @@ export function PublicActivityDetail({ activity, refresh, preview = false }) {
       <aside className="activity-side-column va-detail-side" aria-label="Thông tin và đăng ký tham gia">
         {!preview && <ParticipationPanel activity={activity} refresh={refresh} />}
         <section className="activity-logistics"><h2>Thông tin tham gia</h2>
-          <div className="activity-logistic-item"><CalendarDays size={20} aria-hidden="true" /><div><h3>Thời gian</h3><dl><dt>Bắt đầu</dt><dd><time dateTime={activity.starts_at}>{activityTime(activity.starts_at)}</time></dd><dt>Kết thúc</dt><dd><time dateTime={activity.ends_at}>{activityTime(activity.ends_at)}</time></dd></dl></div></div>
+          <div className="activity-logistic-item"><CalendarDays size={20} aria-hidden="true" /><div><h3>Thời gian</h3><dl><dt>Bắt đầu</dt><dd><DateTime value={activity.starts_at} /></dd><dt>Kết thúc</dt><dd><DateTime value={activity.ends_at} /></dd></dl></div></div>
           <div className="activity-logistic-item"><MapPin size={20} aria-hidden="true" /><div><h3>Địa điểm</h3><p>{activity.address}</p></div></div>
           <div className="activity-logistic-item"><Users size={20} aria-hidden="true" /><div><h3>Người tham gia</h3><dl className="va-detail-capacity">
             <div><dt>Đã duyệt</dt><dd>{activity.approved_count} người</dd></div>
@@ -79,8 +80,8 @@ function ActivityDetail({ activity, managed, refresh }) {
       </div>
       {activity.status === 'published' && completionBlocked && <p id="completion-hint" className="om-detail-hint">Chỉ có thể hoàn thành sau thời gian kết thúc.</p>}
       <dl className="om-detail-facts">
-        <div><dt><CalendarDays size={17} aria-hidden="true" />Bắt đầu</dt><dd>{activityTime(activity.starts_at)}</dd></div>
-        <div><dt><CalendarDays size={17} aria-hidden="true" />Kết thúc</dt><dd>{activityTime(activity.ends_at)}</dd></div>
+        <div><dt><CalendarDays size={17} aria-hidden="true" />Bắt đầu</dt><dd><DateTime value={activity.starts_at} /></dd></div>
+        <div><dt><CalendarDays size={17} aria-hidden="true" />Kết thúc</dt><dd><DateTime value={activity.ends_at} /></dd></div>
         <div><dt><MapPin size={17} aria-hidden="true" />Địa điểm</dt><dd>{activity.address}</dd></div>
         <div><dt><Users size={17} aria-hidden="true" />Người tham gia</dt><dd>Đã duyệt: {activity.approved_count} người<span>Cần tuyển: {activity.capacity} người</span></dd></div>
       </dl>

@@ -1,9 +1,10 @@
-﻿import { useCallback, useId, useRef, useState } from 'react'
+import DateTime from '../components/DateTime.jsx'
+import { useCallback, useId, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Camera, CheckCircle2, Keyboard, QrCode, RefreshCw } from 'lucide-react'
 import useApi from '../hooks/useApi.js'
 import useNow from '../hooks/useNow.js'
-import { activityTime } from '../api/activityFormat.js'
+
 import { apiPost } from '../api/client.js'
 import RequestState from '../components/RequestState.jsx'
 import CheckInCamera from '../components/CheckInCamera.jsx'
@@ -11,7 +12,6 @@ import ImagePasteInput from '../components/ImagePasteInput.jsx'
 import '../styles/checkin.css'
 import '../styles/volunteer-checkin.css'
 
-const exactTime = value => new Intl.DateTimeFormat('vi-VN', { dateStyle: 'full', timeStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(value))
 
 function CheckInSuccess({ entry, attendance }) {
   const now = useNow()
@@ -20,7 +20,7 @@ function CheckInSuccess({ entry, attendance }) {
     <div><h2>Đã xác nhận có mặt</h2>
       <p>Bạn đã check-in thành công.</p>
       <p className="vci-success-activity">{entry.activity.title}</p>
-      <dl><div><dt>Thời gian điểm danh</dt><dd><time dateTime={attendance.confirmed_at} title={exactTime(attendance.confirmed_at)} aria-label={exactTime(attendance.confirmed_at)}>{activityTime(attendance.confirmed_at, now)}</time></dd></div>
+      <dl><div><dt>Thời gian điểm danh</dt><dd><DateTime value={attendance.confirmed_at} now={now} /></dd></div>
         <div><dt>{attendance.method && attendance.method !== 'manual' ? 'Người check-in' : 'Người xác nhận'}</dt><dd>{attendance.confirmed_by_name || 'Nhà tổ chức'}</dd></div>
         {attendance.method && attendance.method !== 'manual' && <div><dt>Hình thức</dt><dd>{attendance.method === 'qr' ? 'Quét QR' : 'Nhập mã'}</dd></div>}
       </dl>
@@ -97,7 +97,7 @@ function CheckInForm({ entry, busy, setBusy, onConfirmed }) {
   else if (!entry.activity.time_checks_disabled && now < new Date(entry.activity.starts_at)) unavailable = 'Chưa đến thời gian điểm danh.'
   else if (!entry.activity.time_checks_disabled && now > new Date(entry.activity.ends_at)) unavailable = 'Đã hết thời gian điểm danh.'
   if (unavailable) return <div className="vci-unavailable" role="status"><h2>{unavailable}</h2>
-    {entry.status === 'approved' && entry.activity.status === 'published' && <p>Thời gian mở: <time dateTime={entry.activity.starts_at} title={exactTime(entry.activity.starts_at)}>{activityTime(entry.activity.starts_at, now)}</time> đến <time dateTime={entry.activity.ends_at} title={exactTime(entry.activity.ends_at)}>{activityTime(entry.activity.ends_at, now)}</time>.</p>}
+    {entry.status === 'approved' && entry.activity.status === 'published' && <p>Thời gian mở: <DateTime value={entry.activity.starts_at} now={now} /> đến <DateTime value={entry.activity.ends_at} now={now} />.</p>}
     <Link className="button secondary" to="/tinh-nguyen-vien/check-in">Về điểm danh của tôi</Link>
   </div>
   return <form className="checkin-form vci-form" onSubmit={submit} aria-busy={busy}>

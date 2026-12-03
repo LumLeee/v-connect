@@ -1,0 +1,57 @@
+{
+  "timestamp_utc": "2026-12-01T11:53:12.628266+00:00",
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+  "threads": 2,
+  "per_call_timeout_seconds": 10,
+  "request_soft_budget_seconds": 20,
+  "candidate_activities": 301,
+  "distinct_source_texts": 302,
+  "all_scores_and_order_identical": true,
+  "phases": [
+    {
+      "phase": "cold_vectors_and_model",
+      "elapsed_seconds": 9.200441,
+      "embedding_batches": [
+        256,
+        46
+      ],
+      "encoded_texts": 302,
+      "sql_queries": 36,
+      "process_peak_rss_mib": 802.938
+    },
+    {
+      "phase": "warm_same_process",
+      "elapsed_seconds": 0.587831,
+      "embedding_batches": [],
+      "encoded_texts": 0,
+      "sql_queries": 17,
+      "process_peak_rss_mib": 846.523
+    },
+    {
+      "phase": "warm_persistent_after_engine_reset",
+      "elapsed_seconds": 0.468417,
+      "embedding_batches": [],
+      "encoded_texts": 0,
+      "sql_queries": 17,
+      "process_peak_rss_mib": 846.523
+    }
+  ],
+  "scope": "One process, synthetic saved test objects, ranking and cache queries; source loading excluded.",
+  "limitations": [
+    "No production account or activity data is used.",
+    "No concurrent load, web latency percentile or semantic quality is measured.",
+    "Peak memory includes the full test process and does not reset between phases.",
+    "Timing values describe this machine and run only."
+  ],
+  "implementation_sha256": {
+    "backend/apps/recommendations/content.py": "c7575180aba4beae775ac6a0630f16a7c2a44b0c288a196ad63e53446827f98a",
+    "backend/apps/recommendations/embeddings.py": "ce23fae48cba906a2eb755c864248ee3f445b9fc9fe7e2b97cac65a4d6d42be1",
+    "backend/apps/recommendations/matching_cache.py": "eb93a0da7f6b745a8bf3d959e2ba8c1d7e7c41c718736643cfe03af5228cb197",
+    "backend/apps/recommendations/models.py": "6e3938cd9f05c141279ed3267c35e299b1b9998d193210874e1c4a0d91436209",
+    "backend/apps/recommendations/signals.py": "02175a72f5e6e06f07bf7381e3b096a4dbf451972b8a66923adf60406f58653e",
+    "backend/apps/reports/matching.py": "5cccc792a3ee01a66ca69717ee95648cb7001c01cd3386ff211c695099441664",
+    "backend/apps/reports/tests/test_matching_cache_benchmark.py": "90fefc2826297ae2d20fda9d2c2d00ba1db3377252384608967037da2ee394de"
+  },
+  "measurement_version": "matching-cache-2026-12-01-v1"
+}

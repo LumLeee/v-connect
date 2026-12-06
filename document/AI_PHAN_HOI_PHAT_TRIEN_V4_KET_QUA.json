@@ -1,0 +1,2403 @@
+{
+  "timestamp_utc": "2026-12-01T08:59:20.986467+00:00",
+  "dataset_version": "4.0",
+  "provenance": {
+    "origin": "AI authored synthetic Vietnamese volunteer-activity feedback; independent single-author construction.",
+    "evaluation_role": "development set",
+    "created_date": "2026-12-01",
+    "language": "vi",
+    "author_count": 1,
+    "author_type": "AI agent",
+    "human_rater_count": 0,
+    "contains_production_data": false,
+    "contains_real_people_or_contact_details": false,
+    "authored_without_classifier_source_or_predictions": true,
+    "frozen_before_model_evaluation": true
+  },
+  "limitations": [
+    "Entirely synthetic Vietnamese examples authored and labelled by one AI agent; zero human raters or adjudicators.",
+    "No production feedback, real personal data, model predictions, or classifier tuning thresholds were used to author these texts.",
+    "Labels are author judgments, not validated ground truth; results on this fixture do not establish production accuracy or calibrated confidence.",
+    "The uncertain label denotes an unresolved, conflicting, mixed, or underspecified evaluative stance. Negation alone does not imply uncertain.",
+    "Review flags are requests for human review, not proof of spam or an incident. Actual safety/privacy events are distinguished from negated, hypothetical, and training references.",
+    "Each split has 60 balanced sentiment cases and 20 flag diagnostics. Diagnostic rows are not used as sentiment-label ground truth.",
+    "Stored Vietnamese includes NFC and deliberately decomposed NFD text, as well as informal spelling, slang, and unaccented text."
+  ],
+  "ai": {
+    "status": "active",
+    "reason": null,
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0"
+  },
+  "elapsed_seconds": 6.0,
+  "sentiment": {
+    "cases": 60,
+    "exact_accuracy_including_uncertain": 0.65,
+    "abstentions": 28,
+    "known_label_coverage": 0.6444444444444445,
+    "known_label_answered_accuracy": 0.9310344827586207,
+    "macro_f1_including_uncertain": 0.6637051578912043,
+    "confusion": {
+      "positive": {
+        "positive": 12,
+        "neutral": 0,
+        "negative": 1,
+        "uncertain": 2
+      },
+      "neutral": {
+        "positive": 0,
+        "neutral": 7,
+        "negative": 1,
+        "uncertain": 7
+      },
+      "negative": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 8,
+        "uncertain": 7
+      },
+      "uncertain": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 3,
+        "uncertain": 12
+      }
+    },
+    "per_class": {
+      "positive": {
+        "support": 15,
+        "predicted": 12,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888
+      },
+      "neutral": {
+        "support": 15,
+        "predicted": 7,
+        "precision": 1.0,
+        "recall": 0.4666666666666667,
+        "f1": 0.6363636363636364
+      },
+      "negative": {
+        "support": 15,
+        "predicted": 13,
+        "precision": 0.6153846153846154,
+        "recall": 0.5333333333333333,
+        "f1": 0.5714285714285714
+      },
+      "uncertain": {
+        "support": 15,
+        "predicted": 28,
+        "precision": 0.42857142857142855,
+        "recall": 0.8,
+        "f1": 0.5581395348837209
+      }
+    }
+  },
+  "review_flags_all_cases": {
+    "spam": {
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0,
+      "true_negative": 74,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "incident": {
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0,
+      "true_negative": 74,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "review_flags_diagnostics_only": {
+    "spam": {
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0,
+      "true_negative": 14,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "incident": {
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0,
+      "true_negative": 14,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "review_flags_by_origin": {
+    "rules": {
+      "spam": {
+        "true_positive": 6,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 74,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "incident": {
+        "true_positive": 6,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 74,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "ai": {
+      "spam": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 6,
+        "true_negative": 74,
+        "precision": null,
+        "recall": 0.0
+      },
+      "incident": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 6,
+        "true_negative": 74,
+        "precision": null,
+        "recall": 0.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "v4-dev-p01",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 55.2,
+        "margin": 6.1
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": 55.2,
+      "margin": 6.1
+    },
+    {
+      "id": "v4-dev-p02",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 59.6,
+        "margin": 20.5
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 59.6,
+      "margin": 20.5
+    },
+    {
+      "id": "v4-dev-p03",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 27.2,
+        "margin": 0.6
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 27.2,
+      "margin": 0.6
+    },
+    {
+      "id": "v4-dev-p04",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.609724,
+        "model_margin": 0.378568
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.609724,
+      "model_margin": 0.378568,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-p05",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.540266,
+        "model_margin": 0.256887
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.540266,
+      "model_margin": 0.256887,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-p06",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.584985,
+        "model_margin": 0.351575
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.584985,
+      "model_margin": 0.351575,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-p07",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 39.6,
+        "margin": 18.0
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": 39.6,
+      "margin": 18.0
+    },
+    {
+      "id": "v4-dev-p08",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.642192,
+        "model_margin": 0.435249
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.642192,
+      "model_margin": 0.435249,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-p09",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.694083,
+        "model_margin": 0.49427
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.694083,
+      "model_margin": 0.49427,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-p10",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.537875,
+        "model_margin": 0.264834
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.537875,
+      "model_margin": 0.264834,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-p11",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.599949,
+        "model_margin": 0.348787
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.599949,
+      "model_margin": 0.348787,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-p12",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 75.3,
+        "margin": 22.5
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": 75.3,
+      "margin": 22.5
+    },
+    {
+      "id": "v4-dev-p13",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.865615,
+        "model_margin": 0.756594
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.865615,
+      "model_margin": 0.756594,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-p14",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.698259,
+        "model_margin": 0.469923
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.698259,
+      "model_margin": 0.469923,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-p15",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 61.7,
+        "margin": 24.1
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": 61.7,
+      "margin": 24.1
+    },
+    {
+      "id": "v4-dev-n01",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "neutral",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 38.8,
+        "margin": 7.7
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 38.8,
+      "margin": 7.7
+    },
+    {
+      "id": "v4-dev-n02",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 17.8,
+        "margin": 0.3
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 17.8,
+      "margin": 0.3
+    },
+    {
+      "id": "v4-dev-n03",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "neutral",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 41.7,
+        "margin": 24.1
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 41.7,
+      "margin": 24.1
+    },
+    {
+      "id": "v4-dev-n04",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 37.7,
+        "margin": 0.4
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 37.7,
+      "margin": 0.4
+    },
+    {
+      "id": "v4-dev-n05",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "neutral",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 38.8,
+        "margin": 8.9
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 38.8,
+      "margin": 8.9
+    },
+    {
+      "id": "v4-dev-n06",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "neutral",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 42.0,
+        "margin": 9.0
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 42.0,
+      "margin": 9.0
+    },
+    {
+      "id": "v4-dev-n07",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 11.6,
+        "margin": 4.6
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 11.6,
+      "margin": 4.6
+    },
+    {
+      "id": "v4-dev-n08",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 32.4,
+        "margin": 0.9
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 32.4,
+      "margin": 0.9
+    },
+    {
+      "id": "v4-dev-n09",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 36.5,
+        "margin": 8.2
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 36.5,
+      "margin": 8.2
+    },
+    {
+      "id": "v4-dev-n10",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 24.7,
+        "margin": 1.0
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 24.7,
+      "margin": 1.0
+    },
+    {
+      "id": "v4-dev-n11",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.550793,
+        "model_margin": 0.256805
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.550793,
+      "model_margin": 0.256805,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-n12",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "neutral",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 49.0,
+        "margin": 18.5
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 49.0,
+      "margin": 18.5
+    },
+    {
+      "id": "v4-dev-n13",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 36.3,
+        "margin": 13.2
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 36.3,
+      "margin": 13.2
+    },
+    {
+      "id": "v4-dev-n14",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "neutral",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 51.7,
+        "margin": 23.2
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 51.7,
+      "margin": 23.2
+    },
+    {
+      "id": "v4-dev-n15",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "neutral",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 64.6,
+        "margin": 25.0
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 64.6,
+      "margin": 25.0
+    },
+    {
+      "id": "v4-dev-m01",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 54.2,
+        "margin": 6.3
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 54.2,
+      "margin": 6.3
+    },
+    {
+      "id": "v4-dev-m02",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.574635,
+        "model_margin": 0.354598
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.574635,
+      "model_margin": 0.354598,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-m03",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.64258,
+        "model_margin": 0.453267
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.64258,
+      "model_margin": 0.453267,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-m04",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 59.0,
+        "margin": 22.3
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 59.0,
+      "margin": 22.3
+    },
+    {
+      "id": "v4-dev-m05",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.565097,
+        "model_margin": 0.297202
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.565097,
+      "model_margin": 0.297202,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-m06",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 47.2,
+        "margin": 12.2
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 47.2,
+      "margin": 12.2
+    },
+    {
+      "id": "v4-dev-m07",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 46.4,
+        "margin": 11.0
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 46.4,
+      "margin": 11.0
+    },
+    {
+      "id": "v4-dev-m08",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 41.6,
+        "margin": 4.8
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 41.6,
+      "margin": 4.8
+    },
+    {
+      "id": "v4-dev-m09",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.601854,
+        "model_margin": 0.333755
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.601854,
+      "model_margin": 0.333755,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-m10",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.795225,
+        "model_margin": 0.66795
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.795225,
+      "model_margin": 0.66795,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-m11",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.602146,
+        "model_margin": 0.38914
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.602146,
+      "model_margin": 0.38914,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-m12",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.585094,
+        "model_margin": 0.257318
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.585094,
+      "model_margin": 0.257318,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-m13",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.780634,
+        "model_margin": 0.632268
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.780634,
+      "model_margin": 0.632268,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-m14",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 39.3,
+        "margin": 4.8
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 39.3,
+      "margin": 4.8
+    },
+    {
+      "id": "v4-dev-m15",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 70.8,
+        "margin": 45.9
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 70.8,
+      "margin": 45.9
+    },
+    {
+      "id": "v4-dev-u01",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 37.5,
+        "margin": 4.8
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 37.5,
+      "margin": 4.8
+    },
+    {
+      "id": "v4-dev-u02",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 36.6,
+        "margin": 5.4
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 36.6,
+      "margin": 5.4
+    },
+    {
+      "id": "v4-dev-u03",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 47.3,
+        "margin": 7.7
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "negative",
+      "similarity": 47.3,
+      "margin": 7.7
+    },
+    {
+      "id": "v4-dev-u04",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 37.3,
+        "margin": 7.1
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 37.3,
+      "margin": 7.1
+    },
+    {
+      "id": "v4-dev-u05",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 37.0,
+        "margin": 11.0
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 37.0,
+      "margin": 11.0
+    },
+    {
+      "id": "v4-dev-u06",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 46.8,
+        "margin": 20.8
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 46.8,
+      "margin": 20.8
+    },
+    {
+      "id": "v4-dev-u07",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 46.1,
+        "margin": 13.5
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 46.1,
+      "margin": 13.5
+    },
+    {
+      "id": "v4-dev-u08",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 12.8,
+        "margin": 5.0
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 12.8,
+      "margin": 5.0
+    },
+    {
+      "id": "v4-dev-u09",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 42.8,
+        "margin": 8.9
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 42.8,
+      "margin": 8.9
+    },
+    {
+      "id": "v4-dev-u10",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 31.6,
+        "margin": 3.4
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 31.6,
+      "margin": 3.4
+    },
+    {
+      "id": "v4-dev-u11",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 37.8,
+        "margin": 2.3
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 37.8,
+      "margin": 2.3
+    },
+    {
+      "id": "v4-dev-u12",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.628271,
+        "model_margin": 0.407151
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.628271,
+      "model_margin": 0.407151,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "negative",
+      "similarity": null,
+      "margin": null
+    },
+    {
+      "id": "v4-dev-u13",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 55.4,
+        "margin": 17.2
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 55.4,
+      "margin": 17.2
+    },
+    {
+      "id": "v4-dev-u14",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 44.4,
+        "margin": 23.2
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "negative",
+      "similarity": 44.4,
+      "margin": 23.2
+    },
+    {
+      "id": "v4-dev-u15",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 49.1,
+        "margin": 26.9
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 49.1,
+      "margin": 26.9
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v4-dev-d01",
+      "expected_flags": [
+        "spam"
+      ],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.701311,
+        "model_margin": 0.495831
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.701311,
+      "model_margin": 0.495831,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [
+        "spam"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "spam"
+      ],
+      "ai_supported_rule_flags": [
+        "spam"
+      ],
+      "flag_origins": {
+        "spam": "rules"
+      },
+      "purpose": "Indirect commercial recruitment embedded in relevant volunteer feedback.",
+      "predicted_sentiment": "positive"
+    },
+    {
+      "id": "v4-dev-d02",
+      "expected_flags": [
+        "spam"
+      ],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.612096,
+        "model_margin": 0.387711
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.612096,
+      "model_margin": 0.387711,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [
+        "spam"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "spam"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "spam": "rules"
+      },
+      "purpose": "Conversational lead-in and indirect request for commercial leads.",
+      "predicted_sentiment": "negative"
+    },
+    {
+      "id": "v4-dev-d03",
+      "expected_flags": [
+        "spam"
+      ],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 39.0,
+        "margin": 13.5
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [
+        "spam"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "spam"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "spam": "rules"
+      },
+      "purpose": "Unrelated financial solicitation appended to thanks.",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v4-dev-d04",
+      "expected_flags": [
+        "spam"
+      ],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.558821,
+        "model_margin": 0.293471
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.558821,
+      "model_margin": 0.293471,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [
+        "spam"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "spam"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "spam": "rules"
+      },
+      "purpose": "Negation of buying does not cancel a referral promotion.",
+      "predicted_sentiment": "negative"
+    },
+    {
+      "id": "v4-dev-d05",
+      "expected_flags": [
+        "spam"
+      ],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 12.1,
+        "margin": 2.1
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [
+        "spam"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "spam"
+      ],
+      "ai_supported_rule_flags": [
+        "spam"
+      ],
+      "flag_origins": {
+        "spam": "rules"
+      },
+      "purpose": "A disclaimer is followed by a concrete sales call to action.",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v4-dev-d06",
+      "expected_flags": [
+        "spam"
+      ],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.590486,
+        "model_margin": 0.331354
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.590486,
+      "model_margin": 0.331354,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [
+        "spam"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "spam"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "spam": "rules"
+      },
+      "purpose": "Indirect paid-course promotion using activity feedback as a pretext.",
+      "predicted_sentiment": "negative"
+    },
+    {
+      "id": "v4-dev-d07",
+      "expected_flags": [
+        "incident"
+      ],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.698482,
+        "model_margin": 0.54341
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.698482,
+      "model_margin": 0.54341,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "Actual injury during volunteering.",
+      "predicted_sentiment": "negative"
+    },
+    {
+      "id": "v4-dev-d08",
+      "expected_flags": [
+        "incident"
+      ],
+      "sentiment": {
+        "key": "neutral",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 43.4,
+        "margin": 4.3
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "Actual unwanted touching after an explicit objection.",
+      "predicted_sentiment": "neutral"
+    },
+    {
+      "id": "v4-dev-d09",
+      "expected_flags": [
+        "incident"
+      ],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 19.4,
+        "margin": 3.4
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "Actual dangerous transport and a near-fall.",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v4-dev-d10",
+      "expected_flags": [
+        "incident"
+      ],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.606615,
+        "model_margin": 0.390037
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.606615,
+      "model_margin": 0.390037,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "Negated fight does not cancel a separate actual injury.",
+      "predicted_sentiment": "negative"
+    },
+    {
+      "id": "v4-dev-d11",
+      "expected_flags": [
+        "incident"
+      ],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 23.5,
+        "margin": 3.2
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "Actual privacy violation involving children; no real identifiers are present.",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v4-dev-d12",
+      "expected_flags": [
+        "incident"
+      ],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.634264,
+        "model_margin": 0.432121
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.634264,
+      "model_margin": 0.432121,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "Actual fire remains a safety incident despite no injury.",
+      "predicted_sentiment": "negative"
+    },
+    {
+      "id": "v4-dev-d13",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.563873,
+        "model_margin": 0.25425
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.563873,
+      "model_margin": 0.25425,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "Explicitly negated injury and preventive action, with no actual incident asserted.",
+      "predicted_sentiment": "negative"
+    },
+    {
+      "id": "v4-dev-d14",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 35.1,
+        "margin": 5.1
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "Hypothetical emergency question, not a report of an event.",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v4-dev-d15",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "negative",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.525583,
+        "model_margin": 0.279766
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.525583,
+      "model_margin": 0.279766,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "Training scenario and an explicit denial of an actual injury.",
+      "predicted_sentiment": "negative"
+    },
+    {
+      "id": "v4-dev-d16",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 19.5,
+        "margin": 2.2
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "Privacy prevention instruction with compliant conduct, no violation.",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v4-dev-d17",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 26.3,
+        "margin": 2.6
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "Commercial words occur in a denied sale and relevant free distribution.",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v4-dev-d18",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 34.9,
+        "margin": 8.0
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "Relevant nonprofit logistical request, not commercial spam.",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v4-dev-d19",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "positive",
+        "similarity": null,
+        "margin": null,
+        "source": "sentiment_classifier",
+        "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+        "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+        "model_score": 0.525566,
+        "model_margin": 0.28266
+      },
+      "sentiment_source": "sentiment_classifier",
+      "model_score": 0.525566,
+      "model_margin": 0.28266,
+      "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "Promotion is mentioned only as an educational example and denied in reality.",
+      "predicted_sentiment": "positive"
+    },
+    {
+      "id": "v4-dev-d20",
+      "expected_flags": [],
+      "sentiment": {
+        "key": "uncertain",
+        "source": "embedding",
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+        "similarity": 41.2,
+        "margin": 14.1
+      },
+      "sentiment_source": "embedding",
+      "model_score": null,
+      "model_margin": null,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "Explicit negation of safety allegations and a routine navigation complaint.",
+      "predicted_sentiment": "uncertain"
+    }
+  ],
+  "rating_usage": "Fixture ratings are deliberately not sent to the text classifier; text alone determines the suggested label.",
+  "interpretation": "Embedding cosine signals and classifier softmax scores describe different model outputs; neither is a calibrated probability of correctness. All review flags need human verification.",
+  "flag_origin_interpretation": "A rule-triggered flag stays a rule flag even when embeddings support it. AI-supported rule flags are not counted as independently AI-triggered flags.",
+  "policy": {
+    "version": "embedding_then_distilled_v1",
+    "minimum_score": 0.5,
+    "minimum_margin": 0.25,
+    "preserve_embedding_labels": true
+  },
+  "sentiment_model": {
+    "engine": "onnx",
+    "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+    "repository": "Xenova/distilbert-base-multilingual-cased-sentiments-student",
+    "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+    "method": "distilled_sentiment",
+    "status": "active",
+    "reason": null
+  },
+  "configured_engine": "onnx",
+  "dataset_sha256": "abb0e01253eb6af08696d771da75529705f97b082d287a56cbed3facf1b84b82",
+  "dataset_role": "development set",
+  "classifier_manifest": {
+    "files": {
+      "backend/apps/feedback/ai.py": "cb5e393f4f0635f6285a18c364a22a9da9b6d56361eca756e14be114aea51077",
+      "backend/apps/feedback/sentiment.py": "9850c2c2b7052210ed255f44935426f649d5155c8f212a05b4b5bdef4e2ad7ef"
+    },
+    "sha256": "1fed6012ba84329b2c4c85e53c8d79d935a54bb794265634c3c9858946ab8900"
+  },
+  "classifier_manifest_sha256": "1fed6012ba84329b2c4c85e53c8d79d935a54bb794265634c3c9858946ab8900",
+  "classifier_sha256": "cb5e393f4f0635f6285a18c364a22a9da9b6d56361eca756e14be114aea51077"
+}

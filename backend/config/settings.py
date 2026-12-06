@@ -4,6 +4,8 @@ from pathlib import Path
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
+from config.test_database import validate_test_database_name
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
@@ -20,6 +22,33 @@ def env_list(name, default=""):
 
 
 SECRET_KEY = required_env("DJANGO_SECRET_KEY")
+ACTIVITY_TIME_CHECKS_ENABLED = os.environ.get("ACTIVITY_TIME_CHECKS_ENABLED", "true").lower() == "true"
+MATCHING_AI_ENABLED = os.environ.get("MATCHING_AI_ENABLED", "true").lower() == "true"
+MATCHING_AI_MODEL = os.environ.get("MATCHING_AI_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+MATCHING_AI_MODEL_DIR = Path(os.environ.get("MATCHING_AI_MODEL_DIR", str(BASE_DIR / ".models" / "matching")))
+if not MATCHING_AI_MODEL_DIR.is_absolute():
+    MATCHING_AI_MODEL_DIR = BASE_DIR / MATCHING_AI_MODEL_DIR
+MATCHING_AI_TIMEOUT = float(os.environ.get("MATCHING_AI_TIMEOUT", "10"))
+MATCHING_AI_REQUEST_TIMEOUT = float(os.environ.get("MATCHING_AI_REQUEST_TIMEOUT", "20"))
+MATCHING_AI_THREADS = int(os.environ.get("MATCHING_AI_THREADS", "2"))
+MATCHING_AI_CACHE_SIZE = int(os.environ.get("MATCHING_AI_CACHE_SIZE", "2048"))
+MATCHING_AI_MAX_TEXTS = int(os.environ.get("MATCHING_AI_MAX_TEXTS", "256"))
+MATCHING_AI_MAX_TEXT_CHARS = int(os.environ.get("MATCHING_AI_MAX_TEXT_CHARS", "2000"))
+MATCHING_AI_MIN_SIMILARITY = float(os.environ.get("MATCHING_AI_MIN_SIMILARITY", "0.35"))
+FEEDBACK_AI_ENABLED = os.environ.get("FEEDBACK_AI_ENABLED", "true").lower() == "true"
+FEEDBACK_AI_MAX_ITEMS = int(os.environ.get("FEEDBACK_AI_MAX_ITEMS", "40"))
+FEEDBACK_SENTIMENT_ENGINE = os.environ.get("FEEDBACK_SENTIMENT_ENGINE", "onnx").lower()
+FEEDBACK_SENTIMENT_MODEL_DIR = Path(os.environ.get("FEEDBACK_SENTIMENT_MODEL_DIR", str(BASE_DIR / ".models" / "sentiment")))
+if not FEEDBACK_SENTIMENT_MODEL_DIR.is_absolute():
+    FEEDBACK_SENTIMENT_MODEL_DIR = BASE_DIR / FEEDBACK_SENTIMENT_MODEL_DIR
+FEEDBACK_SENTIMENT_THREADS = int(os.environ.get("FEEDBACK_SENTIMENT_THREADS", "2"))
+FEEDBACK_SENTIMENT_CACHE_SIZE = int(os.environ.get("FEEDBACK_SENTIMENT_CACHE_SIZE", "512"))
+FEEDBACK_SENTIMENT_MAX_TEXTS = int(os.environ.get("FEEDBACK_SENTIMENT_MAX_TEXTS", "80"))
+FEEDBACK_SENTIMENT_MAX_TEXT_CHARS = int(os.environ.get("FEEDBACK_SENTIMENT_MAX_TEXT_CHARS", "2000"))
+FEEDBACK_SENTIMENT_MAX_TOKENS = int(os.environ.get("FEEDBACK_SENTIMENT_MAX_TOKENS", "256"))
+FEEDBACK_SENTIMENT_TIMEOUT = float(os.environ.get("FEEDBACK_SENTIMENT_TIMEOUT", "10"))
+REPORT_AI_ENABLED = os.environ.get("REPORT_AI_ENABLED", "true").lower() == "true"
+REPORT_AI_MAX_FEEDBACK = int(os.environ.get("REPORT_AI_MAX_FEEDBACK", "40"))
 DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
@@ -53,7 +82,7 @@ TEMPLATES = [{
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 DATABASES = {"default": {
-    "ENGINE": "django.db.backends.mysql",
+    "ENGINE": "config.db",
     "NAME": os.environ.get("DB_NAME", "v_connect"),
     "USER": os.environ.get("DB_USER", "v_connect"),
     "PASSWORD": required_env("DB_PASSWORD"),
@@ -71,8 +100,8 @@ DATABASES = {"default": {
         "CHARSET": "utf8mb4", "COLLATION": "utf8mb4_unicode_ci",
     },
 }}
-if DATABASES["default"]["TEST"]["NAME"] == DATABASES["default"]["NAME"]:
-    raise ImproperlyConfigured("DB_TEST_NAME must differ from DB_NAME.")
+validate_test_database_name(DATABASES["default"]["TEST"]["NAME"], DATABASES["default"]["NAME"])
+TEST_RUNNER = 'config.test_runner.SafeDiscoverRunner'
 AUTH_USER_MODEL = "accounts.User"
 AUTHENTICATION_BACKENDS = ["apps.accounts.backends.IdentityBackend"]
 AUTH_PASSWORD_VALIDATORS = [
@@ -104,7 +133,7 @@ REST_FRAMEWORK = {
         "rest_framework.throttling.AnonRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
     ],
-    "DEFAULT_THROTTLE_RATES": {"anon": "120/minute", "user": "600/minute", "auth": "30/minute", "password_reset": "5/minute"},
+    "DEFAULT_THROTTLE_RATES": {"anon": "120/minute", "user": "600/minute", "auth": "30/minute", "password_reset": "5/minute", "ai_analysis": "12/minute"},
 }
 LOGGING = {
     "version": 1, "disable_existing_loggers": False,
@@ -130,6 +159,7 @@ EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.conso
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 10
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "webmaster@localhost")

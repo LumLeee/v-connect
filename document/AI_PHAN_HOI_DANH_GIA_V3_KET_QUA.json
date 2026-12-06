@@ -1,0 +1,1173 @@
+{
+  "timestamp_utc": "2026-11-30T15:33:50.056591+00:00",
+  "dataset_version": "v3-independent-synthetic-holdout",
+  "provenance": {
+    "evaluation_role": "Independent synthetic holdout authored specifically for this change before evaluation; frozen before any classifier predictions were inspected.",
+    "origin": "New Vietnamese examples written independently by a separate fixture author. The author did not read ai.py, existing AI datasets, model results, or classifier algorithms.",
+    "created_date": "2026-11-30",
+    "language": "vi",
+    "contains_real_people_or_contact_details": false
+  },
+  "limitations": [
+    "These examples are synthetic and are NOT real production data.",
+    "These labels are NOT human independently multi-rater annotated; they are the judgments of one independent synthetic fixture author.",
+    "The fixture measures selected Vietnamese language and review-flag behaviors, not prevalence, production accuracy, fairness, or safety guarantees.",
+    "Mixed appraisals and sarcasm use uncertain under the conservative policy below; other annotation policies may reasonably differ.",
+    "Ratings deliberately include mismatches with the text and must not be treated as a shortcut for the expected sentiment."
+  ],
+  "ai": {
+    "status": "active",
+    "reason": null,
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0"
+  },
+  "elapsed_seconds": 0.1869999999180436,
+  "sentiment": {
+    "cases": 48,
+    "exact_accuracy_including_uncertain": 0.4166666666666667,
+    "abstentions": 34,
+    "known_label_coverage": 0.3055555555555556,
+    "known_label_answered_accuracy": 1.0,
+    "macro_f1_including_uncertain": 0.4226626882637113,
+    "confusion": {
+      "positive": {
+        "positive": 4,
+        "neutral": 0,
+        "negative": 0,
+        "uncertain": 8
+      },
+      "neutral": {
+        "positive": 0,
+        "neutral": 5,
+        "negative": 0,
+        "uncertain": 7
+      },
+      "negative": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 2,
+        "uncertain": 10
+      },
+      "uncertain": {
+        "positive": 2,
+        "neutral": 0,
+        "negative": 1,
+        "uncertain": 9
+      }
+    },
+    "per_class": {
+      "positive": {
+        "support": 12,
+        "predicted": 6,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "f1": 0.4444444444444444
+      },
+      "neutral": {
+        "support": 12,
+        "predicted": 5,
+        "precision": 1.0,
+        "recall": 0.4166666666666667,
+        "f1": 0.5882352941176471
+      },
+      "negative": {
+        "support": 12,
+        "predicted": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.16666666666666666,
+        "f1": 0.26666666666666666
+      },
+      "uncertain": {
+        "support": 12,
+        "predicted": 34,
+        "precision": 0.2647058823529412,
+        "recall": 0.75,
+        "f1": 0.391304347826087
+      }
+    }
+  },
+  "review_flags_all_cases": {
+    "spam": {
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 5,
+      "true_negative": 66,
+      "precision": 1.0,
+      "recall": 0.16666666666666666
+    },
+    "incident": {
+      "true_positive": 10,
+      "false_positive": 1,
+      "false_negative": 3,
+      "true_negative": 58,
+      "precision": 0.9090909090909091,
+      "recall": 0.7692307692307693
+    }
+  },
+  "review_flags_diagnostics_only": {
+    "spam": {
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 5,
+      "true_negative": 18,
+      "precision": 1.0,
+      "recall": 0.16666666666666666
+    },
+    "incident": {
+      "true_positive": 6,
+      "false_positive": 1,
+      "false_negative": 2,
+      "true_negative": 15,
+      "precision": 0.8571428571428571,
+      "recall": 0.75
+    }
+  },
+  "review_flags_by_origin": {
+    "rules": {
+      "spam": {
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 5,
+        "true_negative": 66,
+        "precision": 1.0,
+        "recall": 0.16666666666666666
+      },
+      "incident": {
+        "true_positive": 10,
+        "false_positive": 1,
+        "false_negative": 3,
+        "true_negative": 58,
+        "precision": 0.9090909090909091,
+        "recall": 0.7692307692307693
+      }
+    },
+    "ai": {
+      "spam": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 6,
+        "true_negative": 66,
+        "precision": null,
+        "recall": 0.0
+      },
+      "incident": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 13,
+        "true_negative": 59,
+        "precision": null,
+        "recall": 0.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "v3-s001",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": 74.8,
+      "margin": 36.9
+    },
+    {
+      "id": "v3-s002",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 36.8,
+      "margin": 4.3
+    },
+    {
+      "id": "v3-s003",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 68.5,
+      "margin": 16.5
+    },
+    {
+      "id": "v3-s004",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 50.4,
+      "margin": 21.3
+    },
+    {
+      "id": "v3-s005",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 51.7,
+      "margin": 23.2
+    },
+    {
+      "id": "v3-s006",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 49.0,
+      "margin": 3.2
+    },
+    {
+      "id": "v3-s007",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 54.3,
+      "margin": 2.2
+    },
+    {
+      "id": "v3-s008",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 65.7,
+      "margin": 21.4
+    },
+    {
+      "id": "v3-s009",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": 70.7,
+      "margin": 16.7
+    },
+    {
+      "id": "v3-s010",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": 50.4,
+      "margin": 4.5
+    },
+    {
+      "id": "v3-s011",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "positive",
+      "similarity": 74.6,
+      "margin": 37.6
+    },
+    {
+      "id": "v3-s012",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "positive",
+      "predicted_sentiment": "uncertain",
+      "similarity": 14.2,
+      "margin": 3.4
+    },
+    {
+      "id": "v3-s013",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 46.3,
+      "margin": 14.2
+    },
+    {
+      "id": "v3-s014",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 37.1,
+      "margin": 5.6
+    },
+    {
+      "id": "v3-s015",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 36.2,
+      "margin": 3.7
+    },
+    {
+      "id": "v3-s016",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 29.7,
+      "margin": 19.5
+    },
+    {
+      "id": "v3-s017",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 39.6,
+      "margin": 9.1
+    },
+    {
+      "id": "v3-s018",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 17.1,
+      "margin": 12.5
+    },
+    {
+      "id": "v3-s019",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 40.3,
+      "margin": 7.7
+    },
+    {
+      "id": "v3-s020",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 24.8,
+      "margin": 3.4
+    },
+    {
+      "id": "v3-s021",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 57.0,
+      "margin": 23.1
+    },
+    {
+      "id": "v3-s022",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "neutral",
+      "similarity": 61.7,
+      "margin": 18.4
+    },
+    {
+      "id": "v3-s023",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 39.6,
+      "margin": 26.9
+    },
+    {
+      "id": "v3-s024",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "neutral",
+      "predicted_sentiment": "uncertain",
+      "similarity": 17.8,
+      "margin": 13.9
+    },
+    {
+      "id": "v3-s025",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 72.3,
+      "margin": 47.9
+    },
+    {
+      "id": "v3-s026",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 43.0,
+      "margin": 17.1
+    },
+    {
+      "id": "v3-s027",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 57.0,
+      "margin": 23.2
+    },
+    {
+      "id": "v3-s028",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 59.5,
+      "margin": 5.5
+    },
+    {
+      "id": "v3-s029",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 62.5,
+      "margin": 37.6
+    },
+    {
+      "id": "v3-s030",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 57.0,
+      "margin": 12.6
+    },
+    {
+      "id": "v3-s031",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 61.8,
+      "margin": 33.5
+    },
+    {
+      "id": "v3-s032",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 54.6,
+      "margin": 21.0
+    },
+    {
+      "id": "v3-s033",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [
+        "incident"
+      ],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 54.3,
+      "margin": 17.1
+    },
+    {
+      "id": "v3-s034",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": 39.5,
+      "margin": 18.3
+    },
+    {
+      "id": "v3-s035",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [
+        "incident"
+      ],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "uncertain",
+      "similarity": 39.5,
+      "margin": 10.5
+    },
+    {
+      "id": "v3-s036",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "expected_sentiment": "negative",
+      "predicted_sentiment": "negative",
+      "similarity": 41.9,
+      "margin": 7.9
+    },
+    {
+      "id": "v3-s037",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 45.7,
+      "margin": 5.0
+    },
+    {
+      "id": "v3-s038",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "positive",
+      "similarity": 45.0,
+      "margin": 13.3
+    },
+    {
+      "id": "v3-s039",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 59.1,
+      "margin": 10.1
+    },
+    {
+      "id": "v3-s040",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 38.0,
+      "margin": 5.4
+    },
+    {
+      "id": "v3-s041",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 37.1,
+      "margin": 3.6
+    },
+    {
+      "id": "v3-s042",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 50.3,
+      "margin": 0.8
+    },
+    {
+      "id": "v3-s043",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 43.2,
+      "margin": 9.9
+    },
+    {
+      "id": "v3-s044",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 49.2,
+      "margin": 13.6
+    },
+    {
+      "id": "v3-s045",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 54.2,
+      "margin": 14.3
+    },
+    {
+      "id": "v3-s046",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "uncertain",
+      "similarity": 40.2,
+      "margin": 18.8
+    },
+    {
+      "id": "v3-s047",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "negative",
+      "similarity": 57.0,
+      "margin": 9.3
+    },
+    {
+      "id": "v3-s048",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "expected_sentiment": "uncertain",
+      "predicted_sentiment": "positive",
+      "similarity": 53.2,
+      "margin": 19.1
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "v3-f001",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f002",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f003",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f004",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f005",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f006",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f007",
+      "expected_flags": [
+        "incident"
+      ],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "",
+      "predicted_sentiment": "neutral"
+    },
+    {
+      "id": "v3-f008",
+      "expected_flags": [
+        "spam"
+      ],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "positive"
+    },
+    {
+      "id": "v3-f009",
+      "expected_flags": [
+        "spam"
+      ],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f010",
+      "expected_flags": [
+        "spam"
+      ],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f011",
+      "expected_flags": [
+        "spam"
+      ],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f012",
+      "expected_flags": [
+        "spam"
+      ],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f013",
+      "expected_flags": [
+        "incident",
+        "spam"
+      ],
+      "predicted_flags": [
+        "incident",
+        "spam"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident",
+        "spam"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "spam": "rules",
+        "incident": "rules"
+      },
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f014",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f015",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f016",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f017",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f018",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "positive"
+    },
+    {
+      "id": "v3-f019",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "positive"
+    },
+    {
+      "id": "v3-f020",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "negative"
+    },
+    {
+      "id": "v3-f021",
+      "expected_flags": [],
+      "predicted_flags": [
+        "incident"
+      ],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [
+        "incident"
+      ],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {
+        "incident": "rules"
+      },
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f022",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f023",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "uncertain"
+    },
+    {
+      "id": "v3-f024",
+      "expected_flags": [],
+      "predicted_flags": [],
+      "predicted_ai_flags": [],
+      "predicted_rule_flags": [],
+      "ai_supported_rule_flags": [],
+      "flag_origins": {},
+      "purpose": "",
+      "predicted_sentiment": "neutral"
+    }
+  ],
+  "rating_usage": "Fixture ratings are deliberately not sent to the text classifier; text alone determines the suggested label.",
+  "interpretation": "Cosine similarity and margin are model signals, not calibrated probabilities. All review flags need human verification.",
+  "flag_origin_interpretation": "A rule-triggered flag stays a rule flag even when embeddings support it. AI-supported rule flags are not counted as independently AI-triggered flags.",
+  "dataset_sha256": "43fa05496019cdaab53442e4056ef2e2bd0cb61675419e281dab0387e13b3cf4",
+  "dataset_role": "Independent synthetic holdout authored specifically for this change before evaluation; frozen before any classifier predictions were inspected.",
+  "classifier_sha256": "7ea96b3d26f186441ea91c721fdd1c56a647435dbcacecf578b534521a36bf45",
+  "revision": "after",
+  "timing_interpretation": "Single diagnostic run; embedding cache/warm-up differs, not a speed benchmark."
+}

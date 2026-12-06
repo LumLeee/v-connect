@@ -20,5 +20,65 @@
 .profile-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .profile-feedback { margin-top: 22px; }
 .profile-summary .success { justify-content: center; margin-top: 16px; }
+.profile-form .volunteer-fields { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--border); }
+.profile-subtitle { font-size: 17px; margin: 24px 0 12px; letter-spacing: -.3px; }
+.profile-skill-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.profile-skill-options label { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+.profile-skill-options input { margin-top: 4px; accent-color: var(--green); flex-shrink: 0; }
+.profile-skill-options span { overflow-wrap: anywhere; }
+.profile-skills .text-button { font-size: 12px; }
+.availability-list { display: grid; gap: 12px; margin: 18px 0; }
+.availability-slot { display: grid; grid-template-columns: minmax(120px, 1.3fr) repeat(2, minmax(100px, 1fr)) auto; align-items: end; gap: 12px; background: #f5f8f5; padding: 16px; border-radius: 9px; }
+.availability-slot label { display: flex; flex-direction: column; gap: 7px; min-width: 0; font-size: 12px; }
+.availability-slot input, .availability-slot select { width: 100%; min-width: 0; border: 1px solid #ccd7ce; border-radius: 6px; background: white; padding: 9px 6px; font: inherit; color: #203e37; }
+.availability-slot button { padding-bottom: 10px; font-size: 12px; }
+@media (max-width: 1100px) { .availability-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .availability-slot label:first-child { grid-column: 1 / -1; } }
+@media (max-width: 500px) { .profile-skill-options { grid-template-columns: 1fr; } .availability-slot { padding: 12px; gap: 10px; } }
 @media (max-width: 800px) { .profile-layout { grid-template-columns: 1fr; } .profile-summary { max-width: none; } .profile-file { width: auto; } }
 @media (max-width: 420px) { .profile-card { padding: 20px; } .profile-actions .button { width: 100%; } }
+.profile-preview { border: 0; padding: 0; margin: 0; min-width: 0; }
+.organizer-profile .profile-summary .image-paste-actions { justify-content: center; gap: 8px; }
+.organizer-profile .profile-summary .image-paste-button { padding: 10px 12px; font-size: 13px; }
+.organizer-profile .profile-summary .image-paste-hint { font-size: 12px; }
+.organizer-profile .profile-summary .image-cover-remove { padding: 8px 10px; }
+.profile-save-status { margin: 24px 0 0; color: var(--muted); font-size: 14px; }
+.profile-save-status.is-dirty { color: #926321; }
+.organizer-profile .profile-actions { margin-top: 12px; }
+.volunteer-profile-page > h1 { margin-bottom: 24px; }
+.volunteer-profile .profile-layout { grid-template-columns: 250px minmax(0, 1fr); gap: 24px; }
+.volunteer-profile .profile-summary { position: sticky; top: 24px; }
+.volunteer-profile .profile-summary .image-paste-actions { justify-content: center; gap: 8px; }
+.volunteer-profile .profile-summary .image-paste-button { padding: 10px 12px; font-size: 13px; }
+.volunteer-profile .profile-summary .image-cover-remove { padding: 8px 10px; }
+.volunteer-profile .profile-summary .image-paste-hint { font-size: 12px; }
+.volunteer-profile .profile-field, .volunteer-profile .profile-skill-options label { font-size: 15px; }
+.volunteer-profile .profile-hint { font-size: 14px; line-height: 1.6; }
+.volunteer-profile .profile-subtitle { font-size: 18px; }
+.volunteer-profile .profile-matching-preference { padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: #f4f8f5; }
+.volunteer-profile .profile-matching-preference > label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.volunteer-profile .profile-matching-preference input { flex-shrink: 0; margin-top: 4px; accent-color: var(--green); }
+.volunteer-profile .profile-matching-preference details { margin-top: 10px; font-size: 13px; }
+.volunteer-profile .profile-matching-preference summary { cursor: pointer; color: var(--green); }
+.volunteer-profile .profile-field-group { margin-top: 24px; }
+.volunteer-profile .profile-field-group > h2 { margin-top: 0; }
+.volunteer-profile .profile-actions { margin-top: 12px; align-items: center; }
+.volunteer-profile .profile-actions .profile-refresh { margin-left: auto; }
+.volunteer-profile .profile-save-status { padding-top: 20px; border-top: 1px solid var(--border); }
+.volunteer-profile .availability-slot { grid-template-columns: minmax(100px, 1fr) repeat(2, minmax(80px, 1fr)) auto; }
+@media (max-width: 1100px) { .volunteer-profile .availability-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .volunteer-profile .profile-layout { grid-template-columns: 1fr; }
+  .volunteer-profile .profile-summary { position: static; }
+}
+@media (max-width: 420px) {
+  .volunteer-profile .profile-card { padding: 18px; }
+  .volunteer-profile .profile-actions .profile-refresh { margin-left: auto; }
+}
+.applicant-profile-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.applicant-profile-heading h1 { margin: 0; min-width: 0; }
+.applicant-profile-heading > .button { flex-shrink: 0; }
+@media (max-width: 560px) {
+  .profile-page .applicant-profile-heading h1 { font-size: 26px; }
+  .applicant-profile-heading { gap: 12px; }
+  .applicant-profile-heading > .button { flex-shrink: 1; padding: 10px 12px; text-align: center; }
+}

@@ -1,5 +1,6 @@
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from rest_framework import generics
@@ -9,12 +10,17 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.models import User
+from apps.accounts.profile_serializers import ProfileSerializer
+from apps.participations.views import IsVolunteer, entries
 from apps.activities.serializers import ActivitySerializer
+from apps.activities.time_policy import enabled as time_checks_enabled
 from apps.activities.views import search
 from apps.feedback.views import IsAdmin
 from apps.participations.serializers import ApplicantSerializer, ParticipationSerializer
+from apps.participations.models import Invitation
 from .models import AuditEvent
-from .serializers import AccountSerializer, AccountStatusSerializer, AuditSerializer
+from .serializers import AccountSerializer, AccountStatusSerializer, AuditSerializer, AuditDetailSerializer
+from .audit_filters import filter_audit
 from . import services
 
 
@@ -33,6 +39,39 @@ class Overview(APIView):
         if request.user.role == 'admin':
             data['accounts'] = User.objects.aggregate(total=Count('id'), active=Count('id', filter=Q(is_active=True)), locked=Count('id', filter=Q(is_active=False)))
         return Response(data)
+
+
+@method_decorator(never_cache, name='dispatch')
+class VolunteerDashboard(APIView):
+    permission_classes = [IsAuthenticated, IsVolunteer]
+
+    def get(self, request):
+        own = entries().filter(volunteer=request.user)
+        now = timezone.now()
+        upcoming = own.filter(status='approved', activity__status='published',
+                              activity__starts_at__gt=now).order_by('activity__starts_at', 'id')
+        checkin_now = own.filter(
+            status='approved', activity__status='published', activity__published_at__isnull=False,
+            attendance__isnull=True,
+        )
+        if time_checks_enabled():
+            checkin_now = checkin_now.filter(activity__starts_at__lte=now, activity__ends_at__gte=now)
+        checkin_now = checkin_now.order_by('activity__starts_at', 'id')
+        history = own.filter(attendance__isnull=False).order_by('-attendance__confirmed_at', '-id')
+        return Response({
+            'profile': ProfileSerializer(request.user).data,
+            'member_since': request.user.date_joined,
+            'metrics': services.metrics_for(request.user),
+            'summary': {
+                'pending_registrations': own.filter(status='pending').count(),
+                'pending_invitations': Invitation.objects.filter(volunteer=request.user, status='pending').count(),
+            },
+            'checkin_now_count': checkin_now.count(),
+            'checkin_now': ParticipationSerializer(checkin_now[:3], many=True).data,
+            'upcoming_count': upcoming.count(),
+            'upcoming': ParticipationSerializer(upcoming[:3], many=True).data,
+            'history': ParticipationSerializer(history[:3], many=True).data,
+        })
 
 
 @method_decorator(never_cache, name='dispatch')
@@ -123,9 +162,11 @@ class AuditList(generics.ListAPIView):
 
     def get_queryset(self):
         queryset = AuditEvent.objects.select_related('actor', 'subject', 'activity')
-        action = self.request.query_params.get('action')
-        if action:
-            if action not in dict(AuditEvent._meta.get_field('action').choices):
-                raise ValidationError({'action': 'Thao tác không hợp lệ.'})
-            queryset = queryset.filter(action=action)
-        return queryset
+        return filter_audit(queryset.defer('before', 'after'), self.request.query_params)
+
+
+@method_decorator(never_cache, name='dispatch')
+class AuditDetail(generics.RetrieveAPIView):
+    permission_classes = [IsAuthenticated, IsAdmin]
+    serializer_class = AuditDetailSerializer
+    queryset = AuditEvent.objects.select_related('actor', 'subject', 'activity')

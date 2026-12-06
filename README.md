@@ -4,7 +4,7 @@ Website quản lý tình nguyện viên, xây mới bằng **React JavaScript + 
 
 ## Trạng thái
 
-Đã có xác thực/phân quyền, hồ sơ và avatar, hoạt động/timeline/ảnh bìa, đăng ký/xét duyệt, lời mời, điểm danh thủ công/QR, phản hồi, điểm đóng góp, xếp hạng và báo cáo/quản trị. Thông báo có nhắc trước 1 giờ và hàng đợi email; SMTP thật chưa cấu hình. [AI ghép nối](document/AI_GHEP_NOI.md) kết hợp quy tắc với embedding local và có dự phòng. [AI phản hồi/bản nháp báo cáo](document/AI_PHAN_HOI_VA_BAO_CAO.md) là công cụ hỗ trợ thử nghiệm: phân tích cảm xúc kết hợp embedding với bộ phân loại riêng, cho phép người quản lý rà soát nhãn; bản nháp báo cáo trích xuất từ dữ liệu, không dùng mô hình sinh văn bản. Xem [trạng thái và giới hạn](document/TRANG_THAI_VA_KIEM_THU.md).
+Đã có xác thực/phân quyền, hồ sơ và avatar, hoạt động/timeline/ảnh bìa, đăng ký/xét duyệt, lời mời, điểm danh thủ công/QR, phản hồi, điểm đóng góp, xếp hạng và báo cáo/quản trị. Thông báo có nhắc trước 1 giờ và hàng đợi email; hỗ trợ [cấu hình Gmail SMTP qua Terminal](document/THONG_BAO.md#thiết-lập-gmail-bằng-terminal). [AI ghép nối](document/AI_GHEP_NOI.md) kết hợp quy tắc với embedding local và có dự phòng. [AI phản hồi/bản nháp báo cáo](document/AI_PHAN_HOI_VA_BAO_CAO.md) là công cụ hỗ trợ thử nghiệm: phân tích cảm xúc kết hợp embedding với bộ phân loại riêng, cho phép người quản lý rà soát nhãn; bản nháp báo cáo trích xuất từ dữ liệu, không dùng mô hình sinh văn bản. Xem [trạng thái và giới hạn](document/TRANG_THAI_VA_KIEM_THU.md).
 
 Volunteer/Organizer dùng email đăng nhập; Admin dùng username, không bắt buộc email. Quyền truy cập được kiểm tra trên API. Không có tài khoản mẫu hoặc mật khẩu Admin mặc định. Chi tiết: [Tài khoản và hồ sơ](document/TAI_KHOAN_VA_HO_SO.md).
 
@@ -264,7 +264,7 @@ EMAIL_HOST_PASSWORD=your-app-password
 DEFAULT_FROM_EMAIL=your-sender@example.com
 ```
 
-Đổi `FRONTEND_URL` thành origin website thực tế khi triển khai. Backend không lấy địa chỉ liên kết từ Host hoặc redirect do người gọi gửi lên. TLS được bật cho SMTP. Đã kiểm thử email bằng backend email trong bộ nhớ; chưa xác minh nhà cung cấp SMTP thật.
+Đổi `FRONTEND_URL` thành origin website thực tế khi triển khai. Backend không lấy địa chỉ liên kết từ Host hoặc redirect do người gọi gửi lên. TLS được bật cho SMTP. Kiểm thử tự động dùng backend email trong bộ nhớ. Ngày 06/12/2026, một email thử được gửi qua SMTP trong môi trường cục bộ và người nhận xác nhận thư xuất hiện trong Hộp thư đến; kết quả này xác nhận kênh gửi SMTP, chưa xác minh riêng từng luồng email nghiệp vụ.
 
 API xác thực giới hạn 30 request/phút cho mỗi user đã đăng nhập hoặc IP chưa đăng nhập; nhóm đặt lại mật khẩu giới hạn 5 request/phút. Cache mặc định nằm trong từng tiến trình, phù hợp bản local; triển khai nhiều worker cần cache chung và giới hạn tại reverse proxy.
 

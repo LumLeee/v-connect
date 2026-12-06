@@ -90,6 +90,26 @@ FRONTEND_URL=http://127.0.0.1:5173
 
 Ứng dụng dùng STARTTLS và thời gian chờ kết nối 10 giây. Cấu hình này dành cho SMTP hỗ trợ STARTTLS, thường ở cổng 587. `FRONTEND_URL` phải là địa chỉ người nhận có thể truy cập; khi triển khai thật, thay loopback bằng tên miền của website. Khởi động lại backend và tiến trình thông báo sau khi đổi `.env`. Không đưa thông tin xác thực vào Git hay gửi qua chat.
 
+### Thiết lập Gmail bằng Terminal
+
+Với Gmail hoặc tài khoản Google Workspace được tổ chức cho phép, bật Xác minh 2 bước và tạo [mật khẩu ứng dụng Google](https://myaccount.google.com/apppasswords). Tài khoản trường/cơ quan có thể bị giới hạn tính năng này; xem [hướng dẫn của Google](https://support.google.com/accounts/answer/185833?hl=vi).
+
+Từ thư mục dự án, chạy:
+
+```powershell
+.venv/Scripts/python.exe scripts/setup_smtp.py --email dia-chi-gui@example.com
+```
+
+Thay địa chỉ mẫu bằng tài khoản Google gửi thư. Nhập mật khẩu ứng dụng khi được hỏi; ký tự không hiển thị. Tiện ích kiểm tra STARTTLS và đăng nhập tại `smtp.gmail.com:587`, rồi mới kích hoạt SMTP trong `backend/.env`. Không gửi thư hoặc chạy hàng đợi. Cấu hình ngoài email được giữ lại. Nếu thất bại ở bước đăng nhập, cấu hình hiện tại vẫn được giữ nguyên.
+
+Kiểm tra lại đăng nhập từ cấu hình đã lưu mà không gửi thư:
+
+```powershell
+.venv/Scripts/python.exe scripts/setup_smtp.py --check
+```
+
+Sau khi thiết lập thành công, khởi động lại backend. Chạy lại tiến trình `notifications` khi muốn xử lý hàng đợi; các email đang chờ sẽ được gửi theo tùy chọn và điều kiện hiện tại. Đăng nhập SMTP thành công chưa xác nhận thư đã vào hộp thư đến.
+
 ## API và cấu trúc
 
 Các đường dẫn dưới `/api/v1/notifications/` yêu cầu đăng nhập; thao tác ghi cần CSRF:
@@ -107,4 +127,6 @@ Các đường dẫn dưới `/api/v1/notifications/` yêu cầu đăng nhập; 
 
 Migration `notifications.0001_initial` tạo các bảng thông báo. Sao lưu và chạy toàn bộ migration hiện có theo [Vận hành và sao lưu](VAN_HANH_VA_SAO_LUU.md).
 
-Kiểm thử tập trung vào quyền sở hữu, CSRF, rollback, chống gửi trùng, mốc một giờ, duyệt muộn, đổi lịch, hủy đơn, tùy chọn email, lỗi gửi và hai worker đồng thời. Email được kiểm tra bằng backend nội bộ/mô phỏng lỗi; chưa xác minh SMTP bên ngoài. Cách chạy xem [Trạng thái và kiểm thử](TRANG_THAI_VA_KIEM_THU.md).
+Kiểm thử tự động tập trung vào quyền sở hữu, CSRF, rollback, chống gửi trùng, mốc một giờ, duyệt muộn, đổi lịch, hủy đơn, tùy chọn email, lỗi gửi và hai worker đồng thời. Email được kiểm tra bằng backend nội bộ/mô phỏng lỗi. Cách chạy xem [Trạng thái và kiểm thử](TRANG_THAI_VA_KIEM_THU.md).
+
+Ngày 06/12/2026, một email thử được gửi qua SMTP trong môi trường cục bộ. Máy chủ SMTP tiếp nhận thư và người nhận xác nhận thư xuất hiện trong Hộp thư đến. Kết quả này xác nhận kênh gửi SMTP; các luồng email thông báo và đặt lại mật khẩu cần được kiểm tra thực tế riêng.

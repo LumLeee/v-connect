@@ -81,4 +81,4 @@ Kiểm tra checksum chỉ xác nhận tính toàn vẹn của tệp, không thay
 
 ## Giới hạn bản local
 
-Email mặc định ghi console; chưa xác minh SMTP thật. Chưa xác nhận triển khai hosting, HTTPS hoặc khả năng chịu tải lớn. AI chạy offline khi model sẵn sàng và có dự phòng; giới hạn chất lượng được công bố trong hai tài liệu AI, không suy từ số ca kiểm thử ứng dụng. Trạng thái chức năng hiện tại xem [Trạng thái và kiểm thử](TRANG_THAI_VA_KIEM_THU.md).
+Email mặc định ghi console khi chưa cấu hình SMTP. Một email thử đã được gửi và nhận thành công qua SMTP trong môi trường cục bộ; phạm vi kiểm tra xem [Thông báo](THONG_BAO.md). Chưa xác nhận triển khai hosting, HTTPS hoặc khả năng chịu tải lớn. AI chạy offline khi model sẵn sàng và có dự phòng; giới hạn chất lượng được công bố trong hai tài liệu AI, không suy từ số ca kiểm thử ứng dụng. Trạng thái chức năng hiện tại xem [Trạng thái và kiểm thử](TRANG_THAI_VA_KIEM_THU.md).
